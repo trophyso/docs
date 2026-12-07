@@ -64,6 +64,9 @@ Use informal **tú** throughout.
 | Environment(s) | Entorno(s) | |
 | Experimentation | Experimentación | |
 | Monthly active users | Usuarios activos mensuales | |
+| Plan fee | Cuota (del plan) | Never state an amount |
+| Usage rates | Tarifas de uso | |
+| Control group | Grupo de control | |
 | Sender verification | Verificación del remitente | |
 | Reactivation | Reactivación | |
 | Wrapped | Resumen anual | |

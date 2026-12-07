@@ -1,7 +1,7 @@
 ---
 title: Facturación
 description: Aprende cómo funcionan los planes de Trophy y cómo se calcula el uso.
-og:description: Compara los planes Pro, Business y Enterprise de Trophy y aprende cómo Trophy cobra por usuarios activos mensuales, para que nunca pagues por los usuarios que abandonan.
+og:description: Compara los planes Pro, Business y Enterprise de Trophy y aprende cómo se calcula el uso, con una cuota del plan más tarifas por usuarios activos mensuales, emails y notificaciones push.
 icon: gauge
 ---
 
@@ -10,9 +10,10 @@ import { PlanBadge } from "../components/plan-badge.jsx";
 
 ## Facturación basada en uso {#usage-based-billing}
 
-Trophy cobra por [usuarios activos mensuales](#monthly-active-users-maus) (MAU), así que nunca pagas por los usuarios que abandonan.
+Cada plan tiene una cuota, más tarifas de uso por [usuarios activos mensuales](#monthly-active-users-maus) (MAU) y por cada [email y notificación push](#emails-and-push-notifications) que envían los agentes de marketing de ciclo de vida con IA de Trophy.
 
 <Info>
+  Los precios de Pro, Business y Enterprise se facilitan durante una demo.
   [Reserva una demo](https://trophy.so/contact-sales?utm_source=docs) y te
   ayudaremos a encontrar el plan adecuado para tu equipo, o compara los planes en
   nuestra [página de precios](https://trophy.so/pricing).
@@ -22,7 +23,21 @@ Trophy cobra por [usuarios activos mensuales](#monthly-active-users-maus) (MAU),
 
 Trophy cuenta cuántos usuarios únicos le has comunicado cada mes. Siempre que un usuario envíe al menos un [evento de métrica](/es/data-sources/events) en un mes determinado, cuenta como usuario activo.
 
-Los usuarios que no están activos en los meses siguientes no se cobran. Si un usuario se registra en tu producto en un mes determinado pero no vuelve, solo pagas por ese usuario una vez y nunca más.
+Los usuarios que no están activos en los meses siguientes no cuentan como MAU. Si un usuario se registra en tu producto en un mes determinado pero no vuelve, cuenta como MAU solo ese mes. A partir de entonces, lo único que se cobra por llegar a él es cualquier email o notificación push que un agente de marketing de ciclo de vida con IA decida que vale la pena enviar.
+
+## Emails y notificaciones push {#emails-and-push-notifications}
+
+Cada email y notificación push que envían los agentes de marketing de ciclo de vida con IA de Trophy tiene un precio por mensaje.
+
+Los agentes de marketing de ciclo de vida con IA escriben cada notificación push para la persona que la recibe, igual que escriben cada email. Cada una es un mensaje nuevo, no una plantilla que se vuelve a enviar, así que las notificaciones push tienen un precio por notificación, como los emails.
+
+Tú controlas cuántos mensajes se envían:
+
+- Los [límites de envío](/es/agentic-messaging/guardrails#sending-limits) fijan el máximo de emails y notificaciones push que puede recibir cada usuario.
+- Cada usuario elige su propio [estilo de mensaje](/es/agentic-messaging/user-preferences#temperature) y sus [canales](/es/agentic-messaging/user-preferences#channels).
+- Los agentes solo envían un mensaje cuando es más probable que ayude que no enviar nada.
+
+Los usuarios de tu [grupo de control](/es/platform/experimentation#control-ratio) no reciben mensajes de los agentes de marketing de ciclo de vida con IA, así que no se cobran mensajes por ellos.
 
 ## Planes {#plans}
 
@@ -63,8 +78,8 @@ Esto es todo lo que incluye cada plan.
 | Funcionalidad | <PlanBadge plan="pro" /> | <PlanBadge plan="business" /> | <PlanBadge plan="enterprise" /> |
 | --- | --- | --- | --- |
 | [Agentes de marketing de ciclo de vida con IA](/es/agentic-messaging/overview) | Incluido | Incluido | Incluido |
-| Emails | Incluido | Incluido | Incluido |
-| Notificaciones push | Incluido | Incluido | Incluido |
+| Emails | Incluido, con precio por email | Incluido, con precio por email | Incluido, con precio por email |
+| Notificaciones push | Incluido, con precio por notificación push | Incluido, con precio por notificación push | Incluido, con precio por notificación push |
 
 ### Personalización dentro de la app {#in-app-personalization}
 

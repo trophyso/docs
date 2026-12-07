@@ -1,7 +1,7 @@
 ---
 title: Billing
 description: Learn how Trophy's plans work and how usage is calculated.
-og:description: Compare Trophy's Pro, Business and Enterprise plans and learn how Trophy charges by monthly active users, so you never pay for churn.
+og:description: Compare Trophy's Pro, Business and Enterprise plans and learn how usage is calculated, with a plan fee plus rates for monthly active users, emails and push notifications.
 icon: gauge
 ---
 
@@ -10,11 +10,12 @@ import { PlanBadge } from "../components/plan-badge.jsx";
 
 ## Usage-based billing {#usage-based-billing}
 
-Trophy charges by [monthly active users](#monthly-active-users-maus) (MAUs), so you never pay for churn.
+Each plan has a fee, plus usage rates for [monthly active users](#monthly-active-users-maus) (MAUs) and for each [email and push notification](#emails-and-push-notifications) Trophy's AI lifecycle marketing agents send.
 
 <Info>
-  [Book a demo](https://trophy.so/contact-sales?utm_source=docs) and we'll help
-  you find the right plan for your team, or compare plans on our [pricing
+  Pricing for Pro, Business and Enterprise is provided as part of a demo. [Book
+  a demo](https://trophy.so/contact-sales?utm_source=docs) and we'll help you
+  find the right plan for your team, or compare plans on our [pricing
   page](https://trophy.so/pricing).
 </Info>
 
@@ -22,7 +23,21 @@ Trophy charges by [monthly active users](#monthly-active-users-maus) (MAUs), so 
 
 Trophy counts how many unique users you've told Trophy about each month. As long as a user sends at least one [metric event](/data-sources/events) in a given month, they count as an active user.
 
-Users who aren't active in later months aren't charged. If a user signs up for your product in a given month but doesn't return, you only pay for that user once and never again.
+Users who aren't active in later months aren't counted as MAUs. If a user signs up for your product in a given month but doesn't return, they count as an MAU for that month only. After that, the only charge for reaching them is any email or push notification an AI lifecycle marketing agent decides is worth sending.
+
+## Emails and push notifications {#emails-and-push-notifications}
+
+Each email and push notification Trophy's AI lifecycle marketing agents send is priced per message.
+
+The AI lifecycle marketing agents write every push notification for the person who receives it, just as they write every email. Each one is a new message, not a template sent again, so push is priced per notification, like email.
+
+You control how many messages go out:
+
+- [Sending limits](/agentic-messaging/guardrails#sending-limits) cap the emails and push notifications each user can receive.
+- Each user chooses their own [message style](/agentic-messaging/user-preferences#temperature) and [channels](/agentic-messaging/user-preferences#channels).
+- Agents only send a message when it's more likely to help than sending nothing.
+
+Users in your [control group](/platform/experimentation#control-ratio) receive no messages from the AI lifecycle marketing agents, so there are no message charges for them.
 
 ## Plans {#plans}
 
@@ -63,8 +78,8 @@ Here's everything included in each plan.
 | Feature | <PlanBadge plan="pro" /> | <PlanBadge plan="business" /> | <PlanBadge plan="enterprise" /> |
 | --- | --- | --- | --- |
 | [AI lifecycle marketing agents](/agentic-messaging/overview) | Included | Included | Included |
-| Emails | Included | Included | Included |
-| Push notifications | Included | Included | Included |
+| Emails | Included, priced per email | Included, priced per email | Included, priced per email |
+| Push notifications | Included, priced per push notification | Included, priced per push notification | Included, priced per push notification |
 
 ### In-app personalization {#in-app-personalization}
 
