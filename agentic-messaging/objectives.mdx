@@ -35,19 +35,19 @@ Activation is met once, so agents stop working towards it once a user has activa
 
 ### Activation by API {#activation-by-api}
 
-Some activation steps aren't usage you track with a metric, like connecting a smart watch or inviting a teammate. An activation objective can be met by API instead, and it has:
+An activation objective can be met by API instead of by a metric, for actions you don't track with a metric, like finishing onboarding. It has:
 
-- a `key`, which the API names it by, like `connect-watch`;
-- a description of what the user does to complete it, which agents use to write messages asking users to take the step;
-- an optional URL where the user takes the step, which messages can link to.
+- a `key`, which the API names it by, like `finish-onboarding`;
+- a description of what the user does to complete the objective, which agents use to write messages that explain it and why it helps;
+- an optional URL where the user goes to complete the objective, which messages link to.
 
-When a user takes the step, mark the objective completed for them with the [complete objective](/api-reference/endpoints/users/complete-an-objective-for-a-user) endpoint:
+When a user completes the objective, mark the objective completed for them with the [complete objective](/api-reference/endpoints/users/complete-an-objective-for-a-user) endpoint:
 
 <CompleteObjectiveRequestBlock />
 
 The first time, it returns a `201` with the time the objective was completed. An objective is met once, so marking it again returns a `200` with the time it was first completed. An unknown user or objective `key` returns a `404`.
 
-To backfill users who took the step before you started reporting it, pass `completedAt` with when they did it, as an ISO 8601 date and time. It can't be in the future, and without an offset it's in the user's time zone. Users marked completed aren't asked to take the step again.
+To backfill users who completed the objective before you started reporting it, pass `completedAt` with when they did it, as an ISO 8601 date and time. It can't be in the future, and without an offset it's in the user's time zone. Users marked completed aren't asked to complete it again.
 
 ## What objectives are worth {#what-objectives-are-worth}
 

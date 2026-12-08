@@ -1,47 +1,47 @@
 <CodeGroup>
 ```bash cURL
-curl -X POST https://api.trophy.so/v1/users/user-123/objectives/connect-watch/complete \
+curl -X POST https://api.trophy.so/v1/users/user-123/objectives/finish-onboarding/complete \
      -H "X-API-KEY: <api-key>" \
      -H "Content-Type: application/json" \
      -d '{}'
 ```
 
 ```typescript Node
-trophy.users.completeObjective("user-123", "connect-watch");
+trophy.users.completeObjective("user-123", "finish-onboarding");
 ```
 
 ```python Python
 client.users.complete_objective(
     id="user-123",
-    key="connect-watch",
+    key="finish-onboarding",
 )
 ```
 
 ```php PHP
-$trophy->users->completeObjective("user-123", "connect-watch");
+$trophy->users->completeObjective("user-123", "finish-onboarding");
 ```
 
 ```java Java
-ObjectiveCompletionResponse response = client.users().completeObjective("user-123", "connect-watch");
+ObjectiveCompletionResponse response = client.users().completeObjective("user-123", "finish-onboarding");
 ```
 
 ```go Go
 response, err := client.Users.CompleteObjective(
     context.TODO(),
     "user-123",
-    "connect-watch",
+    "finish-onboarding",
     &api.CompleteObjectiveRequest{},
 )
 ```
 
 ```csharp C#
-await trophy.Users.CompleteObjectiveAsync("user-123", "connect-watch");
+await trophy.Users.CompleteObjectiveAsync("user-123", "finish-onboarding");
 ```
 
 ```ruby Ruby
 result = client.users.complete_objective(
   :id => 'user-123',
-  :key => 'connect-watch'
+  :key => 'finish-onboarding'
 )
 ```
 

@@ -35,19 +35,19 @@ La activación se cumple una sola vez, así que los agentes dejan de trabajar en
 
 ### Activación por API {#activation-by-api}
 
-Algunos pasos de activación no son un uso que midas con una métrica, como conectar un reloj inteligente o invitar a un compañero de equipo. Un objetivo de activación puede cumplirse por API, y tiene:
+Un objetivo de activación puede cumplirse por API en lugar de con una métrica, para acciones que no mides con una métrica, como terminar el onboarding. Tiene:
 
-- una `key`, con la que lo nombra la API, como `connect-watch`;
-- una descripción de lo que hace el usuario para completarlo, que los agentes usan para escribir mensajes que piden a los usuarios dar el paso;
-- una URL opcional donde el usuario da el paso, a la que pueden enlazar los mensajes.
+- una `key`, con la que lo nombra la API, como `finish-onboarding`;
+- una descripción de lo que hace el usuario para completar el objetivo, que los agentes usan para escribir mensajes que lo explican y cuentan por qué ayuda;
+- una URL opcional a la que va el usuario para completar el objetivo, a la que enlazan los mensajes.
 
-Cuando un usuario dé el paso, marca el objetivo como completado para él con el endpoint para [completar un objetivo](/es/api-reference/endpoints/users/complete-an-objective-for-a-user):
+Cuando un usuario complete el objetivo, marca el objetivo como completado para él con el endpoint para [completar un objetivo](/es/api-reference/endpoints/users/complete-an-objective-for-a-user):
 
 <CompleteObjectiveRequestBlock />
 
 La primera vez, devuelve un `201` con la hora en que se completó el objetivo. Un objetivo se cumple una sola vez, así que marcarlo de nuevo devuelve un `200` con la hora en que se completó por primera vez. Un usuario o una `key` de objetivo desconocidos devuelven un `404`.
 
-Para completar los datos de usuarios que dieron el paso antes de que empezaras a informarlo, pasa `completedAt` con cuándo lo hicieron, como fecha y hora ISO 8601. No puede estar en el futuro, y sin desfase está en la zona horaria del usuario. A los usuarios marcados como completados no se les vuelve a pedir que den el paso.
+Para completar los datos de usuarios que completaron el objetivo antes de que empezaras a informarlo, pasa `completedAt` con cuándo lo hicieron, como fecha y hora ISO 8601. No puede estar en el futuro, y sin desfase está en la zona horaria del usuario. A los usuarios marcados como completados no se les vuelve a pedir que lo completen.
 
 ## Cuánto valen los objetivos {#what-objectives-are-worth}
 

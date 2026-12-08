@@ -4395,7 +4395,7 @@
         }
       ],
       "post": {
-        "description": "Mark an activation objective completed for a user, such as when they connect a device. It's met once: marking it again keeps the time it was first completed.",
+        "description": "Mark an activation objective completed for a user.",
         "operationId": "users_complete_objective",
         "x-fern-server-name": "api",
         "x-fern-sdk-group-name": [
@@ -4408,15 +4408,15 @@
         "x-codeSamples": [
           {
             "lang": "javascript",
-            "source": "import { TrophyApiClient } from '@trophyso/node';\n\nconst trophy = new TrophyApiClient({\n  apiKey: 'YOUR_API_KEY'\n});\n\nconst response = await trophy.users.completeObjective(\"user-123\", \"connect-watch\");\n"
+            "source": "import { TrophyApiClient } from '@trophyso/node';\n\nconst trophy = new TrophyApiClient({\n  apiKey: 'YOUR_API_KEY'\n});\n\nconst response = await trophy.users.completeObjective(\"user-123\", \"finish-onboarding\");\n"
           },
           {
             "lang": "python",
-            "source": "from trophy import TrophyApi\n\nclient = TrophyApi(api_key='YOUR_API_KEY')\n\nresponse = client.users.complete_objective(\n  id=\"user-123\",\n  key=\"connect-watch\"\n)\n"
+            "source": "from trophy import TrophyApi\n\nclient = TrophyApi(api_key='YOUR_API_KEY')\n\nresponse = client.users.complete_objective(\n  id=\"user-123\",\n  key=\"finish-onboarding\"\n)\n"
           },
           {
             "lang": "go",
-            "source": "import (\n  \"context\"\n\n  api \"github.com/trophyso/trophy-go\"\n  trophyclient \"github.com/trophyso/trophy-go/client\"\n  \"github.com/trophyso/trophy-go/option\"\n)\n\nclient := trophyclient.NewClient(\n  option.WithApiKey(\"YOUR_API_KEY\"),\n)\n\nresponse, err := client.Users.CompleteObjective(\n  context.TODO(),\n  \"user-123\",\n  \"connect-watch\",\n  &api.CompleteObjectiveRequest{},\n)\n"
+            "source": "import (\n  \"context\"\n\n  api \"github.com/trophyso/trophy-go\"\n  trophyclient \"github.com/trophyso/trophy-go/client\"\n  \"github.com/trophyso/trophy-go/option\"\n)\n\nclient := trophyclient.NewClient(\n  option.WithApiKey(\"YOUR_API_KEY\"),\n)\n\nresponse, err := client.Users.CompleteObjective(\n  context.TODO(),\n  \"user-123\",\n  \"finish-onboarding\",\n  &api.CompleteObjectiveRequest{},\n)\n"
           }
         ],
         "parameters": [
@@ -4438,7 +4438,7 @@
             "schema": {
               "type": "string"
             },
-            "example": "connect-watch"
+            "example": "finish-onboarding"
           }
         ],
         "requestBody": {
@@ -4472,8 +4472,8 @@
                 "examples": {
                   "Successful operation": {
                     "value": {
-                      "key": "connect-watch",
-                      "name": "Connect a smart watch",
+                      "key": "finish-onboarding",
+                      "name": "Finish onboarding",
                       "completedAt": "2026-12-01T09:30:00.000Z"
                     }
                   }
@@ -4491,8 +4491,8 @@
                 "examples": {
                   "Successful operation": {
                     "value": {
-                      "key": "connect-watch",
-                      "name": "Connect a smart watch",
+                      "key": "finish-onboarding",
+                      "name": "Finish onboarding",
                       "completedAt": "2026-12-08T14:21:08.000Z"
                     }
                   }
@@ -11669,12 +11669,12 @@
           "key": {
             "type": "string",
             "description": "The objective's key.",
-            "example": "connect-watch"
+            "example": "finish-onboarding"
           },
           "name": {
             "type": "string",
             "description": "The objective's name.",
-            "example": "Connect a smart watch"
+            "example": "Finish onboarding"
           },
           "completedAt": {
             "type": "string",
