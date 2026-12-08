@@ -4126,7 +4126,7 @@
         }
       ],
       "get": {
-        "description": "List a user's subscriptions, unexpired first, then newest first.",
+        "description": "List a user's subscriptions.",
         "operationId": "admin_subscriptions_list",
         "x-fern-server-name": "admin",
         "x-fern-sdk-group-name": [
@@ -4429,7 +4429,7 @@
         ]
       },
       "delete": {
-        "description": "Delete subscriptions by ID. Their history is kept. Setting the same user and key again creates a new subscription with a new ID.",
+        "description": "Delete subscriptions by ID.",
         "operationId": "admin_subscriptions_delete",
         "x-fern-server-name": "admin",
         "x-fern-sdk-group-name": [
