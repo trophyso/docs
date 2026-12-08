@@ -1,0 +1,150 @@
+<CodeGroup>
+```bash cURL
+curl -X PUT https://admin.trophy.so/v1/subscriptions \
+     -H "X-API-KEY: <api-key>" \
+     -H "Content-Type: application/json" \
+     -d '[
+       {
+         "userId": "user-123",
+         "key": "sub_1QxYz",
+         "plan": "pro",
+         "status": "active",
+         "product": "pro_monthly",
+         "startedAt": "2026-09-10T09:00:00Z",
+         "trialEndsAt": "2026-09-17T09:00:00Z",
+         "periodEndsAt": "2026-12-17T09:00:00Z",
+         "amount": 9.99,
+         "currency": "USD"
+       }
+     ]'
+```
+
+```typescript Node
+await trophy.admin.subscriptions.set([
+  {
+    userId: "user-123",
+    key: "sub_1QxYz",
+    plan: "pro",
+    status: "active",
+    product: "pro_monthly",
+    startedAt: "2026-09-10T09:00:00Z",
+    trialEndsAt: "2026-09-17T09:00:00Z",
+    periodEndsAt: "2026-12-17T09:00:00Z",
+    amount: 9.99,
+    currency: "USD",
+  },
+]);
+```
+
+```python Python
+client.admin.subscriptions.set(
+    request=[
+        {
+            "user_id": "user-123",
+            "key": "sub_1QxYz",
+            "plan": "pro",
+            "status": "active",
+            "product": "pro_monthly",
+            "started_at": "2026-09-10T09:00:00Z",
+            "trial_ends_at": "2026-09-17T09:00:00Z",
+            "period_ends_at": "2026-12-17T09:00:00Z",
+            "amount": 9.99,
+            "currency": "USD",
+        }
+    ],
+)
+```
+
+```php PHP
+$trophy->admin->subscriptions->set([
+    [
+        'userId' => 'user-123',
+        'key' => 'sub_1QxYz',
+        'plan' => 'pro',
+        'status' => 'active',
+        'product' => 'pro_monthly',
+        'startedAt' => '2026-09-10T09:00:00Z',
+        'trialEndsAt' => '2026-09-17T09:00:00Z',
+        'periodEndsAt' => '2026-12-17T09:00:00Z',
+        'amount' => 9.99,
+        'currency' => 'USD',
+    ],
+]);
+```
+
+```java Java
+SetSubscriptionsResponse response = client.admin().subscriptions().set(
+  List.of(
+    SetSubscriptionRequestItem.builder()
+      .userId("user-123")
+      .key("sub_1QxYz")
+      .plan("pro")
+      .status(AdminSubscriptionStatus.ACTIVE)
+      .product("pro_monthly")
+      .startedAt("2026-09-10T09:00:00Z")
+      .trialEndsAt("2026-09-17T09:00:00Z")
+      .periodEndsAt("2026-12-17T09:00:00Z")
+      .amount(9.99)
+      .currency(AdminCurrency.USD)
+      .build()
+  )
+);
+```
+
+```go Go
+response, err := client.Admin.Subscriptions.Set(
+    context.TODO(),
+    []*api.SetSubscriptionRequestItem{
+        {
+            UserId:       "user-123",
+            Key:          "sub_1QxYz",
+            Plan:         "pro",
+            Status:       api.AdminSubscriptionStatusActive,
+            Product:      api.String("pro_monthly"),
+            StartedAt:    api.String("2026-09-10T09:00:00Z"),
+            TrialEndsAt:  api.String("2026-09-17T09:00:00Z"),
+            PeriodEndsAt: api.String("2026-12-17T09:00:00Z"),
+            Amount:       api.Float64(9.99),
+            Currency:     api.AdminCurrencyUsd.Ptr(),
+        },
+    },
+)
+```
+
+```csharp C#
+await trophy.Admin.Subscriptions.SetAsync(new[]
+{
+    new SetSubscriptionRequestItem
+    {
+        UserId = "user-123",
+        Key = "sub_1QxYz",
+        Plan = "pro",
+        Status = AdminSubscriptionStatus.Active,
+        Product = "pro_monthly",
+        StartedAt = "2026-09-10T09:00:00Z",
+        TrialEndsAt = "2026-09-17T09:00:00Z",
+        PeriodEndsAt = "2026-12-17T09:00:00Z",
+        Amount = 9.99,
+        Currency = AdminCurrency.Usd,
+    },
+});
+```
+
+```ruby Ruby
+result = client.admin.subscriptions.set([
+  {
+    user_id: 'user-123',
+    key: 'sub_1QxYz',
+    plan: 'pro',
+    status: 'active',
+    product: 'pro_monthly',
+    started_at: '2026-09-10T09:00:00Z',
+    trial_ends_at: '2026-09-17T09:00:00Z',
+    period_ends_at: '2026-12-17T09:00:00Z',
+    amount: 9.99,
+    currency: 'USD'
+  }
+])
+```
+
+</CodeGroup>

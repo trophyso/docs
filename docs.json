@@ -97,7 +97,7 @@
                   "data-sources/events",
                   "data-sources/users",
                   "data-sources/goals",
-                  "data-sources/subscriptions"
+                  "data-sources/billing"
                 ]
               },
               {
@@ -231,12 +231,6 @@
                   "api-reference/endpoints/users/create-a-goal-for-a-user",
                   "api-reference/endpoints/users/update-a-goal-for-a-user",
                   "api-reference/endpoints/users/delete-a-users-goal",
-                  "api-reference/endpoints/users/get-a-users-subscriptions",
-                  "api-reference/endpoints/users/set-a-users-subscription",
-                  "api-reference/endpoints/users/delete-a-users-subscription",
-                  "api-reference/endpoints/users/get-a-users-purchases",
-                  "api-reference/endpoints/users/record-a-purchase-for-a-user",
-                  "api-reference/endpoints/users/refund-a-users-purchase",
                   "api-reference/endpoints/users/complete-an-objective-for-a-user",
                   "api-reference/endpoints/users/get-a-users-wrapped",
                   "api-reference/endpoints/users/get-user-preferences",
@@ -292,6 +286,14 @@
                   "admin-api/endpoints/plans/update-plans",
                   "admin-api/endpoints/plans/create-plans",
                   "admin-api/endpoints/plans/delete-plans"
+                ]
+              },
+              {
+                "group": "Subscriptions",
+                "pages": [
+                  "admin-api/endpoints/subscriptions/list-subscriptions",
+                  "admin-api/endpoints/subscriptions/set-subscriptions",
+                  "admin-api/endpoints/subscriptions/delete-subscriptions"
                 ]
               },
               {
@@ -560,7 +562,7 @@
                   "es/data-sources/events",
                   "es/data-sources/users",
                   "es/data-sources/goals",
-                  "es/data-sources/subscriptions"
+                  "es/data-sources/billing"
                 ]
               },
               {
@@ -694,12 +696,6 @@
                   "es/api-reference/endpoints/users/create-a-goal-for-a-user",
                   "es/api-reference/endpoints/users/update-a-goal-for-a-user",
                   "es/api-reference/endpoints/users/delete-a-users-goal",
-                  "es/api-reference/endpoints/users/get-a-users-subscriptions",
-                  "es/api-reference/endpoints/users/set-a-users-subscription",
-                  "es/api-reference/endpoints/users/delete-a-users-subscription",
-                  "es/api-reference/endpoints/users/get-a-users-purchases",
-                  "es/api-reference/endpoints/users/record-a-purchase-for-a-user",
-                  "es/api-reference/endpoints/users/refund-a-users-purchase",
                   "es/api-reference/endpoints/users/complete-an-objective-for-a-user",
                   "es/api-reference/endpoints/users/get-a-users-wrapped",
                   "es/api-reference/endpoints/users/get-user-preferences",
@@ -755,6 +751,14 @@
                   "es/admin-api/endpoints/plans/update-plans",
                   "es/admin-api/endpoints/plans/create-plans",
                   "es/admin-api/endpoints/plans/delete-plans"
+                ]
+              },
+              {
+                "group": "Suscripciones",
+                "pages": [
+                  "es/admin-api/endpoints/subscriptions/list-subscriptions",
+                  "es/admin-api/endpoints/subscriptions/set-subscriptions",
+                  "es/admin-api/endpoints/subscriptions/delete-subscriptions"
                 ]
               },
               {

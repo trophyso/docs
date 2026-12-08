@@ -3438,7 +3438,7 @@
         }
       ],
       "get": {
-        "description": "List plans that aren't archived, oldest first.",
+        "description": "List plans, oldest first. Deleted plans aren't included.",
         "operationId": "admin_plans_list",
         "x-fern-server-name": "admin",
         "x-fern-sdk-group-name": [
@@ -3508,7 +3508,7 @@
                         "price": 10,
                         "interval": "month",
                         "intervalCount": 1,
-                        "worth": null
+                        "worth": 120
                       },
                       {
                         "id": "550e8400-e29b-41d4-a716-446655440001",
@@ -3554,7 +3554,7 @@
         ]
       },
       "post": {
-        "description": "Create plans. A key that a plan that isn't archived has is an issue.",
+        "description": "Create plans. Each key must be unique among your plans.",
         "operationId": "admin_plans_create",
         "x-fern-server-name": "admin",
         "x-fern-sdk-group-name": [
@@ -3568,11 +3568,11 @@
         "x-codeSamples": [
           {
             "lang": "javascript",
-            "source": "import { TrophyApiClient } from '@trophyso/node';\n\nconst trophy = new TrophyApiClient({\n  apiKey: 'YOUR_API_KEY'\n});\n\nconst response = await trophy.admin.plans.create([\n  {\n    key: 'pro',\n    name: 'Pro',\n    price: 10,\n    interval: 'month'\n  },\n  {\n    key: 'quarterly',\n    name: 'Quarterly',\n    price: 25,\n    interval: 'month',\n    intervalCount: 3,\n    worth: 120\n  }\n]);\n"
+            "source": "import { TrophyApiClient } from '@trophyso/node';\n\nconst trophy = new TrophyApiClient({\n  apiKey: 'YOUR_API_KEY'\n});\n\nconst response = await trophy.admin.plans.create([\n  {\n    key: 'pro',\n    name: 'Pro',\n    price: 10,\n    interval: 'month',\n    worth: 120\n  },\n  {\n    key: 'quarterly',\n    name: 'Quarterly',\n    price: 25,\n    interval: 'month',\n    intervalCount: 3,\n    worth: 120\n  }\n]);\n"
           },
           {
             "lang": "python",
-            "source": "from trophy import TrophyApi\n\nclient = TrophyApi(api_key='YOUR_API_KEY')\n\nresponse = client.admin.plans.create([\n  {\n    \"key\": \"pro\",\n    \"name\": \"Pro\",\n    \"price\": 10,\n    \"interval\": \"month\"\n  },\n  {\n    \"key\": \"quarterly\",\n    \"name\": \"Quarterly\",\n    \"price\": 25,\n    \"interval\": \"month\",\n    \"interval_count\": 3,\n    \"worth\": 120\n  }\n])\n"
+            "source": "from trophy import TrophyApi\n\nclient = TrophyApi(api_key='YOUR_API_KEY')\n\nresponse = client.admin.plans.create([\n  {\n    \"key\": \"pro\",\n    \"name\": \"Pro\",\n    \"price\": 10,\n    \"interval\": \"month\",\n    \"worth\": 120\n  },\n  {\n    \"key\": \"quarterly\",\n    \"name\": \"Quarterly\",\n    \"price\": 25,\n    \"interval\": \"month\",\n    \"interval_count\": 3,\n    \"worth\": 120\n  }\n])\n"
           },
           {
             "lang": "go",
@@ -3594,7 +3594,8 @@
                       "key": "pro",
                       "name": "Pro",
                       "price": 10,
-                      "interval": "month"
+                      "interval": "month",
+                      "worth": 120
                     },
                     {
                       "key": "quarterly",
@@ -3658,7 +3659,7 @@
                           "price": 10,
                           "interval": "month",
                           "intervalCount": 1,
-                          "worth": null
+                          "worth": 120
                         },
                         {
                           "id": "550e8400-e29b-41d4-a716-446655440001",
@@ -3683,7 +3684,7 @@
                           "price": 100,
                           "interval": "year",
                           "intervalCount": 1,
-                          "worth": null
+                          "worth": 150
                         }
                       ],
                       "issues": [
@@ -3728,7 +3729,7 @@
         ]
       },
       "patch": {
-        "description": "Update plans by ID. Fields left out stay as they are. `null` clears `price` or `worth`, or `interval` with its `intervalCount`. Setting an interval sets `intervalCount` to 1 unless it's given. `key` can't be changed.",
+        "description": "Update plans by ID. Fields you leave out don't change, and `key` can't be changed. Set `price` to `null` to clear it, or `interval` to `null` to make the plan lifetime.",
         "operationId": "admin_plans_update",
         "x-fern-server-name": "admin",
         "x-fern-sdk-group-name": [
@@ -3742,11 +3743,11 @@
         "x-codeSamples": [
           {
             "lang": "javascript",
-            "source": "import { TrophyApiClient } from '@trophyso/node';\n\nconst trophy = new TrophyApiClient({\n  apiKey: 'YOUR_API_KEY'\n});\n\nconst response = await trophy.admin.plans.update([\n  {\n    id: '550e8400-e29b-41d4-a716-446655440000',\n    name: 'Pro (annual)',\n    price: 100,\n    interval: 'year'\n  },\n  {\n    id: '550e8400-e29b-41d4-a716-446655440001',\n    worth: null\n  }\n]);\n"
+            "source": "import { TrophyApiClient } from '@trophyso/node';\n\nconst trophy = new TrophyApiClient({\n  apiKey: 'YOUR_API_KEY'\n});\n\nconst response = await trophy.admin.plans.update([\n  {\n    id: '550e8400-e29b-41d4-a716-446655440000',\n    name: 'Pro (annual)',\n    price: 100,\n    interval: 'year'\n  },\n  {\n    id: '550e8400-e29b-41d4-a716-446655440001',\n    worth: 150\n  }\n]);\n"
           },
           {
             "lang": "python",
-            "source": "from trophy import TrophyApi\n\nclient = TrophyApi(api_key='YOUR_API_KEY')\n\nresponse = client.admin.plans.update([\n  {\n    \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n    \"name\": \"Pro (annual)\",\n    \"price\": 100,\n    \"interval\": \"year\"\n  },\n  {\n    \"id\": \"550e8400-e29b-41d4-a716-446655440001\",\n    \"worth\": None\n  }\n])\n"
+            "source": "from trophy import TrophyApi\n\nclient = TrophyApi(api_key='YOUR_API_KEY')\n\nresponse = client.admin.plans.update([\n  {\n    \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n    \"name\": \"Pro (annual)\",\n    \"price\": 100,\n    \"interval\": \"year\"\n  },\n  {\n    \"id\": \"550e8400-e29b-41d4-a716-446655440001\",\n    \"worth\": 150\n  }\n])\n"
           },
           {
             "lang": "go",
@@ -3772,7 +3773,7 @@
                     },
                     {
                       "id": "550e8400-e29b-41d4-a716-446655440001",
-                      "worth": null
+                      "worth": 150
                     }
                   ]
                 },
@@ -3807,7 +3808,7 @@
                           "price": 100,
                           "interval": "year",
                           "intervalCount": 1,
-                          "worth": null
+                          "worth": 150
                         }
                       ],
                       "issues": []
@@ -3823,7 +3824,7 @@
                           "price": 100,
                           "interval": "year",
                           "intervalCount": 1,
-                          "worth": null
+                          "worth": 150
                         }
                       ],
                       "issues": [
@@ -3873,7 +3874,7 @@
         ]
       },
       "delete": {
-        "description": "Delete plans by ID. A deleted plan is archived: its key can be used by a new plan, and subscriptions to it have no plan.",
+        "description": "Delete plans by ID. Subscriptions to a deleted plan stay, with `plan` set to `null`.",
         "operationId": "admin_plans_delete",
         "x-fern-server-name": "admin",
         "x-fern-sdk-group-name": [
@@ -4066,7 +4067,7 @@
                       "price": 10,
                       "interval": "month",
                       "intervalCount": 1,
-                      "worth": null
+                      "worth": 120
                     }
                   }
                 }
@@ -4105,6 +4106,447 @@
           }
         },
         "summary": "Get a plan by ID",
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ]
+      }
+    },
+    "/subscriptions": {
+      "servers": [
+        {
+          "url": "https://admin.trophy.so/v1",
+          "description": "Admin API"
+        }
+      ],
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/TenantId"
+        }
+      ],
+      "get": {
+        "description": "List a user's subscriptions, unexpired first, then newest first.",
+        "operationId": "admin_subscriptions_list",
+        "x-fern-server-name": "admin",
+        "x-fern-sdk-group-name": [
+          "admin",
+          "subscriptions"
+        ],
+        "x-fern-sdk-method-name": "list",
+        "tags": [
+          "Admin"
+        ],
+        "x-codeSamples": [
+          {
+            "lang": "javascript",
+            "source": "import { TrophyApiClient } from '@trophyso/node';\n\nconst trophy = new TrophyApiClient({\n  apiKey: 'YOUR_API_KEY'\n});\n\nconst subscriptions = await trophy.admin.subscriptions.list({\n  userId: 'user-123',\n  limit: 10,\n  skip: 0\n});\n"
+          },
+          {
+            "lang": "python",
+            "source": "from trophy import TrophyApi\n\nclient = TrophyApi(api_key='YOUR_API_KEY')\n\nsubscriptions = client.admin.subscriptions.list(\n  user_id=\"user-123\",\n  limit=10,\n  skip=0\n)\n"
+          },
+          {
+            "lang": "go",
+            "source": "import (\n  \"context\"\n\n  api \"github.com/trophyso/trophy-go\"\n  trophyclient \"github.com/trophyso/trophy-go/client\"\n  \"github.com/trophyso/trophy-go/option\"\n)\n\nclient := trophyclient.NewClient(\n  option.WithApiKey(\"YOUR_API_KEY\"),\n)\n\nresponse, err := client.Admin.Subscriptions.List(\n  context.TODO(),\n  &api.AdminSubscriptionsListRequest{UserID: \"user-123\"},\n)\n"
+          }
+        ],
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "query",
+            "description": "The user's ID in your database.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "user-123"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Number of records to return.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 10
+            },
+            "example": 10
+          },
+          {
+            "name": "skip",
+            "in": "query",
+            "description": "Number of records to skip from the start of the list.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0
+            },
+            "example": 0
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListSubscriptionsResponse"
+                },
+                "examples": {
+                  "Successful operation": {
+                    "value": [
+                      {
+                        "id": "3c2b1a0f-9e8d-4c7b-a6f5-e4d3c2b1a0f9",
+                        "userId": "user-123",
+                        "key": "sub_1QxYz",
+                        "plan": "pro",
+                        "product": "pro_monthly",
+                        "status": "active",
+                        "willRenew": true,
+                        "interval": "month",
+                        "intervalCount": 1,
+                        "price": 9.99,
+                        "currency": "USD",
+                        "startedAt": "2026-09-10T09:00:00.000Z",
+                        "trialEndsAt": "2026-09-17T09:00:00.000Z",
+                        "periodEndsAt": "2026-12-17T09:00:00.000Z",
+                        "endedAt": null,
+                        "created": "2026-09-10T09:00:01.000Z",
+                        "updated": "2026-11-17T09:00:02.000Z"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "User not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessible Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminErrorBody"
+                }
+              }
+            }
+          }
+        },
+        "summary": "List a user's subscriptions",
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ]
+      },
+      "put": {
+        "description": "Create or replace subscriptions, each matched by `userId` and `key`. Send the whole subscription each time: fields you leave out reset to their defaults.",
+        "operationId": "admin_subscriptions_set",
+        "x-fern-server-name": "admin",
+        "x-fern-sdk-group-name": [
+          "admin",
+          "subscriptions"
+        ],
+        "x-fern-sdk-method-name": "set",
+        "tags": [
+          "Admin"
+        ],
+        "x-codeSamples": [
+          {
+            "lang": "javascript",
+            "source": "import { TrophyApiClient } from '@trophyso/node';\n\nconst trophy = new TrophyApiClient({\n  apiKey: 'YOUR_API_KEY'\n});\n\nconst response = await trophy.admin.subscriptions.set([\n  {\n    userId: 'user-123',\n    key: 'sub_1QxYz',\n    plan: 'pro',\n    status: 'active',\n    product: 'pro_monthly',\n    periodEndsAt: '2026-12-17T09:00:00Z',\n    amount: 9.99,\n    currency: 'USD'\n  }\n]);\n"
+          },
+          {
+            "lang": "python",
+            "source": "from trophy import TrophyApi\n\nclient = TrophyApi(api_key='YOUR_API_KEY')\n\nresponse = client.admin.subscriptions.set([\n  {\n    \"user_id\": \"user-123\",\n    \"key\": \"sub_1QxYz\",\n    \"plan\": \"pro\",\n    \"status\": \"active\",\n    \"product\": \"pro_monthly\",\n    \"period_ends_at\": \"2026-12-17T09:00:00Z\",\n    \"amount\": 9.99,\n    \"currency\": \"USD\"\n  }\n])\n"
+          },
+          {
+            "lang": "go",
+            "source": "import (\n  \"context\"\n\n  api \"github.com/trophyso/trophy-go\"\n  trophyclient \"github.com/trophyso/trophy-go/client\"\n  \"github.com/trophyso/trophy-go/option\"\n)\n\nclient := trophyclient.NewClient(\n  option.WithApiKey(\"YOUR_API_KEY\"),\n)\n\nresponse, err := client.Admin.Subscriptions.Set(context.TODO(), api.SetSubscriptionsRequest{})\n"
+          }
+        ],
+        "requestBody": {
+          "description": "Array of subscriptions to create or replace. Maximum 100 subscriptions per request.",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetSubscriptionsRequest"
+              },
+              "examples": {
+                "A trial": {
+                  "value": [
+                    {
+                      "userId": "user-123",
+                      "key": "sub_1QxYz",
+                      "plan": "pro",
+                      "status": "trialing",
+                      "product": "pro_monthly",
+                      "startedAt": "2026-09-10T09:00:00Z",
+                      "trialEndsAt": "2026-09-17T09:00:00Z",
+                      "periodEndsAt": "2026-09-17T09:00:00Z"
+                    }
+                  ]
+                },
+                "A renewal, with its payment": {
+                  "value": [
+                    {
+                      "userId": "user-123",
+                      "key": "sub_1QxYz",
+                      "plan": "pro",
+                      "status": "active",
+                      "product": "pro_monthly",
+                      "startedAt": "2026-09-10T09:00:00Z",
+                      "trialEndsAt": "2026-09-17T09:00:00Z",
+                      "periodEndsAt": "2026-12-17T09:00:00Z",
+                      "amount": 9.99,
+                      "currency": "USD"
+                    }
+                  ]
+                },
+                "Cancelled at the end of its period": {
+                  "value": [
+                    {
+                      "userId": "user-123",
+                      "key": "sub_1QxYz",
+                      "plan": "pro",
+                      "status": "active",
+                      "willRenew": false,
+                      "periodEndsAt": "2026-12-17T09:00:00Z"
+                    }
+                  ]
+                },
+                "A lifetime plan": {
+                  "value": [
+                    {
+                      "userId": "user-123",
+                      "key": "order_8812",
+                      "plan": "lifetime",
+                      "status": "active",
+                      "amount": 199,
+                      "currency": "USD"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SetSubscriptionsResponse"
+                },
+                "examples": {
+                  "Mixed success and errors": {
+                    "value": {
+                      "subscriptions": [
+                        {
+                          "id": "3c2b1a0f-9e8d-4c7b-a6f5-e4d3c2b1a0f9",
+                          "userId": "user-123",
+                          "key": "sub_1QxYz",
+                          "plan": "pro",
+                          "product": "pro_monthly",
+                          "status": "active",
+                          "willRenew": true,
+                          "interval": "month",
+                          "intervalCount": 1,
+                          "price": 9.99,
+                          "currency": "USD",
+                          "startedAt": "2026-09-10T09:00:00.000Z",
+                          "trialEndsAt": "2026-09-17T09:00:00.000Z",
+                          "periodEndsAt": "2026-12-17T09:00:00.000Z",
+                          "endedAt": null,
+                          "created": "2026-09-10T09:00:01.000Z",
+                          "updated": "2026-11-17T09:00:02.000Z"
+                        }
+                      ],
+                      "issues": [
+                        {
+                          "index": 1,
+                          "severity": "error",
+                          "message": "User does not exist"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessible Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminErrorBody"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Create or replace subscriptions",
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ]
+      },
+      "delete": {
+        "description": "Delete subscriptions by ID. Their history is kept. Setting the same user and key again creates a new subscription with a new ID.",
+        "operationId": "admin_subscriptions_delete",
+        "x-fern-server-name": "admin",
+        "x-fern-sdk-group-name": [
+          "admin",
+          "subscriptions"
+        ],
+        "x-fern-sdk-method-name": "delete",
+        "tags": [
+          "Admin"
+        ],
+        "x-codeSamples": [
+          {
+            "lang": "javascript",
+            "source": "import { TrophyApiClient } from '@trophyso/node';\n\nconst trophy = new TrophyApiClient({\n  apiKey: 'YOUR_API_KEY'\n});\n\nconst response = await trophy.admin.subscriptions.delete({\n  ids: [\n    '3c2b1a0f-9e8d-4c7b-a6f5-e4d3c2b1a0f9'\n  ]\n});\n"
+          },
+          {
+            "lang": "python",
+            "source": "from trophy import TrophyApi\n\nclient = TrophyApi(api_key='YOUR_API_KEY')\n\nresponse = client.admin.subscriptions.delete(\n  ids=[\n    '3c2b1a0f-9e8d-4c7b-a6f5-e4d3c2b1a0f9'\n  ]\n)\n"
+          },
+          {
+            "lang": "go",
+            "source": "import (\n  \"context\"\n\n  api \"github.com/trophyso/trophy-go\"\n  trophyclient \"github.com/trophyso/trophy-go/client\"\n  \"github.com/trophyso/trophy-go/option\"\n)\n\nclient := trophyclient.NewClient(\n  option.WithApiKey(\"YOUR_API_KEY\"),\n)\n\nresponse, err := client.Admin.Subscriptions.Delete(context.TODO(), nil)\n"
+          }
+        ],
+        "parameters": [
+          {
+            "name": "ids",
+            "in": "query",
+            "description": "Subscription IDs to delete. Repeat the query param or provide a comma-separated list.",
+            "required": true,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "minItems": 1,
+              "maxItems": 100
+            },
+            "style": "form",
+            "explode": true,
+            "examples": {
+              "Multiple query params": {
+                "value": [
+                  "3c2b1a0f-9e8d-4c7b-a6f5-e4d3c2b1a0f9",
+                  "550e8400-e29b-41d4-a716-446655440001"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeleteSubscriptionsResponse"
+                },
+                "examples": {
+                  "Success with no issues": {
+                    "value": {
+                      "deleted": [
+                        {
+                          "id": "3c2b1a0f-9e8d-4c7b-a6f5-e4d3c2b1a0f9"
+                        }
+                      ],
+                      "issues": []
+                    }
+                  },
+                  "Mixed success and errors": {
+                    "value": {
+                      "deleted": [
+                        {
+                          "id": "3c2b1a0f-9e8d-4c7b-a6f5-e4d3c2b1a0f9"
+                        }
+                      ],
+                      "issues": [
+                        {
+                          "id": "not-a-uuid",
+                          "severity": "error",
+                          "message": "id must be a valid UUID"
+                        },
+                        {
+                          "id": "550e8400-e29b-41d4-a716-446655440999",
+                          "severity": "error",
+                          "message": "Subscription not found by ID"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessible Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminErrorBody"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Delete subscriptions",
         "security": [
           {
             "ApiKeyAuth": []
@@ -11378,12 +11820,12 @@
       "CreatePlanRequestItem": {
         "title": "CreatePlanRequestItem",
         "type": "object",
-        "description": "A plan to create. Prices and worths are in the settings' `currency`.",
+        "description": "A plan to create. Amounts are in your settings' `currency`.",
         "properties": {
           "key": {
             "type": "string",
             "pattern": "^[A-Za-z0-9_-]{1,100}$",
-            "description": "The plan key, unique among plans that aren't archived. 1-100 letters, numbers, hyphens or underscores; not `plural` or `singular`. It can't be changed.",
+            "description": "A unique key for the plan, used to set subscriptions to it. 1–100 letters, numbers, hyphens or underscores, except `plural` and `singular`. Can't be changed.",
             "example": "pro"
           },
           "name": {
@@ -11399,7 +11841,7 @@
               "null"
             ],
             "minimum": 0,
-            "description": "The price per `intervalCount` intervals, or per lifetime purchase without an interval.",
+            "description": "The price per billing period, or the one-time price of a lifetime plan.",
             "example": 10
           },
           "interval": {
@@ -11411,7 +11853,7 @@
                 "type": "null"
               }
             ],
-            "description": "The unit of the billing period. Leave it out, or `null`, for a lifetime plan.",
+            "description": "How often the plan renews. Leave it out, or `null`, for a lifetime plan.",
             "example": "month"
           },
           "intervalCount": {
@@ -11420,48 +11862,47 @@
               "null"
             ],
             "minimum": 1,
-            "description": "How many intervals a billing period is, like 3 months for a quarterly plan. Defaults to 1 with an interval; needs an interval.",
+            "maximum": 100,
+            "description": "How many intervals make one billing period, like 3 with `interval: month` for a quarterly plan. Defaults to 1. Needs an `interval`.",
             "example": 1
           },
           "worth": {
-            "type": [
-              "number",
-              "null"
-            ],
+            "type": "number",
             "exclusiveMinimum": 0,
-            "description": "What a user subscribing to the plan is worth, like its lifetime value. Without one, its worth is a year of its price.",
+            "description": "What a subscriber to the plan is worth to you, like their lifetime value (LTV).",
             "example": 120
           }
         },
         "required": [
           "key",
-          "name"
+          "name",
+          "worth"
         ]
       },
       "AdminPlan": {
         "title": "AdminPlan",
         "type": "object",
-        "description": "A plan. Prices and worths are in the settings' `currency`.",
+        "description": "A plan. Amounts are in your settings' `currency`.",
         "properties": {
           "id": {
             "type": "string",
             "format": "uuid",
-            "description": "The UUID of the plan."
+            "description": "The plan's ID."
           },
           "key": {
             "type": "string",
-            "description": "The plan key."
+            "description": "The plan's key."
           },
           "name": {
             "type": "string",
-            "description": "The plan name."
+            "description": "The plan's name."
           },
           "price": {
             "type": [
               "number",
               "null"
             ],
-            "description": "The price per `intervalCount` intervals, or per lifetime purchase without an interval."
+            "description": "The price per billing period, or the one-time price of a lifetime plan."
           },
           "interval": {
             "oneOf": [
@@ -11472,21 +11913,18 @@
                 "type": "null"
               }
             ],
-            "description": "The unit of the billing period; `null` for a lifetime plan."
+            "description": "How often the plan renews; `null` for a lifetime plan."
           },
           "intervalCount": {
             "type": [
               "integer",
               "null"
             ],
-            "description": "How many intervals a billing period is; `null` for a lifetime plan."
+            "description": "How many intervals make one billing period; `null` for a lifetime plan."
           },
           "worth": {
-            "type": [
-              "number",
-              "null"
-            ],
-            "description": "What a user subscribing to the plan is worth; `null` for a year of its price."
+            "type": "number",
+            "description": "What a subscriber to the plan is worth to you, like their lifetime value (LTV)."
           }
         },
         "required": [
@@ -11537,19 +11975,19 @@
       "UpdatePlanRequestItem": {
         "title": "UpdatePlanRequestItem",
         "type": "object",
-        "description": "A plan update. `id` is required; fields left out stay as they are. `key` cannot be changed through this endpoint.",
+        "description": "Changes to a plan. Fields you leave out don't change.",
         "properties": {
           "id": {
             "type": "string",
             "format": "uuid",
-            "description": "The UUID of the plan to update.",
+            "description": "The plan's ID.",
             "example": "550e8400-e29b-41d4-a716-446655440000"
           },
           "name": {
             "type": "string",
             "minLength": 1,
             "maxLength": 200,
-            "description": "The updated plan name.",
+            "description": "The new name.",
             "example": "Pro (annual)"
           },
           "price": {
@@ -11558,7 +11996,7 @@
               "null"
             ],
             "minimum": 0,
-            "description": "The updated price, or `null` to clear it.",
+            "description": "The new price, or `null` to clear it.",
             "example": 100
           },
           "interval": {
@@ -11570,7 +12008,7 @@
                 "type": "null"
               }
             ],
-            "description": "The updated interval, which sets `intervalCount` to 1 unless it's given, or `null` to make the plan lifetime and clear `intervalCount`.",
+            "description": "The new interval, which resets `intervalCount` to 1 unless you send one. `null` makes the plan lifetime.",
             "example": "year"
           },
           "intervalCount": {
@@ -11579,16 +12017,14 @@
               "null"
             ],
             "minimum": 1,
-            "description": "The updated interval count. Needs an interval; `null` only with `interval` set to `null`.",
+            "maximum": 100,
+            "description": "The new interval count. Needs an interval.",
             "example": 1
           },
           "worth": {
-            "type": [
-              "number",
-              "null"
-            ],
+            "type": "number",
             "exclusiveMinimum": 0,
-            "description": "The updated worth, or `null` to clear it.",
+            "description": "The new worth (LTV).",
             "example": 120
           }
         },
@@ -11652,6 +12088,314 @@
         "description": "A paginated list of plans.",
         "items": {
           "$ref": "#/components/schemas/AdminPlan"
+        }
+      },
+      "AdminSubscriptionStatus": {
+        "title": "AdminSubscriptionStatus",
+        "type": "string",
+        "enum": [
+          "trialing",
+          "active",
+          "past_due",
+          "paused",
+          "expired"
+        ],
+        "description": "`trialing`: in a trial. `active`: paid up, or lifetime. `past_due`: a payment failed and is being retried; the user keeps access. `paused`: payments are paused. `expired`: ended; the user no longer has the plan."
+      },
+      "AdminSubscription": {
+        "title": "AdminSubscription",
+        "type": "object",
+        "description": "A user's subscription to one of your plans.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The subscription's ID.",
+            "example": "3c2b1a0f-9e8d-4c7b-a6f5-e4d3c2b1a0f9"
+          },
+          "userId": {
+            "type": "string",
+            "description": "The user's ID in your database.",
+            "example": "user-123"
+          },
+          "key": {
+            "type": "string",
+            "description": "The subscription's key, unique per user.",
+            "example": "sub_1QxYz"
+          },
+          "plan": {
+            "type": "string",
+            "nullable": true,
+            "description": "The plan's key, or `null` if the plan was deleted.",
+            "example": "pro"
+          },
+          "product": {
+            "type": "string",
+            "nullable": true,
+            "description": "Your product ID, like your payment provider's.",
+            "example": "pro_monthly"
+          },
+          "status": {
+            "$ref": "#/components/schemas/AdminSubscriptionStatus"
+          },
+          "willRenew": {
+            "type": "boolean",
+            "description": "Whether it renews at the end of the billing period. `false` once the user cancels.",
+            "example": true
+          },
+          "interval": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AdminPlanInterval"
+              }
+            ],
+            "nullable": true,
+            "description": "How often it renews; `null` for lifetime."
+          },
+          "intervalCount": {
+            "type": "integer",
+            "nullable": true,
+            "description": "How many intervals make one billing period; `null` for lifetime.",
+            "example": 1
+          },
+          "price": {
+            "type": "number",
+            "nullable": true,
+            "description": "The price per billing period, in `currency`.",
+            "example": 9.99
+          },
+          "currency": {
+            "type": "string",
+            "nullable": true,
+            "description": "The currency of `price`, as an ISO 4217 code.",
+            "example": "USD"
+          },
+          "startedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When it started.",
+            "example": "2026-09-10T09:00:00.000Z"
+          },
+          "trialEndsAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "description": "When the trial ends.",
+            "example": "2026-09-17T09:00:00.000Z"
+          },
+          "periodEndsAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "description": "When the current billing period ends.",
+            "example": "2026-12-17T09:00:00.000Z"
+          },
+          "endedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "description": "When it ended. Only set for expired subscriptions."
+          },
+          "created": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When the subscription was created.",
+            "example": "2026-09-10T09:00:01.000Z"
+          },
+          "updated": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When the subscription was last changed.",
+            "example": "2026-11-17T09:00:02.000Z"
+          }
+        },
+        "required": [
+          "id",
+          "userId",
+          "key",
+          "plan",
+          "product",
+          "status",
+          "willRenew",
+          "interval",
+          "intervalCount",
+          "price",
+          "currency",
+          "startedAt",
+          "trialEndsAt",
+          "periodEndsAt",
+          "endedAt",
+          "created",
+          "updated"
+        ]
+      },
+      "SetSubscriptionRequestItem": {
+        "title": "SetSubscriptionRequestItem",
+        "type": "object",
+        "description": "A subscription as it is now. Fields you leave out reset to their defaults. Times are ISO 8601; without an offset, they're in the user's timezone.",
+        "properties": {
+          "userId": {
+            "type": "string",
+            "description": "The user's ID in your database.",
+            "example": "user-123"
+          },
+          "key": {
+            "type": "string",
+            "description": "The subscription's key, unique per user, like your payment provider's subscription ID. 1–100 letters, numbers, hyphens or underscores.",
+            "example": "sub_1QxYz"
+          },
+          "plan": {
+            "type": "string",
+            "description": "The plan's key.",
+            "example": "pro"
+          },
+          "status": {
+            "$ref": "#/components/schemas/AdminSubscriptionStatus"
+          },
+          "product": {
+            "type": "string",
+            "nullable": true,
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "Your product ID, like your payment provider's.",
+            "example": "pro_monthly"
+          },
+          "willRenew": {
+            "type": "boolean",
+            "description": "Whether it renews at the end of the billing period. Set it to `false` once the user cancels. Defaults to `true`, or `false` for expired and lifetime subscriptions.",
+            "example": true
+          },
+          "interval": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AdminPlanInterval"
+              }
+            ],
+            "nullable": true,
+            "description": "How often it renews. Defaults to the plan's. `null` makes it lifetime, which can't have a `periodEndsAt`, be `trialing` or renew."
+          },
+          "intervalCount": {
+            "type": "integer",
+            "nullable": true,
+            "minimum": 1,
+            "description": "How many intervals make one billing period. Needs an `interval`; defaults to 1.",
+            "example": 1
+          },
+          "price": {
+            "type": "number",
+            "nullable": true,
+            "minimum": 0,
+            "description": "The price per billing period, with a `currency`. Defaults to the plan's price in your settings' currency, so send a `price` with any other currency.",
+            "example": 9.99
+          },
+          "currency": {
+            "$ref": "#/components/schemas/AdminCurrency",
+            "nullable": true,
+            "description": "The currency of `price` and `amount`, as an ISO 4217 code."
+          },
+          "startedAt": {
+            "type": "string",
+            "description": "When it started. Defaults to when it was first set.",
+            "example": "2026-09-10T09:00:00Z"
+          },
+          "trialEndsAt": {
+            "type": "string",
+            "nullable": true,
+            "description": "When the trial ends. Can't be before `startedAt`.",
+            "example": "2026-09-17T09:00:00Z"
+          },
+          "periodEndsAt": {
+            "type": "string",
+            "nullable": true,
+            "description": "When the current billing period ends. Can't be before `startedAt`.",
+            "example": "2026-12-17T09:00:00Z"
+          },
+          "endedAt": {
+            "type": "string",
+            "nullable": true,
+            "description": "When it ended. Only for expired subscriptions. Defaults to when it became expired.",
+            "example": "2026-12-17T09:00:00Z"
+          },
+          "amount": {
+            "type": "number",
+            "nullable": true,
+            "minimum": 0,
+            "description": "A payment to record with this change, like a renewal, in `currency`.",
+            "example": 9.99
+          }
+        },
+        "required": [
+          "userId",
+          "key",
+          "plan",
+          "status"
+        ]
+      },
+      "SetSubscriptionsRequest": {
+        "title": "SetSubscriptionsRequest",
+        "type": "array",
+        "description": "Subscriptions to create or replace.",
+        "items": {
+          "$ref": "#/components/schemas/SetSubscriptionRequestItem"
+        },
+        "minItems": 1,
+        "maxItems": 100
+      },
+      "SetSubscriptionsResponse": {
+        "title": "SetSubscriptionsResponse",
+        "type": "object",
+        "description": "Response containing the subscriptions written and any per-item issues.",
+        "properties": {
+          "subscriptions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminSubscription"
+            },
+            "description": "Array of subscriptions created or replaced, in the request's order."
+          },
+          "issues": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminIssue"
+            },
+            "description": "Array of issues for subscriptions that couldn't be saved, by index."
+          }
+        },
+        "required": [
+          "subscriptions",
+          "issues"
+        ]
+      },
+      "DeleteSubscriptionsResponse": {
+        "title": "DeleteSubscriptionsResponse",
+        "type": "object",
+        "description": "Response containing deleted subscriptions represented by ID and any per-item issues, including invalid or missing subscription IDs.",
+        "properties": {
+          "deleted": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DeletedResource"
+            },
+            "description": "Array of deleted subscriptions represented by ID."
+          },
+          "issues": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminIssue"
+            },
+            "description": "Array of issues encountered during subscription deletion."
+          }
+        },
+        "required": [
+          "deleted",
+          "issues"
+        ]
+      },
+      "ListSubscriptionsResponse": {
+        "title": "ListSubscriptionsResponse",
+        "type": "array",
+        "description": "A paginated list of a user's subscriptions.",
+        "items": {
+          "$ref": "#/components/schemas/AdminSubscription"
         }
       },
       "CreatePointsBoostRequestItem": {
@@ -12937,7 +13681,7 @@
           "ZAR",
           "ZWL"
         ],
-        "description": "A three-letter ISO 4217 currency code. Plans' prices and worths are in it.",
+        "description": "Your business's primary currency, as an ISO 4217 code. Plan prices and worths use it.",
         "example": "USD"
       },
       "AdminSettingsBranding": {

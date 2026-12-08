@@ -22,12 +22,12 @@ La mensajería agéntica admite cuatro tipos de objetivos que cubren todas las e
 - **Conversión** acerca a los usuarios a pagar tus planes, como empezar una suscripción o mejorar su plan.
 - **Retención** hace que los usuarios sigan volviendo a tu app. Es el objetivo predeterminado: si no defines ningún otro objetivo, la mensajería agéntica trabaja para la retención.
 
-Puedes tener varios objetivos de cada tipo, salvo de retención, hasta 10 en total. Cada uno se mide con tus [métricas](/es/data-sources/metrics) o [suscripciones](/es/data-sources/subscriptions):
+Puedes tener varios objetivos de cada tipo, salvo de retención, hasta 10 en total. Cada uno se mide con tus [métricas](/es/data-sources/metrics) o [suscripciones](/es/data-sources/billing#user-subscriptions):
 
 | Tipo       | Se cumple cuando                                                                                             | Los agentes trabajan en él para                      |
 | ---------- | ------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------- |
-| Activación | El total de una métrica alcanza un objetivo, o lo [marcas como completado](#activation-by-api), en un número de días (de 1 a 30) desde el registro | Los usuarios nuevos que no lo cumplen, hasta que terminan esos días |
-| Engagement | El usuario está activo en sus métricas suficientes días de los últimos 7, o según cuánto hace de una métrica cada semana | Todos los usuarios                                   |
+| Activación | El total de una métrica alcanza un objetivo, o lo [marcas como completado](#activation-by-api), dentro de su ventana de activación, de 1 a 30 días desde el registro | Los usuarios nuevos que no lo cumplen, hasta que termina la ventana |
+| Engagement | **Habitual**: el usuario está activo en sus métricas suficientes días de los últimos 7. **Volume**: no hay un umbral que cumplir; los agentes maximizan cuánto hacen los usuarios de una métrica | Todos los usuarios |
 | Conversión | El usuario tiene una suscripción a uno de sus planes que está activa y se renueva, o que es una compra de por vida. También puede contar las pruebas que se renuevan | Los usuarios que no lo cumplen                       |
 | Retención  | El usuario está activo alguno de los últimos 7 días                                                          | Todos los usuarios                                   |
 
@@ -51,13 +51,13 @@ Para completar los datos de usuarios que completaron el objetivo antes de que em
 
 ## Cuánto valen los objetivos {#what-objectives-are-worth}
 
-Cada objetivo tiene un valor: lo que vale un resultado para tu negocio, en tu [moneda](/es/data-sources/subscriptions#currency). Por ejemplo, que un usuario se suscriba a tu plan Pro puede valer 100 $, y que un usuario se active, 5 $.
+Cada objetivo tiene un valor: lo que vale un resultado para tu negocio, en tu [moneda](/es/data-sources/billing#currency). Por ejemplo, que un usuario se suscriba a tu plan Pro puede valer 100 $, y que un usuario se active, 5 $.
 
 | Tipo       | Valor                                                                                                  |
 | ---------- | ------------------------------------------------------------------------------------------------------ |
 | Activación | Lo que vale cada usuario activado                                                                      |
-| Engagement | Lo que vale cada semana que lo cumple, o cada unidad de su métrica                                     |
-| Conversión | Lo que valen sus [planes](/es/data-sources/subscriptions#plans), así que un plan más valioso cuenta más |
+| Engagement | Habitual: lo que vale cada semana que lo cumple. Volume: lo que vale cada unidad de su métrica          |
+| Conversión | El LTV de sus [planes](/es/data-sources/billing#plans), así que un plan más valioso cuenta más        |
 | Retención  | Lo que vale cada semana que se retiene a un usuario                                                    |
 
 Los agentes valoran cada mensaje que podrían enviar según la probabilidad de que haga avanzar cada objetivo que se aplica al usuario y lo que vale cada uno, y lo comparan con el coste de enviarlo. Solo envían cuando un mensaje vale más de lo que cuesta, para perseguir los resultados que más importan.
@@ -66,13 +66,13 @@ Los agentes también se adaptan a cada usuario, porque solo cuentan los objetivo
 
 ## Ver los objetivos {#viewing-objectives}
 
-Tus objetivos aparecen en la página [Objectives](https://app.trophy.so/agentic-messaging/objectives), dentro de **Agentic messaging** en el panel de Trophy, con una sección para cada tipo: lo que cuenta cada objetivo, su meta y número de días, y su valor.
+Tus objetivos aparecen en la página [Objectives](https://app.trophy.so/agentic-messaging/objectives), dentro de **Agentic messaging** en el panel de Trophy, con una tabla para cada tipo, ordenada por valor: el nombre de cada objetivo, lo que cuenta y su valor.
 
 <Note>
   Los objetivos se definen con el equipo de Trophy durante el
   [despliegue](/es/agentic-messaging/rollout). Para cambiar tus objetivos, contacta
   con tu persona de contacto en Trophy o [escríbenos](mailto:support@trophy.so).
-  Puedes gestionar tú mismo tus [planes](/es/data-sources/subscriptions#plans) y
+  Puedes gestionar tú mismo tus [planes](/es/data-sources/billing#plans) y
   tu moneda.
 </Note>
 

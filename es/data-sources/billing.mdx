@@ -1,0 +1,223 @@
+---
+title: Facturación
+description: Aprende a indicar a Trophy los planes que vendes y a cuáles se suscribe cada usuario, para que la mensajería agéntica trabaje para convertir usuarios a tus planes.
+og:description: Indica a Trophy los planes que vendes y a cuáles se suscribe o
+  prueba cada usuario. Los agentes los usan para trabajar en tus objetivos de
+  conversión.
+icon: credit-card
+---
+
+import AdminSetSubscriptionsRequestBlock from "../../snippets/admin-set-subscriptions-request-block.mdx";
+
+## ¿Qué es la facturación? {#what-is-billing}
+
+La facturación indica a Trophy lo que paga cada usuario. Tiene dos partes:
+
+- Los **planes** son lo que vendes, como Pro y Team. Los configuras una vez, en la página [Billing](https://app.trophy.so/billing) o con la [API de Administración](/es/admin-api/endpoints/plans/list-plans).
+- Las **suscripciones** son los planes que paga o prueba cada usuario. Las mantienes al día con la [API de Administración](/es/admin-api/endpoints/subscriptions/set-subscriptions), normalmente cada vez que tu proveedor de pagos te avisa de que una suscripción ha cambiado.
+
+La [mensajería agéntica](/es/agentic-messaging/overview) usa las suscripciones para trabajar en tus [objetivos de conversión](/es/agentic-messaging/objectives#types-of-objectives): sabe qué usuarios ya pagan un plan, cuáles lo están probando y a cuáles intentar convertir.
+
+## Moneda {#currency}
+
+La moneda principal de tu negocio es la moneda de los precios de tus planes y de lo que valen tus planes y tus [objetivos](/es/agentic-messaging/objectives). Es USD salvo que la cambies. Configúrala en la página [Billing](https://app.trophy.so/billing), dentro de **Data sources** en el panel de Trophy, o con `currency` en el endpoint de [ajustes de la organización](/es/admin-api/endpoints/settings/update-organization-settings). Es un código ISO 4217, como `EUR`.
+
+Cada suscripción tiene su propia moneda, así que un usuario puede pagar en una moneda distinta de la tuya.
+
+## Planes {#plans}
+
+Un plan es algo que vendes. Añade tus planes en la página [Billing](https://app.trophy.so/billing), que también muestra cuántos usuarios pagan o prueban cada uno, o con el endpoint para [crear planes](/es/admin-api/endpoints/plans/create-plans).
+
+<ParamField path="key" type="string" required={true}>
+  La clave única para referirte al plan desde la API. De 1 a 100 letras,
+  números, guiones o guiones bajos, y no se puede cambiar. `plural` y
+  `singular` están reservadas.
+</ParamField>
+
+<ParamField path="name" type="string" required={true}>
+  El nombre del plan, como "Pro".
+</ParamField>
+
+<ParamField path="worth" type="number" required={true}>
+  Lo que vale para ti un suscriptor del plan, en tu moneda, como su valor de
+  vida (LTV). El panel lo llama **LTV** y lo rellena con un año del precio del
+  plan hasta que introduces el tuyo.
+</ParamField>
+
+<ParamField path="price" type="number">
+  El precio del plan por cada periodo de facturación, en tu moneda, o su precio
+  único si es un plan de por vida.
+</ParamField>
+
+<ParamField path="interval" type="string">
+  Cada cuánto se renueva el plan: `day`, `week`, `month` o `year`. Omítelo para
+  un plan de por vida, que los usuarios pagan una sola vez.
+</ParamField>
+
+<ParamField path="intervalCount" type="number" default="1">
+  Cuántos intervalos forman un periodo de facturación, hasta 100, como 3 meses
+  para un plan trimestral. Solo para planes con `interval`.
+</ParamField>
+
+El valor de un plan es lo que persiguen los agentes cuando intentan convertir a un usuario a él, así que un plan más valioso cuenta más.
+
+Eliminar un plan lo archiva. Su clave queda libre para un plan nuevo, y sus suscripciones siguen siendo del usuario pero ya no tienen plan, así que no cuentan para ningún objetivo. Los planes se copian entre [entornos](/es/platform/environments) igual que las métricas.
+
+## Suscripciones {#user-subscriptions}
+
+Una suscripción es uno de tus planes que un usuario paga o prueba. Cada una tiene una `key` que eliges tú, única para ese usuario, como el ID de suscripción de tu proveedor de pagos. El usuario debe existir ya en Trophy, así que [identifica al usuario](/es/data-sources/users) antes de configurar sus suscripciones.
+
+### Atributos clave {#subscription-attributes}
+
+<ParamField path="userId" type="string" required={true}>
+  El ID del usuario en tu base de datos.
+</ParamField>
+
+<ParamField path="key" type="string" required={true}>
+  La clave de la suscripción, única por usuario, como el ID de suscripción de
+  tu proveedor de pagos. De 1 a 100 letras, números, guiones o guiones bajos.
+</ParamField>
+
+<ParamField path="plan" type="string" required={true}>
+  La clave del [plan](#plans) al que corresponde la suscripción.
+</ParamField>
+
+<ParamField path="status" type="string" required={true}>
+  En qué punto está la suscripción: `trialing`, `active`, `past_due`, `paused`
+  o `expired`. Consulta los [estados](#statuses).
+</ParamField>
+
+<ParamField path="product" type="string">
+  El ID de tu producto, como el ID de precio o de producto de tu proveedor de
+  pagos.
+</ParamField>
+
+<ParamField path="willRenew" type="boolean" default="true">
+  Si la suscripción se renueva al final del periodo de facturación. Ponlo en
+  `false` cuando el usuario cancele pero conserve el plan hasta el final del
+  periodo. Las suscripciones caducadas y las de por vida no se pueden renovar.
+</ParamField>
+
+<ParamField path="interval" type="string">
+  Cada cuánto se renueva la suscripción: `day`, `week`, `month` o `year`. Por
+  defecto, el del plan. Ponlo en `null` para una compra de por vida del plan.
+</ParamField>
+
+<ParamField path="intervalCount" type="number" default="1">
+  Cuántos intervalos forman un periodo de facturación, como 3 para un plan
+  trimestral. Solo con `interval`.
+</ParamField>
+
+<ParamField path="price" type="number">
+  El precio por periodo de facturación. Por defecto, el precio del plan, en tu
+  moneda.
+</ParamField>
+
+<ParamField path="currency" type="string">
+  El código ISO 4217 de `price` y `amount`, como `USD`. Por defecto, tu moneda,
+  así que envía un `price` con cualquier otra moneda.
+</ParamField>
+
+<ParamField path="startedAt" type="string">
+  Cuándo empezó la suscripción. Por defecto, cuando la configuraste por
+  primera vez.
+</ParamField>
+
+<ParamField path="trialEndsAt" type="string">
+  Cuándo termina la prueba de la suscripción.
+</ParamField>
+
+<ParamField path="periodEndsAt" type="string">
+  Cuándo termina el periodo de facturación actual. Las suscripciones de por
+  vida no tienen.
+</ParamField>
+
+<ParamField path="endedAt" type="string">
+  Cuándo terminó la suscripción. Solo para suscripciones caducadas, y por
+  defecto es cuando la suscripción pasó a caducada.
+</ParamField>
+
+<ParamField path="amount" type="number">
+  Un pago que registrar con este cambio, como el de una renovación, en
+  `currency`.
+</ParamField>
+
+Las horas son fechas y horas ISO 8601. Una hora sin desfase, como `2026-12-17T09:00:00`, está en la zona horaria del usuario, así que configura el [`tz`](/es/data-sources/users#optional-attributes) del usuario. `trialEndsAt`, `periodEndsAt` y `endedAt` no pueden ser anteriores a `startedAt`.
+
+### Estados {#statuses}
+
+| `status`   | Cuándo                                                     |
+| ---------- | ---------------------------------------------------------- |
+| `trialing` | El usuario está en una prueba                              |
+| `active`   | El usuario ha pagado y la suscripción está al día, o es una compra de por vida |
+| `past_due` | Un pago falló y se está reintentando, y el usuario aún tiene el plan |
+| `paused`   | Los pagos están en pausa                                   |
+| `expired`  | La suscripción ha terminado, así que el usuario ya no tiene el plan |
+
+Un usuario paga un plan mientras una de sus suscripciones a él está `active` o `past_due`, y lo prueba mientras una está `trialing`. Una compra de por vida de un plan es una suscripción `active` sin `interval`.
+
+### Configurar suscripciones {#setting-subscriptions}
+
+Configura suscripciones con el endpoint para [crear o reemplazar suscripciones](/es/admin-api/endpoints/subscriptions/set-subscriptions), hasta 100 cada vez. Cada una se identifica por su `userId` y su `key`: el endpoint crea la suscripción la primera vez y la reemplaza a partir de entonces. Todos los campos se configuran cada vez, y los que omites vuelven a sus valores por defecto, así que envía la suscripción completa tal como está ahora, como cuando tu proveedor de pagos te avisa de que ha cambiado.
+
+Esta es una suscripción que empezó con una prueba y se está renovando:
+
+<AdminSetSubscriptionsRequestBlock />
+
+Envía `amount` con el cambio que trajo un pago, como una renovación. Cuando un usuario cancele, pon `willRenew` en `false`. Cuando la suscripción termine, pon su `status` en `expired`.
+
+La respuesta devuelve las suscripciones que configuró y un problema por cada una que no pudo configurar, según su índice en la petición: por ejemplo, un usuario que no existe o un plan que no tienes. Las suscripciones se configuran en orden, así que una posterior con el mismo usuario y clave se aplica sobre una anterior.
+
+Trophy guarda el historial de cada suscripción, como cuándo empezó, pasó de prueba a pago, se renovó, cambió de plan o caducó, y puedes verlo en la pestaña **Subscriptions** del perfil de cada usuario en el panel. Configurar una suscripción por primera vez solo registra que empezó, y que caducó si está `expired`, así que puedes importar las suscripciones que ya tienen tus usuarios.
+
+### Eliminar suscripciones {#deleting-subscriptions}
+
+Elimina suscripciones por sus ID con el endpoint para [eliminar suscripciones](/es/admin-api/endpoints/subscriptions/delete-subscriptions). Su historial se conserva, y configurar de nuevo el mismo usuario y clave crea una suscripción nueva con un ID nuevo. Para registrar que una suscripción terminó, pon su `status` en `expired`, para que Trophy la guarde como una suscripción pasada del usuario.
+
+### Obtener suscripciones {#retrieving-subscriptions}
+
+El endpoint para [listar suscripciones](/es/admin-api/endpoints/subscriptions/list-subscriptions) devuelve las suscripciones de un usuario, primero las que no han caducado y después de la más reciente a la más antigua. Pasa el ID del usuario como `userId`, y `skip` y `limit` para paginarlas, hasta 100 cada vez. Cada suscripción tiene un `id`, su `userId`, la clave de su `plan`, los campos anteriores y las horas `created` y `updated`. Una suscripción a un plan eliminado tiene `plan` en `null`.
+
+Las suscripciones solo están en la API de Administración, así que configúralas y léelas desde tu backend con una [clave de API de administración](/es/admin-api/authentication). Las [claves de API de aplicación](/es/api-reference/authentication#application-api-keys) no tienen acceso a ellas.
+
+## Cómo usan los agentes las suscripciones {#how-agents-use-subscriptions}
+
+Los agentes leen las suscripciones de cada usuario para saber en qué punto está con tus planes:
+
+- **Objetivos de conversión**: un [objetivo de conversión](/es/agentic-messaging/objectives#types-of-objectives) se cumple mientras el usuario tiene una suscripción a uno de sus planes que está `active` y se renueva, o que es una compra de por vida. Los agentes trabajan en él para los usuarios que no lo cumplen, incluidos aquellos cuya suscripción ha caducado, está `past_due` o no se va a renovar.
+- **Ofertas**: los mensajes que ofrecen un plan no se envían a los usuarios que ya lo pagan o lo prueban, y una oferta programada se cancela si el usuario se suscribe antes de que se envíe. Las ofertas esperan mientras el usuario aún se está [activando](/es/agentic-messaging/objectives#types-of-objectives).
+
+## Preguntas frecuentes {#frequently-asked-questions}
+
+<AccordionGroup>
+  <Accordion title="¿Tengo que enviar todos los campos cada vez?" id="sending-every-field">
+    Sí. Configurar una suscripción la reemplaza, y los campos que omites
+    vuelven a sus valores por defecto. Lo más sencillo es enviar la suscripción
+    tal como la describe tu proveedor de pagos cada vez que cambie.
+  </Accordion>
+
+  <Accordion title="¿Puede un usuario tener más de una suscripción?" id="multiple-subscriptions">
+    Sí. Cada suscripción tiene su propia clave, y un usuario paga todos los
+    planes a los que tiene una suscripción `active` o `past_due`.
+  </Accordion>
+
+  <Accordion title="¿Qué pasa con las suscripciones cuando elimino un plan?" id="deleting-plans">
+    Siguen siendo del usuario, con `plan` en `null`, y no cuentan para ningún
+    objetivo. Un plan nuevo puede reutilizar la clave del plan eliminado.
+  </Accordion>
+
+  <Accordion title="¿Puedo importar suscripciones existentes?" id="importing-subscriptions">
+    Sí. Configura cada una con su `startedAt`, y con `endedAt` las caducadas,
+    hasta 100 por petición. Configurar una suscripción por primera vez solo
+    registra que empezó, y que caducó si está `expired`.
+  </Accordion>
+
+  <Accordion title="¿Cómo registro pagos únicos, como créditos?" id="one-time-payments">
+    Trophy no registra pagos únicos. Una compra de por vida de un plan es una
+    suscripción sin `interval`.
+  </Accordion>
+</AccordionGroup>
+
+## Obtener soporte {#get-support}
+
+¿Quieres ponerte en contacto con el equipo de Trophy? Escríbenos por [correo electrónico](mailto:support@trophy.so). ¡Estamos aquí para ayudarte!
