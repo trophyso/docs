@@ -96,7 +96,8 @@
                   "data-sources/metrics",
                   "data-sources/events",
                   "data-sources/users",
-                  "data-sources/goals"
+                  "data-sources/goals",
+                  "data-sources/subscriptions"
                 ]
               },
               {
@@ -230,6 +231,13 @@
                   "api-reference/endpoints/users/create-a-goal-for-a-user",
                   "api-reference/endpoints/users/update-a-goal-for-a-user",
                   "api-reference/endpoints/users/delete-a-users-goal",
+                  "api-reference/endpoints/users/get-a-users-subscriptions",
+                  "api-reference/endpoints/users/set-a-users-subscription",
+                  "api-reference/endpoints/users/delete-a-users-subscription",
+                  "api-reference/endpoints/users/get-a-users-purchases",
+                  "api-reference/endpoints/users/record-a-purchase-for-a-user",
+                  "api-reference/endpoints/users/refund-a-users-purchase",
+                  "api-reference/endpoints/users/complete-an-objective-for-a-user",
                   "api-reference/endpoints/users/get-a-users-wrapped",
                   "api-reference/endpoints/users/get-user-preferences",
                   "api-reference/endpoints/users/update-user-preferences"
@@ -274,6 +282,16 @@
                   "admin-api/endpoints/attributes/update-attributes",
                   "admin-api/endpoints/attributes/create-attributes",
                   "admin-api/endpoints/attributes/delete-attributes"
+                ]
+              },
+              {
+                "group": "Plans",
+                "pages": [
+                  "admin-api/endpoints/plans/list-plans",
+                  "admin-api/endpoints/plans/get-a-plan",
+                  "admin-api/endpoints/plans/update-plans",
+                  "admin-api/endpoints/plans/create-plans",
+                  "admin-api/endpoints/plans/delete-plans"
                 ]
               },
               {
@@ -541,7 +559,8 @@
                   "es/data-sources/metrics",
                   "es/data-sources/events",
                   "es/data-sources/users",
-                  "es/data-sources/goals"
+                  "es/data-sources/goals",
+                  "es/data-sources/subscriptions"
                 ]
               },
               {
@@ -675,6 +694,13 @@
                   "es/api-reference/endpoints/users/create-a-goal-for-a-user",
                   "es/api-reference/endpoints/users/update-a-goal-for-a-user",
                   "es/api-reference/endpoints/users/delete-a-users-goal",
+                  "es/api-reference/endpoints/users/get-a-users-subscriptions",
+                  "es/api-reference/endpoints/users/set-a-users-subscription",
+                  "es/api-reference/endpoints/users/delete-a-users-subscription",
+                  "es/api-reference/endpoints/users/get-a-users-purchases",
+                  "es/api-reference/endpoints/users/record-a-purchase-for-a-user",
+                  "es/api-reference/endpoints/users/refund-a-users-purchase",
+                  "es/api-reference/endpoints/users/complete-an-objective-for-a-user",
                   "es/api-reference/endpoints/users/get-a-users-wrapped",
                   "es/api-reference/endpoints/users/get-user-preferences",
                   "es/api-reference/endpoints/users/update-user-preferences"
@@ -719,6 +745,16 @@
                   "es/admin-api/endpoints/attributes/update-attributes",
                   "es/admin-api/endpoints/attributes/create-attributes",
                   "es/admin-api/endpoints/attributes/delete-attributes"
+                ]
+              },
+              {
+                "group": "Planes",
+                "pages": [
+                  "es/admin-api/endpoints/plans/list-plans",
+                  "es/admin-api/endpoints/plans/get-a-plan",
+                  "es/admin-api/endpoints/plans/update-plans",
+                  "es/admin-api/endpoints/plans/create-plans",
+                  "es/admin-api/endpoints/plans/delete-plans"
                 ]
               },
               {

@@ -51,6 +51,15 @@ Use informal **tú** throughout.
 | Reward(s) | Recompensa(s) | |
 | Goal(s) | Meta(s) | |
 | Objective(s) | Objetivo(s) | Agentic messaging objectives |
+| Activation by API | Activación por API | Activation objectives met through the API |
+| Worth | Valor | What an objective or plan is worth |
+| Subscription(s) | Suscripción / suscripciones | |
+| Plan(s) | Plan(es) | The plans a customer sells |
+| Purchase(s) | Compra(s) | One-time payments |
+| Trial | Prueba | |
+| Refund(ed) | Reembolso / reembolsada | |
+| Currency | Moneda | |
+| Lifetime (plan, purchase) | De por vida | |
 | Guardrails | Salvaguardas | |
 | Rollout | Despliegue | |
 | User preferences | Preferencias de usuario | |

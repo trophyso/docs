@@ -2,13 +2,13 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Trophy",
-    "version": "1.32.0"
+    "version": "1.33.0"
   },
   "x-fern-global-headers": [
     {
       "header": "X-SDK-VERSION",
       "name": "sdkVersion",
-      "x-fern-default": "1.32.0"
+      "x-fern-default": "1.33.0"
     }
   ],
   "paths": {
@@ -3423,6 +3423,693 @@
             }
           }
         }
+      }
+    },
+    "/plans": {
+      "servers": [
+        {
+          "url": "https://admin.trophy.so/v1",
+          "description": "Admin API"
+        }
+      ],
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/TenantId"
+        }
+      ],
+      "get": {
+        "description": "List plans that aren't archived, oldest first.",
+        "operationId": "admin_plans_list",
+        "x-fern-server-name": "admin",
+        "x-fern-sdk-group-name": [
+          "admin",
+          "plans"
+        ],
+        "x-fern-sdk-method-name": "list",
+        "tags": [
+          "Admin"
+        ],
+        "x-codeSamples": [
+          {
+            "lang": "javascript",
+            "source": "import { TrophyApiClient } from '@trophyso/node';\n\nconst trophy = new TrophyApiClient({\n  apiKey: 'YOUR_API_KEY'\n});\n\nconst plans = await trophy.admin.plans.list({\n  limit: 10,\n  skip: 0\n});\n"
+          },
+          {
+            "lang": "python",
+            "source": "from trophy import TrophyApi\n\nclient = TrophyApi(api_key='YOUR_API_KEY')\n\nplans = client.admin.plans.list(\n  limit=10,\n  skip=0\n)\n"
+          },
+          {
+            "lang": "go",
+            "source": "import (\n  \"context\"\n\n  api \"github.com/trophyso/trophy-go\"\n  trophyclient \"github.com/trophyso/trophy-go/client\"\n  \"github.com/trophyso/trophy-go/option\"\n)\n\nclient := trophyclient.NewClient(\n  option.WithApiKey(\"YOUR_API_KEY\"),\n)\n\nresponse, err := client.Admin.Plans.List(context.TODO(), nil)\n"
+          }
+        ],
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Number of records to return.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 10
+            },
+            "example": 10
+          },
+          {
+            "name": "skip",
+            "in": "query",
+            "description": "Number of records to skip from the start of the list.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0
+            },
+            "example": 0
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListPlansResponse"
+                },
+                "examples": {
+                  "Plans list": {
+                    "value": [
+                      {
+                        "id": "550e8400-e29b-41d4-a716-446655440000",
+                        "key": "pro",
+                        "name": "Pro",
+                        "price": 10,
+                        "interval": "month",
+                        "intervalCount": 1,
+                        "worth": null
+                      },
+                      {
+                        "id": "550e8400-e29b-41d4-a716-446655440001",
+                        "key": "lifetime",
+                        "name": "Lifetime",
+                        "price": 199,
+                        "interval": null,
+                        "intervalCount": null,
+                        "worth": 300
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessible Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminErrorBody"
+                }
+              }
+            }
+          }
+        },
+        "summary": "List plans",
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ]
+      },
+      "post": {
+        "description": "Create plans. A key that a plan that isn't archived has is an issue.",
+        "operationId": "admin_plans_create",
+        "x-fern-server-name": "admin",
+        "x-fern-sdk-group-name": [
+          "admin",
+          "plans"
+        ],
+        "x-fern-sdk-method-name": "create",
+        "tags": [
+          "Admin"
+        ],
+        "x-codeSamples": [
+          {
+            "lang": "javascript",
+            "source": "import { TrophyApiClient } from '@trophyso/node';\n\nconst trophy = new TrophyApiClient({\n  apiKey: 'YOUR_API_KEY'\n});\n\nconst response = await trophy.admin.plans.create([\n  {\n    key: 'pro',\n    name: 'Pro',\n    price: 10,\n    interval: 'month'\n  },\n  {\n    key: 'quarterly',\n    name: 'Quarterly',\n    price: 25,\n    interval: 'month',\n    intervalCount: 3,\n    worth: 120\n  }\n]);\n"
+          },
+          {
+            "lang": "python",
+            "source": "from trophy import TrophyApi\n\nclient = TrophyApi(api_key='YOUR_API_KEY')\n\nresponse = client.admin.plans.create([\n  {\n    \"key\": \"pro\",\n    \"name\": \"Pro\",\n    \"price\": 10,\n    \"interval\": \"month\"\n  },\n  {\n    \"key\": \"quarterly\",\n    \"name\": \"Quarterly\",\n    \"price\": 25,\n    \"interval\": \"month\",\n    \"interval_count\": 3,\n    \"worth\": 120\n  }\n])\n"
+          },
+          {
+            "lang": "go",
+            "source": "import (\n  \"context\"\n\n  api \"github.com/trophyso/trophy-go\"\n  trophyclient \"github.com/trophyso/trophy-go/client\"\n  \"github.com/trophyso/trophy-go/option\"\n)\n\nclient := trophyclient.NewClient(\n  option.WithApiKey(\"YOUR_API_KEY\"),\n)\n\nresponse, err := client.Admin.Plans.Create(context.TODO(), api.CreatePlansRequest{})\n"
+          }
+        ],
+        "requestBody": {
+          "description": "Array of plans to create. Maximum 100 plans per request.",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreatePlansRequest"
+              },
+              "examples": {
+                "Create monthly and quarterly plans": {
+                  "value": [
+                    {
+                      "key": "pro",
+                      "name": "Pro",
+                      "price": 10,
+                      "interval": "month"
+                    },
+                    {
+                      "key": "quarterly",
+                      "name": "Quarterly",
+                      "price": 25,
+                      "interval": "month",
+                      "intervalCount": 3,
+                      "worth": 120
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation (no plans created)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreatePlansResponse"
+                },
+                "examples": {
+                  "All requests had errors": {
+                    "value": {
+                      "created": [],
+                      "issues": [
+                        {
+                          "index": 0,
+                          "severity": "error",
+                          "message": "Key already in use by another plan"
+                        },
+                        {
+                          "index": 1,
+                          "severity": "error",
+                          "message": "intervalCount needs an interval"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Created (at least one plan created)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreatePlansResponse"
+                },
+                "examples": {
+                  "Success with no issues": {
+                    "value": {
+                      "created": [
+                        {
+                          "id": "550e8400-e29b-41d4-a716-446655440000",
+                          "key": "pro",
+                          "name": "Pro",
+                          "price": 10,
+                          "interval": "month",
+                          "intervalCount": 1,
+                          "worth": null
+                        },
+                        {
+                          "id": "550e8400-e29b-41d4-a716-446655440001",
+                          "key": "quarterly",
+                          "name": "Quarterly",
+                          "price": 25,
+                          "interval": "month",
+                          "intervalCount": 3,
+                          "worth": 120
+                        }
+                      ],
+                      "issues": []
+                    }
+                  },
+                  "Mixed success and errors": {
+                    "value": {
+                      "created": [
+                        {
+                          "id": "550e8400-e29b-41d4-a716-446655440002",
+                          "key": "team",
+                          "name": "Team",
+                          "price": 100,
+                          "interval": "year",
+                          "intervalCount": 1,
+                          "worth": null
+                        }
+                      ],
+                      "issues": [
+                        {
+                          "index": 0,
+                          "severity": "error",
+                          "message": "Key already in use by another plan"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessible Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminErrorBody"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Create plans",
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ]
+      },
+      "patch": {
+        "description": "Update plans by ID. Fields left out stay as they are. `null` clears `price` or `worth`, or `interval` with its `intervalCount`. Setting an interval sets `intervalCount` to 1 unless it's given. `key` can't be changed.",
+        "operationId": "admin_plans_update",
+        "x-fern-server-name": "admin",
+        "x-fern-sdk-group-name": [
+          "admin",
+          "plans"
+        ],
+        "x-fern-sdk-method-name": "update",
+        "tags": [
+          "Admin"
+        ],
+        "x-codeSamples": [
+          {
+            "lang": "javascript",
+            "source": "import { TrophyApiClient } from '@trophyso/node';\n\nconst trophy = new TrophyApiClient({\n  apiKey: 'YOUR_API_KEY'\n});\n\nconst response = await trophy.admin.plans.update([\n  {\n    id: '550e8400-e29b-41d4-a716-446655440000',\n    name: 'Pro (annual)',\n    price: 100,\n    interval: 'year'\n  },\n  {\n    id: '550e8400-e29b-41d4-a716-446655440001',\n    worth: null\n  }\n]);\n"
+          },
+          {
+            "lang": "python",
+            "source": "from trophy import TrophyApi\n\nclient = TrophyApi(api_key='YOUR_API_KEY')\n\nresponse = client.admin.plans.update([\n  {\n    \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n    \"name\": \"Pro (annual)\",\n    \"price\": 100,\n    \"interval\": \"year\"\n  },\n  {\n    \"id\": \"550e8400-e29b-41d4-a716-446655440001\",\n    \"worth\": None\n  }\n])\n"
+          },
+          {
+            "lang": "go",
+            "source": "import (\n  \"context\"\n\n  api \"github.com/trophyso/trophy-go\"\n  trophyclient \"github.com/trophyso/trophy-go/client\"\n  \"github.com/trophyso/trophy-go/option\"\n)\n\nclient := trophyclient.NewClient(\n  option.WithApiKey(\"YOUR_API_KEY\"),\n)\n\nresponse, err := client.Admin.Plans.Update(context.TODO(), api.UpdatePlansRequest{})\n"
+          }
+        ],
+        "requestBody": {
+          "description": "Array of plans to update. Each item must include an ID and may include any subset of the plan's fields except `key`.",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdatePlansRequest"
+              },
+              "examples": {
+                "Update plan fields": {
+                  "value": [
+                    {
+                      "id": "550e8400-e29b-41d4-a716-446655440000",
+                      "name": "Pro (annual)",
+                      "price": 100,
+                      "interval": "year"
+                    },
+                    {
+                      "id": "550e8400-e29b-41d4-a716-446655440001",
+                      "worth": null
+                    }
+                  ]
+                },
+                "Make a plan lifetime": {
+                  "value": [
+                    {
+                      "id": "550e8400-e29b-41d4-a716-446655440000",
+                      "interval": null
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdatePlansResponse"
+                },
+                "examples": {
+                  "Success with no issues": {
+                    "value": {
+                      "updated": [
+                        {
+                          "id": "550e8400-e29b-41d4-a716-446655440000",
+                          "key": "pro",
+                          "name": "Pro (annual)",
+                          "price": 100,
+                          "interval": "year",
+                          "intervalCount": 1,
+                          "worth": null
+                        }
+                      ],
+                      "issues": []
+                    }
+                  },
+                  "Mixed success and errors": {
+                    "value": {
+                      "updated": [
+                        {
+                          "id": "550e8400-e29b-41d4-a716-446655440001",
+                          "key": "team",
+                          "name": "Team",
+                          "price": 100,
+                          "interval": "year",
+                          "intervalCount": 1,
+                          "worth": null
+                        }
+                      ],
+                      "issues": [
+                        {
+                          "id": "550e8400-e29b-41d4-a716-446655440000",
+                          "severity": "error",
+                          "message": "Key cannot be changed"
+                        },
+                        {
+                          "id": "550e8400-e29b-41d4-a716-446655440999",
+                          "severity": "error",
+                          "message": "Plan not found by ID"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessible Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminErrorBody"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Update plans",
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ]
+      },
+      "delete": {
+        "description": "Delete plans by ID. A deleted plan is archived: its key can be used by a new plan, and subscriptions to it have no plan.",
+        "operationId": "admin_plans_delete",
+        "x-fern-server-name": "admin",
+        "x-fern-sdk-group-name": [
+          "admin",
+          "plans"
+        ],
+        "x-fern-sdk-method-name": "delete",
+        "tags": [
+          "Admin"
+        ],
+        "x-codeSamples": [
+          {
+            "lang": "javascript",
+            "source": "import { TrophyApiClient } from '@trophyso/node';\n\nconst trophy = new TrophyApiClient({\n  apiKey: 'YOUR_API_KEY'\n});\n\nconst response = await trophy.admin.plans.delete({\n  ids: [\n    '550e8400-e29b-41d4-a716-446655440000',\n    '550e8400-e29b-41d4-a716-446655440001'\n  ]\n});\n"
+          },
+          {
+            "lang": "python",
+            "source": "from trophy import TrophyApi\n\nclient = TrophyApi(api_key='YOUR_API_KEY')\n\nresponse = client.admin.plans.delete(\n  ids=[\n    '550e8400-e29b-41d4-a716-446655440000',\n    '550e8400-e29b-41d4-a716-446655440001'\n  ]\n)\n"
+          },
+          {
+            "lang": "go",
+            "source": "import (\n  \"context\"\n\n  api \"github.com/trophyso/trophy-go\"\n  trophyclient \"github.com/trophyso/trophy-go/client\"\n  \"github.com/trophyso/trophy-go/option\"\n)\n\nclient := trophyclient.NewClient(\n  option.WithApiKey(\"YOUR_API_KEY\"),\n)\n\nresponse, err := client.Admin.Plans.Delete(context.TODO(), nil)\n"
+          }
+        ],
+        "parameters": [
+          {
+            "name": "ids",
+            "in": "query",
+            "description": "Plan IDs to delete. Repeat the query param or provide a comma-separated list.",
+            "required": true,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "minItems": 1,
+              "maxItems": 100
+            },
+            "style": "form",
+            "explode": true,
+            "examples": {
+              "Multiple query params": {
+                "value": [
+                  "550e8400-e29b-41d4-a716-446655440000",
+                  "550e8400-e29b-41d4-a716-446655440001"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeletePlansResponse"
+                },
+                "examples": {
+                  "Success with no issues": {
+                    "value": {
+                      "deleted": [
+                        {
+                          "id": "550e8400-e29b-41d4-a716-446655440000"
+                        }
+                      ],
+                      "issues": []
+                    }
+                  },
+                  "Mixed success and errors": {
+                    "value": {
+                      "deleted": [
+                        {
+                          "id": "550e8400-e29b-41d4-a716-446655440000"
+                        }
+                      ],
+                      "issues": [
+                        {
+                          "id": "not-a-uuid",
+                          "severity": "error",
+                          "message": "id must be a valid UUID"
+                        },
+                        {
+                          "id": "550e8400-e29b-41d4-a716-446655440999",
+                          "severity": "error",
+                          "message": "Plan not found by ID"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessible Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminErrorBody"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Delete plans",
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ]
+      }
+    },
+    "/plans/{id}": {
+      "servers": [
+        {
+          "url": "https://admin.trophy.so/v1",
+          "description": "Admin API"
+        }
+      ],
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/TenantId"
+        }
+      ],
+      "get": {
+        "description": "Get a plan by ID.",
+        "operationId": "admin_plans_get",
+        "x-fern-server-name": "admin",
+        "x-fern-sdk-group-name": [
+          "admin",
+          "plans"
+        ],
+        "x-fern-sdk-method-name": "get",
+        "tags": [
+          "Admin"
+        ],
+        "x-codeSamples": [
+          {
+            "lang": "javascript",
+            "source": "import { TrophyApiClient } from '@trophyso/node';\n\nconst trophy = new TrophyApiClient({\n  apiKey: 'YOUR_API_KEY'\n});\n\nconst plan = await trophy.admin.plans.get(\n  '550e8400-e29b-41d4-a716-446655440000'\n);\n"
+          },
+          {
+            "lang": "python",
+            "source": "from trophy import TrophyApi\n\nclient = TrophyApi(api_key='YOUR_API_KEY')\n\nplan = client.admin.plans.get(\n  \"550e8400-e29b-41d4-a716-446655440000\"\n)\n"
+          },
+          {
+            "lang": "go",
+            "source": "import (\n  \"context\"\n\n  api \"github.com/trophyso/trophy-go\"\n  trophyclient \"github.com/trophyso/trophy-go/client\"\n  \"github.com/trophyso/trophy-go/option\"\n)\n\nclient := trophyclient.NewClient(\n  option.WithApiKey(\"YOUR_API_KEY\"),\n)\n\nresponse, err := client.Admin.Plans.Get(context.TODO(), \"550e8400-e29b-41d4-a716-446655440000\")\n"
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The UUID of the plan to retrieve.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "example": "550e8400-e29b-41d4-a716-446655440000"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminPlan"
+                },
+                "examples": {
+                  "Monthly plan": {
+                    "value": {
+                      "id": "550e8400-e29b-41d4-a716-446655440000",
+                      "key": "pro",
+                      "name": "Pro",
+                      "price": 10,
+                      "interval": "month",
+                      "intervalCount": 1,
+                      "worth": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessible Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminErrorBody"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Get a plan by ID",
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ]
       }
     },
     "/points": {
@@ -7489,7 +8176,7 @@
         }
       ],
       "get": {
-        "description": "Get branding, experimentation, and aggregation settings.",
+        "description": "Get branding, experimentation, aggregation and currency settings.",
         "operationId": "admin_settings_get",
         "x-fern-server-name": "admin",
         "x-fern-sdk-group-name": [
@@ -7539,7 +8226,8 @@
                         "controlRatio": 10,
                         "userActivationWindow": 14
                       },
-                      "aggregationPeriod": "weekly"
+                      "aggregationPeriod": "weekly",
+                      "currency": "USD"
                     }
                   }
                 }
@@ -7575,7 +8263,7 @@
         ]
       },
       "patch": {
-        "description": "Update branding, experimentation, and aggregation settings.",
+        "description": "Update branding, experimentation, aggregation and currency settings.",
         "operationId": "admin_settings_update",
         "x-fern-server-name": "admin",
         "x-fern-sdk-group-name": [
@@ -7589,11 +8277,11 @@
         "x-codeSamples": [
           {
             "lang": "javascript",
-            "source": "import { TrophyApiClient } from '@trophyso/node';\n\nconst trophy = new TrophyApiClient({\n  apiKey: 'YOUR_API_KEY'\n});\n\nconst settings = await trophy.admin.settings.update({\n  branding: {\n    appName: 'Trophy',\n    appUrl: 'https://app.example.com',\n    brandColor: '#1a2b3c'\n  },\n  experimentation: {\n    controlRatio: 10,\n    userActivationWindow: 14\n  },\n  aggregationPeriod: 'weekly'\n});\n"
+            "source": "import { TrophyApiClient } from '@trophyso/node';\n\nconst trophy = new TrophyApiClient({\n  apiKey: 'YOUR_API_KEY'\n});\n\nconst settings = await trophy.admin.settings.update({\n  branding: {\n    appName: 'Trophy',\n    appUrl: 'https://app.example.com',\n    brandColor: '#1a2b3c'\n  },\n  experimentation: {\n    controlRatio: 10,\n    userActivationWindow: 14\n  },\n  aggregationPeriod: 'weekly',\n  currency: 'USD'\n});\n"
           },
           {
             "lang": "python",
-            "source": "from trophy import TrophyApi\n\nclient = TrophyApi(api_key='YOUR_API_KEY')\n\nsettings = client.admin.settings.update({\n  \"branding\": {\n    \"app_name\": \"Trophy\",\n    \"app_url\": \"https://app.example.com\",\n    \"brand_color\": \"#1a2b3c\"\n  },\n  \"experimentation\": {\n    \"control_ratio\": 10,\n    \"user_activation_window\": 14\n  },\n  \"aggregation_period\": \"weekly\"\n})\n"
+            "source": "from trophy import TrophyApi\n\nclient = TrophyApi(api_key='YOUR_API_KEY')\n\nsettings = client.admin.settings.update({\n  \"branding\": {\n    \"app_name\": \"Trophy\",\n    \"app_url\": \"https://app.example.com\",\n    \"brand_color\": \"#1a2b3c\"\n  },\n  \"experimentation\": {\n    \"control_ratio\": 10,\n    \"user_activation_window\": 14\n  },\n  \"aggregation_period\": \"weekly\",\n  \"currency\": \"USD\"\n})\n"
           },
           {
             "lang": "go",
@@ -7623,7 +8311,8 @@
                       "controlRatio": 10,
                       "userActivationWindow": 14
                     },
-                    "aggregationPeriod": "weekly"
+                    "aggregationPeriod": "weekly",
+                    "currency": "USD"
                   }
                 },
                 "Clear logo": {
@@ -7662,7 +8351,8 @@
                         "controlRatio": 10,
                         "userActivationWindow": 14
                       },
-                      "aggregationPeriod": "weekly"
+                      "aggregationPeriod": "weekly",
+                      "currency": "USD"
                     }
                   }
                 }
@@ -10664,6 +11354,306 @@
           "$ref": "#/components/schemas/CreatedMetric"
         }
       },
+      "AdminPlanInterval": {
+        "title": "AdminPlanInterval",
+        "type": "string",
+        "enum": [
+          "day",
+          "week",
+          "month",
+          "year"
+        ],
+        "description": "The unit of a plan's billing period."
+      },
+      "CreatePlansRequest": {
+        "title": "CreatePlansRequest",
+        "type": "array",
+        "description": "Request body for creating plans.",
+        "items": {
+          "$ref": "#/components/schemas/CreatePlanRequestItem"
+        },
+        "minItems": 1,
+        "maxItems": 100
+      },
+      "CreatePlanRequestItem": {
+        "title": "CreatePlanRequestItem",
+        "type": "object",
+        "description": "A plan to create. Prices and worths are in the settings' `currency`.",
+        "properties": {
+          "key": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,100}$",
+            "description": "The plan key, unique among plans that aren't archived. 1-100 letters, numbers, hyphens or underscores; not `plural` or `singular`. It can't be changed.",
+            "example": "pro"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "The plan name.",
+            "example": "Pro"
+          },
+          "price": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "description": "The price per `intervalCount` intervals, or per lifetime purchase without an interval.",
+            "example": 10
+          },
+          "interval": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AdminPlanInterval"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The unit of the billing period. Leave it out, or `null`, for a lifetime plan.",
+            "example": "month"
+          },
+          "intervalCount": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1,
+            "description": "How many intervals a billing period is, like 3 months for a quarterly plan. Defaults to 1 with an interval; needs an interval.",
+            "example": 1
+          },
+          "worth": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "exclusiveMinimum": 0,
+            "description": "What a user subscribing to the plan is worth, like its lifetime value. Without one, its worth is a year of its price.",
+            "example": 120
+          }
+        },
+        "required": [
+          "key",
+          "name"
+        ]
+      },
+      "AdminPlan": {
+        "title": "AdminPlan",
+        "type": "object",
+        "description": "A plan. Prices and worths are in the settings' `currency`.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The UUID of the plan."
+          },
+          "key": {
+            "type": "string",
+            "description": "The plan key."
+          },
+          "name": {
+            "type": "string",
+            "description": "The plan name."
+          },
+          "price": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The price per `intervalCount` intervals, or per lifetime purchase without an interval."
+          },
+          "interval": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AdminPlanInterval"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The unit of the billing period; `null` for a lifetime plan."
+          },
+          "intervalCount": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many intervals a billing period is; `null` for a lifetime plan."
+          },
+          "worth": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "What a user subscribing to the plan is worth; `null` for a year of its price."
+          }
+        },
+        "required": [
+          "id",
+          "key",
+          "name",
+          "price",
+          "interval",
+          "intervalCount",
+          "worth"
+        ]
+      },
+      "CreatePlansResponse": {
+        "title": "CreatePlansResponse",
+        "type": "object",
+        "description": "Response containing created plans and any per-item issues.",
+        "properties": {
+          "created": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminPlan"
+            },
+            "description": "Array of successfully created plans."
+          },
+          "issues": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminIssue"
+            },
+            "description": "Array of issues encountered during plan creation."
+          }
+        },
+        "required": [
+          "created",
+          "issues"
+        ]
+      },
+      "UpdatePlansRequest": {
+        "title": "UpdatePlansRequest",
+        "type": "array",
+        "description": "Request body for updating plans.",
+        "items": {
+          "$ref": "#/components/schemas/UpdatePlanRequestItem"
+        },
+        "minItems": 1,
+        "maxItems": 100
+      },
+      "UpdatePlanRequestItem": {
+        "title": "UpdatePlanRequestItem",
+        "type": "object",
+        "description": "A plan update. `id` is required; fields left out stay as they are. `key` cannot be changed through this endpoint.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The UUID of the plan to update.",
+            "example": "550e8400-e29b-41d4-a716-446655440000"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "The updated plan name.",
+            "example": "Pro (annual)"
+          },
+          "price": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "description": "The updated price, or `null` to clear it.",
+            "example": 100
+          },
+          "interval": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AdminPlanInterval"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The updated interval, which sets `intervalCount` to 1 unless it's given, or `null` to make the plan lifetime and clear `intervalCount`.",
+            "example": "year"
+          },
+          "intervalCount": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1,
+            "description": "The updated interval count. Needs an interval; `null` only with `interval` set to `null`.",
+            "example": 1
+          },
+          "worth": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "exclusiveMinimum": 0,
+            "description": "The updated worth, or `null` to clear it.",
+            "example": 120
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "UpdatePlansResponse": {
+        "title": "UpdatePlansResponse",
+        "type": "object",
+        "description": "Response containing updated plans and any per-item issues identified by plan ID.",
+        "properties": {
+          "updated": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminPlan"
+            },
+            "description": "Array of successfully updated plans."
+          },
+          "issues": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminIssue"
+            },
+            "description": "Array of issues encountered during plan update."
+          }
+        },
+        "required": [
+          "updated",
+          "issues"
+        ]
+      },
+      "DeletePlansResponse": {
+        "title": "DeletePlansResponse",
+        "type": "object",
+        "description": "Response containing deleted plans represented by ID and any per-item issues, including invalid or missing plan IDs.",
+        "properties": {
+          "deleted": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DeletedResource"
+            },
+            "description": "Array of deleted plans represented by ID."
+          },
+          "issues": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminIssue"
+            },
+            "description": "Array of issues encountered during plan deletion."
+          }
+        },
+        "required": [
+          "deleted",
+          "issues"
+        ]
+      },
+      "ListPlansResponse": {
+        "title": "ListPlansResponse",
+        "type": "array",
+        "description": "A paginated list of plans.",
+        "items": {
+          "$ref": "#/components/schemas/AdminPlan"
+        }
+      },
       "CreatePointsBoostRequestItem": {
         "title": "CreatePointsBoostRequestItem",
         "type": "object",
@@ -11828,6 +12818,128 @@
         ],
         "description": "How progress is displayed in email chart blocks and how often recap messages send."
       },
+      "AdminCurrency": {
+        "title": "AdminCurrency",
+        "type": "string",
+        "enum": [
+          "USD",
+          "CAD",
+          "EUR",
+          "GBP",
+          "AED",
+          "AFN",
+          "ALL",
+          "AMD",
+          "ARS",
+          "AUD",
+          "AZN",
+          "BAM",
+          "BDT",
+          "BGN",
+          "BHD",
+          "BIF",
+          "BND",
+          "BOB",
+          "BRL",
+          "BWP",
+          "BYN",
+          "BZD",
+          "CDF",
+          "CHF",
+          "CLP",
+          "CNY",
+          "COP",
+          "CRC",
+          "CVE",
+          "CZK",
+          "DJF",
+          "DKK",
+          "DOP",
+          "DZD",
+          "EGP",
+          "ERN",
+          "ETB",
+          "GEL",
+          "GHS",
+          "GNF",
+          "GTQ",
+          "HKD",
+          "HNL",
+          "HRK",
+          "HUF",
+          "IDR",
+          "ILS",
+          "INR",
+          "IQD",
+          "IRR",
+          "ISK",
+          "JMD",
+          "JOD",
+          "JPY",
+          "KES",
+          "KHR",
+          "KMF",
+          "KRW",
+          "KWD",
+          "KZT",
+          "LBP",
+          "LKR",
+          "LYD",
+          "MAD",
+          "MDL",
+          "MGA",
+          "MKD",
+          "MMK",
+          "MOP",
+          "MUR",
+          "MXN",
+          "MYR",
+          "MZN",
+          "NAD",
+          "NGN",
+          "NIO",
+          "NOK",
+          "NPR",
+          "NZD",
+          "OMR",
+          "PAB",
+          "PEN",
+          "PHP",
+          "PKR",
+          "PLN",
+          "PYG",
+          "QAR",
+          "RON",
+          "RSD",
+          "RUB",
+          "RWF",
+          "SAR",
+          "SDG",
+          "SEK",
+          "SGD",
+          "SOS",
+          "SYP",
+          "THB",
+          "TND",
+          "TOP",
+          "TRY",
+          "TTD",
+          "TWD",
+          "TZS",
+          "UAH",
+          "UGX",
+          "UYU",
+          "UZS",
+          "VND",
+          "XAF",
+          "XOF",
+          "YER",
+          "ZAR",
+          "ZWL"
+        ],
+        "description": "A three-letter ISO 4217 currency code. Plans' prices and worths are in it.",
+        "example": "USD"
+      },
       "AdminSettingsBranding": {
         "title": "AdminSettingsBranding",
         "type": "object",
@@ -11933,7 +13045,7 @@
       "AdminSettings": {
         "title": "AdminSettings",
         "type": "object",
-        "description": "The organization's branding, experimentation, and aggregation settings.",
+        "description": "The organization's branding, experimentation, aggregation and currency settings.",
         "properties": {
           "branding": {
             "$ref": "#/components/schemas/AdminSettingsBranding"
@@ -11943,12 +13055,16 @@
           },
           "aggregationPeriod": {
             "$ref": "#/components/schemas/AdminAggregationPeriod"
+          },
+          "currency": {
+            "$ref": "#/components/schemas/AdminCurrency"
           }
         },
         "required": [
           "branding",
           "experimentation",
-          "aggregationPeriod"
+          "aggregationPeriod",
+          "currency"
         ]
       },
       "UpdateAdminSettingsBranding": {
@@ -12056,6 +13172,9 @@
           },
           "aggregationPeriod": {
             "$ref": "#/components/schemas/AdminAggregationPeriod"
+          },
+          "currency": {
+            "$ref": "#/components/schemas/AdminCurrency"
           }
         }
       },

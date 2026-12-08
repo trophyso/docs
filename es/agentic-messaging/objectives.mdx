@@ -1,11 +1,13 @@
 ---
 title: Objetivos
-description: Aprende cómo los objetivos indican a los agentes de ciclo de vida de Trophy cómo se ve el éxito para tu producto.
+description: Aprende cómo los objetivos indican a los agentes de ciclo de vida de Trophy cómo se ve el éxito para tu producto y cuánto vale cada resultado.
 og:description: Los objetivos indican a los agentes de ciclo de vida cómo se ve el
-  éxito. Los agentes envían a cada usuario los mensajes con más probabilidades de
-  hacer avanzar tus objetivos.
+  éxito y cuánto vale cada resultado. Los agentes envían a cada usuario los
+  mensajes con más probabilidades de hacer avanzar tus objetivos.
 icon: crosshair
 ---
+
+import CompleteObjectiveRequestBlock from "../../snippets/complete-objective-request-block.mdx";
 
 Los objetivos indican a los agentes cómo se ve el éxito para tu producto. Para cada usuario, los agentes envían los mensajes con más probabilidades de hacer avanzar tus objetivos, y Trophy informa del impacto de la mensajería agéntica en cada uno de ellos.
 
@@ -13,27 +15,65 @@ Los agentes no siguen un calendario de envíos. Cada decisión que toman, inclui
 
 ## Tipos de objetivos {#types-of-objectives}
 
-La mensajería agéntica admite cuatro objetivos que cubren todas las etapas del ciclo de vida del usuario:
+La mensajería agéntica admite cuatro tipos de objetivos que cubren todas las etapas del ciclo de vida del usuario:
 
 - **Activación** ayuda a los usuarios nuevos a llegar a los momentos que hacen valiosa tu app, como terminar el onboarding o completar una primera lección.
 - **Engagement** hace que los usuarios activos hagan más de lo que importa en tu app, como registrar entrenamientos o resolver puzles.
-- **Conversión** acerca a los usuarios a las acciones que generan ingresos, como iniciar una prueba, mejorar su plan o hacer una compra.
-- **Retención** hace que los usuarios sigan volviendo a tu app. Es el objetivo predeterminado: si no defines ningún objetivo, la mensajería agéntica trabaja para la retención.
+- **Conversión** acerca a los usuarios a pagar tus planes, como empezar una suscripción o mejorar su plan.
+- **Retención** hace que los usuarios sigan volviendo a tu app. Es el objetivo predeterminado: si no defines ningún otro objetivo, la mensajería agéntica trabaja para la retención.
 
-## Ponderar objetivos {#weighting-objectives}
+Puedes tener varios objetivos de cada tipo, salvo de retención, hasta 10 en total. Cada uno se mide con tus [métricas](/es/data-sources/metrics) o [suscripciones](/es/data-sources/subscriptions):
 
-Puedes combinar objetivos y ponderar los resultados concretos que más importan a tu negocio, medidos con tus [métricas](/es/data-sources/metrics). Por ejemplo, una mejora de plan puede valer más que una lección completada.
+| Tipo       | Se cumple cuando                                                                                             | Los agentes trabajan en él para                      |
+| ---------- | ------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------- |
+| Activación | El total de una métrica alcanza un objetivo, o lo [marcas como completado](#activation-by-api), en un número de días (de 1 a 30) desde el registro | Los usuarios nuevos que no lo cumplen, hasta que terminan esos días |
+| Engagement | El usuario está activo en sus métricas suficientes días de los últimos 7, o según cuánto hace de una métrica cada semana | Todos los usuarios                                   |
+| Conversión | El usuario tiene una suscripción a uno de sus planes que está activa y se renueva, o que es una compra de por vida. También puede contar las pruebas que se renuevan | Los usuarios que no lo cumplen                       |
+| Retención  | El usuario está activo alguno de los últimos 7 días                                                          | Todos los usuarios                                   |
 
-Las ponderaciones indican a los agentes cuánto vale cada resultado, para que persigan las acciones que más importan. Los agentes también se adaptan a cada usuario: cada agente trabaja para el objetivo que encaja con el punto en el que está su usuario, ya sea un usuario nuevo que aún no se ha activado o un usuario habitual que empieza a desengancharse.
+La activación se cumple una sola vez, así que los agentes dejan de trabajar en ella cuando un usuario se ha activado. La conversión se cumple mientras se mantiene: si la suscripción de un usuario caduca, deja de renovarse o tiene un pago fallido, los agentes vuelven a trabajar en ella.
+
+### Activación por API {#activation-by-api}
+
+Algunos pasos de activación no son un uso que midas con una métrica, como conectar un reloj inteligente o invitar a un compañero de equipo. Un objetivo de activación puede cumplirse por API, y tiene:
+
+- una `key`, con la que lo nombra la API, como `connect-watch`;
+- una descripción de lo que hace el usuario para completarlo, que los agentes usan para escribir mensajes que piden a los usuarios dar el paso;
+- una URL opcional donde el usuario da el paso, a la que pueden enlazar los mensajes.
+
+Cuando un usuario dé el paso, marca el objetivo como completado para él con el endpoint para [completar un objetivo](/es/api-reference/endpoints/users/complete-an-objective-for-a-user):
+
+<CompleteObjectiveRequestBlock />
+
+La primera vez, devuelve un `201` con la hora en que se completó el objetivo. Un objetivo se cumple una sola vez, así que marcarlo de nuevo devuelve un `200` con la hora en que se completó por primera vez. Un usuario o una `key` de objetivo desconocidos devuelven un `404`.
+
+Para completar los datos de usuarios que dieron el paso antes de que empezaras a informarlo, pasa `completedAt` con cuándo lo hicieron, como fecha y hora ISO 8601. No puede estar en el futuro, y sin desfase está en la zona horaria del usuario. A los usuarios marcados como completados no se les vuelve a pedir que den el paso.
+
+## Cuánto valen los objetivos {#what-objectives-are-worth}
+
+Cada objetivo tiene un valor: lo que vale un resultado para tu negocio, en tu [moneda](/es/data-sources/subscriptions#currency). Por ejemplo, que un usuario se suscriba a tu plan Pro puede valer 100 $, y que un usuario se active, 5 $.
+
+| Tipo       | Valor                                                                                                  |
+| ---------- | ------------------------------------------------------------------------------------------------------ |
+| Activación | Lo que vale cada usuario activado                                                                      |
+| Engagement | Lo que vale cada semana que lo cumple, o cada unidad de su métrica                                     |
+| Conversión | Lo que valen sus [planes](/es/data-sources/subscriptions#plans), así que un plan más valioso cuenta más |
+| Retención  | Lo que vale cada semana que se retiene a un usuario                                                    |
+
+Los agentes valoran cada mensaje que podrían enviar según la probabilidad de que haga avanzar cada objetivo que se aplica al usuario y lo que vale cada uno, y lo comparan con el coste de enviarlo. Solo envían cuando un mensaje vale más de lo que cuesta, para perseguir los resultados que más importan.
+
+Los agentes también se adaptan a cada usuario, porque solo cuentan los objetivos que se le aplican. Un usuario nuevo que aún no se ha activado recibe mensajes que le ayudan a activarse, y las ofertas de tus planes esperan hasta que lo haga. A un usuario que ya paga un plan no se le ofrece ese plan.
 
 ## Ver los objetivos {#viewing-objectives}
 
-Tus objetivos actuales y su peso aparecen en la página [Objectives](https://app.trophy.so/agentic-messaging/objectives), dentro de **Agentic messaging** en el panel de Trophy.
+Tus objetivos aparecen en la página [Objectives](https://app.trophy.so/agentic-messaging/objectives), dentro de **Agentic messaging** en el panel de Trophy, con una sección para cada tipo: lo que cuenta cada objetivo, su meta y número de días, y su valor.
 
 <Note>
   Los objetivos se definen con el equipo de Trophy durante el
   [despliegue](/es/agentic-messaging/rollout). Para cambiar tus objetivos, contacta
   con tu persona de contacto en Trophy o [escríbenos](mailto:support@trophy.so).
+  Puedes gestionar tú mismo tus [planes](/es/data-sources/subscriptions#plans) y
+  tu moneda.
 </Note>
 
 ## Medir los objetivos {#measuring-objectives}

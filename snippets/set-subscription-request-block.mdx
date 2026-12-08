@@ -1,0 +1,124 @@
+<CodeGroup>
+```bash cURL
+curl -X PUT https://api.trophy.so/v1/users/user-123/subscriptions/sub_1QxYz \
+     -H "X-API-KEY: <api-key>" \
+     -H "Content-Type: application/json" \
+     -d '{
+  "plan": "pro",
+  "status": "active",
+  "product": "pro_monthly",
+  "startedAt": "2026-09-10T09:00:00Z",
+  "trialEndsAt": "2026-09-17T09:00:00Z",
+  "periodEndsAt": "2026-12-17T09:00:00Z",
+  "amount": 9.99,
+  "currency": "USD"
+}'
+```
+
+```typescript Node
+trophy.users.setSubscription("user-123", "sub_1QxYz", {
+  plan: "pro",
+  status: "active",
+  product: "pro_monthly",
+  startedAt: "2026-09-10T09:00:00Z",
+  trialEndsAt: "2026-09-17T09:00:00Z",
+  periodEndsAt: "2026-12-17T09:00:00Z",
+  amount: 9.99,
+  currency: "USD",
+});
+```
+
+```python Python
+client.users.set_subscription(
+    id="user-123",
+    key="sub_1QxYz",
+    plan="pro",
+    status="active",
+    product="pro_monthly",
+    started_at="2026-09-10T09:00:00Z",
+    trial_ends_at="2026-09-17T09:00:00Z",
+    period_ends_at="2026-12-17T09:00:00Z",
+    amount=9.99,
+    currency="USD",
+)
+```
+
+```php PHP
+$request = new SetSubscriptionRequest([
+    'plan' => 'pro',
+    'status' => SubscriptionStatus::Active->value,
+    'product' => 'pro_monthly',
+    'startedAt' => '2026-09-10T09:00:00Z',
+    'trialEndsAt' => '2026-09-17T09:00:00Z',
+    'periodEndsAt' => '2026-12-17T09:00:00Z',
+    'amount' => 9.99,
+    'currency' => Currency::Usd->value
+]);
+
+$trophy->users->setSubscription("user-123", "sub_1QxYz", $request);
+```
+
+```java Java
+SetSubscriptionRequest request = SetSubscriptionRequest.builder()
+      .plan("pro")
+      .status(SubscriptionStatus.ACTIVE)
+      .product("pro_monthly")
+      .startedAt("2026-09-10T09:00:00Z")
+      .trialEndsAt("2026-09-17T09:00:00Z")
+      .periodEndsAt("2026-12-17T09:00:00Z")
+      .amount(9.99)
+      .currency(Currency.USD)
+      .build();
+
+SubscriptionResponse response = client.users().setSubscription("user-123", "sub_1QxYz", request);
+```
+
+```go Go
+response, err := client.Users.SetSubscription(
+    context.TODO(),
+    "user-123",
+    "sub_1QxYz",
+    &api.SetSubscriptionRequest{
+        Plan:         "pro",
+        Status:       api.SubscriptionStatusActive,
+        Product:      api.String("pro_monthly"),
+        StartedAt:    api.String("2026-09-10T09:00:00Z"),
+        TrialEndsAt:  api.String("2026-09-17T09:00:00Z"),
+        PeriodEndsAt: api.String("2026-12-17T09:00:00Z"),
+        Amount:       api.Float64(9.99),
+        Currency:     api.CurrencyUsd.Ptr(),
+    },
+)
+```
+
+```csharp C#
+var request = new SetSubscriptionRequest {
+   Plan = "pro",
+   Status = SubscriptionStatus.Active,
+   Product = "pro_monthly",
+   StartedAt = "2026-09-10T09:00:00Z",
+   TrialEndsAt = "2026-09-17T09:00:00Z",
+   PeriodEndsAt = "2026-12-17T09:00:00Z",
+   Amount = 9.99,
+   Currency = Currency.Usd
+};
+
+await trophy.Users.SetSubscriptionAsync("user-123", "sub_1QxYz", request);
+```
+
+```ruby Ruby
+result = client.users.set_subscription(
+  :id => 'user-123',
+  :key => 'sub_1QxYz',
+  :plan => 'pro',
+  :status => 'active',
+  :product => 'pro_monthly',
+  :started_at => '2026-09-10T09:00:00Z',
+  :trial_ends_at => '2026-09-17T09:00:00Z',
+  :period_ends_at => '2026-12-17T09:00:00Z',
+  :amount => 9.99,
+  :currency => 'USD'
+)
+```
+
+</CodeGroup>

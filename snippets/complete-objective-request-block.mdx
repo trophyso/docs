@@ -1,0 +1,48 @@
+<CodeGroup>
+```bash cURL
+curl -X POST https://api.trophy.so/v1/users/user-123/objectives/connect-watch/complete \
+     -H "X-API-KEY: <api-key>" \
+     -H "Content-Type: application/json" \
+     -d '{}'
+```
+
+```typescript Node
+trophy.users.completeObjective("user-123", "connect-watch");
+```
+
+```python Python
+client.users.complete_objective(
+    id="user-123",
+    key="connect-watch",
+)
+```
+
+```php PHP
+$trophy->users->completeObjective("user-123", "connect-watch");
+```
+
+```java Java
+ObjectiveCompletionResponse response = client.users().completeObjective("user-123", "connect-watch");
+```
+
+```go Go
+response, err := client.Users.CompleteObjective(
+    context.TODO(),
+    "user-123",
+    "connect-watch",
+    &api.CompleteObjectiveRequest{},
+)
+```
+
+```csharp C#
+await trophy.Users.CompleteObjectiveAsync("user-123", "connect-watch");
+```
+
+```ruby Ruby
+result = client.users.complete_objective(
+  :id => 'user-123',
+  :key => 'connect-watch'
+)
+```
+
+</CodeGroup>
