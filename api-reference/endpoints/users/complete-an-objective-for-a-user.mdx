@@ -8,3 +8,21 @@ import { RateLimitBadge } from "../../../components/rate-limit-badge.jsx";
 **Rate Limits**
 
 <RateLimitBadge tier={2} />
+
+<ResponseExample>
+```json 201
+{
+  "key": "finish-onboarding",
+  "name": "Finish onboarding",
+  "completedAt": "2026-12-08T14:21:08.000Z"
+}
+```
+
+```json 200
+{
+  "key": "finish-onboarding",
+  "name": "Finish onboarding",
+  "completedAt": "2026-12-01T09:30:00.000Z"
+}
+```
+</ResponseExample>

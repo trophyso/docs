@@ -3438,7 +3438,7 @@
         }
       ],
       "get": {
-        "description": "List plans, oldest first. Deleted plans aren't included.",
+        "description": "List plans.",
         "operationId": "admin_plans_list",
         "x-fern-server-name": "admin",
         "x-fern-sdk-group-name": [
@@ -3554,7 +3554,7 @@
         ]
       },
       "post": {
-        "description": "Create plans. Each key must be unique among your plans.",
+        "description": "Create plans.",
         "operationId": "admin_plans_create",
         "x-fern-server-name": "admin",
         "x-fern-sdk-group-name": [
@@ -3729,7 +3729,7 @@
         ]
       },
       "patch": {
-        "description": "Update plans by ID. Fields you leave out don't change, and `key` can't be changed. Set `price` to `null` to clear the price, or `interval` to `null` to make the plan lifetime.",
+        "description": "Update plans by ID. Fields you leave out don't change.",
         "operationId": "admin_plans_update",
         "x-fern-server-name": "admin",
         "x-fern-sdk-group-name": [
