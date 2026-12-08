@@ -27,8 +27,8 @@ Puedes tener varios objetivos de cada tipo, salvo de retención, hasta 10 en tot
 | Tipo       | Se cumple cuando                                                                                             | Los agentes trabajan en él para                      |
 | ---------- | ------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------- |
 | Activación | El total de una métrica alcanza un objetivo, o lo [marcas como completado](#activation-by-api), dentro de su ventana de activación, de 1 a 30 días desde el registro | Los usuarios nuevos que no lo cumplen, hasta que termina la ventana |
-| Engagement | **Habitual**: el usuario está activo en sus métricas suficientes días de los últimos 7. **Volume**: nunca se cumple, porque no tiene una meta. Los agentes trabajan para aumentar cuánto hacen los usuarios de una métrica cada semana | Todos los usuarios |
-| Conversión | El usuario tiene una suscripción a uno de sus planes que está activa y se renueva, o que es una compra de por vida. También puede contar las pruebas que se renuevan | Los usuarios que no lo cumplen                       |
+| Engagement | **Habitual**: el usuario está activo en sus métricas suficientes días de los últimos 7. **Volume**: nunca se cumple, porque no tiene una meta. Los agentes trabajan para aumentar cuánto hacen los usuarios de una métrica | Todos los usuarios |
+| Conversión | El usuario tiene una suscripción a uno de sus planes | Los usuarios que no lo cumplen                       |
 | Retención  | El usuario está activo alguno de los últimos 7 días                                                          | Todos los usuarios                                   |
 
 La activación se cumple una sola vez, así que los agentes dejan de trabajar en ella cuando un usuario se ha activado. La conversión se cumple mientras se mantiene: si la suscripción de un usuario caduca, deja de renovarse o tiene un pago fallido, los agentes vuelven a trabajar en ella.

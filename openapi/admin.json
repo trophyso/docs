@@ -3729,7 +3729,7 @@
         ]
       },
       "patch": {
-        "description": "Update plans by ID. Fields you leave out don't change, and `key` can't be changed. Set `price` to `null` to clear it, or `interval` to `null` to make the plan lifetime.",
+        "description": "Update plans by ID. Fields you leave out don't change, and `key` can't be changed. Set `price` to `null` to clear the price, or `interval` to `null` to make the plan lifetime.",
         "operationId": "admin_plans_update",
         "x-fern-server-name": "admin",
         "x-fern-sdk-group-name": [
@@ -11825,7 +11825,7 @@
           "key": {
             "type": "string",
             "pattern": "^[A-Za-z0-9_-]{1,100}$",
-            "description": "A unique key for the plan, used to set subscriptions to it. 1–100 letters, numbers, hyphens or underscores, except `plural` and `singular`. Can't be changed.",
+            "description": "A unique key for the plan, used when setting subscriptions. 1–100 letters, numbers, hyphens or underscores, except `plural` and `singular`. Can't be changed.",
             "example": "pro"
           },
           "name": {
@@ -11853,7 +11853,7 @@
                 "type": "null"
               }
             ],
-            "description": "How often the plan renews. Leave it out, or `null`, for a lifetime plan.",
+            "description": "How often the plan renews. Leave out, or set to `null`, for a lifetime plan.",
             "example": "month"
           },
           "intervalCount": {
@@ -11996,7 +11996,7 @@
               "null"
             ],
             "minimum": 0,
-            "description": "The new price, or `null` to clear it.",
+            "description": "The new price, or `null` to clear the price.",
             "example": 100
           },
           "interval": {
@@ -12099,8 +12099,7 @@
           "past_due",
           "paused",
           "expired"
-        ],
-        "description": "`trialing`: in a trial. `active`: paid up, or lifetime. `past_due`: a payment failed and is being retried; the user keeps access. `paused`: payments are paused. `expired`: ended; the user no longer has the plan."
+        ]
       },
       "AdminSubscription": {
         "title": "AdminSubscription",
@@ -12131,7 +12130,7 @@
           "product": {
             "type": "string",
             "nullable": true,
-            "description": "Your product ID, like your payment provider's.",
+            "description": "The product ID, usually from your billing provider.",
             "example": "pro_monthly"
           },
           "status": {
@@ -12139,7 +12138,7 @@
           },
           "willRenew": {
             "type": "boolean",
-            "description": "Whether it renews at the end of the billing period. `false` once the user cancels.",
+            "description": "Whether the subscription will renew at the end of the billing period.",
             "example": true
           },
           "interval": {
@@ -12149,7 +12148,7 @@
               }
             ],
             "nullable": true,
-            "description": "How often it renews; `null` for lifetime."
+            "description": "How often the subscription renews; `null` for lifetime."
           },
           "intervalCount": {
             "type": "integer",
@@ -12172,7 +12171,7 @@
           "startedAt": {
             "type": "string",
             "format": "date-time",
-            "description": "When it started.",
+            "description": "When the subscription started.",
             "example": "2026-09-10T09:00:00.000Z"
           },
           "trialEndsAt": {
@@ -12193,7 +12192,7 @@
             "type": "string",
             "format": "date-time",
             "nullable": true,
-            "description": "When it ended. Only set for expired subscriptions."
+            "description": "When the subscription ended. Only set for expired subscriptions."
           },
           "created": {
             "type": "string",
@@ -12231,7 +12230,7 @@
       "SetSubscriptionRequestItem": {
         "title": "SetSubscriptionRequestItem",
         "type": "object",
-        "description": "A subscription as it is now. Fields you leave out reset to their defaults. Times are ISO 8601; without an offset, they're in the user's timezone.",
+        "description": "The subscription's current state. Fields you leave out reset to their defaults. Times are ISO 8601; without an offset, they're in the user's timezone.",
         "properties": {
           "userId": {
             "type": "string",
@@ -12256,12 +12255,12 @@
             "nullable": true,
             "minLength": 1,
             "maxLength": 200,
-            "description": "Your product ID, like your payment provider's.",
+            "description": "The product ID, usually from your billing provider.",
             "example": "pro_monthly"
           },
           "willRenew": {
             "type": "boolean",
-            "description": "Whether it renews at the end of the billing period. Set it to `false` once the user cancels. Defaults to `true`, or `false` for expired and lifetime subscriptions.",
+            "description": "Whether the subscription will renew at the end of the billing period.",
             "example": true
           },
           "interval": {
@@ -12271,7 +12270,7 @@
               }
             ],
             "nullable": true,
-            "description": "How often it renews. Defaults to the plan's. `null` makes it lifetime, which can't have a `periodEndsAt`, be `trialing` or renew."
+            "description": "How often the subscription renews. Defaults to the plan's. `null` makes the subscription lifetime, which can't have a `periodEndsAt`, be `trialing` or renew."
           },
           "intervalCount": {
             "type": "integer",
@@ -12294,7 +12293,7 @@
           },
           "startedAt": {
             "type": "string",
-            "description": "When it started. Defaults to when it was first set.",
+            "description": "When the subscription started. Defaults to when the subscription was first set.",
             "example": "2026-09-10T09:00:00Z"
           },
           "trialEndsAt": {
@@ -12312,7 +12311,7 @@
           "endedAt": {
             "type": "string",
             "nullable": true,
-            "description": "When it ended. Only for expired subscriptions. Defaults to when it became expired.",
+            "description": "When the subscription ended. Only for expired subscriptions. Defaults to when the subscription became expired.",
             "example": "2026-12-17T09:00:00Z"
           },
           "amount": {
@@ -13681,7 +13680,7 @@
           "ZAR",
           "ZWL"
         ],
-        "description": "Your business's primary currency, as an ISO 4217 code. Plan prices and worths use it.",
+        "description": "Your business's primary currency, as an ISO 4217 code. Plan prices and worths are in this currency.",
         "example": "USD"
       },
       "AdminSettingsBranding": {

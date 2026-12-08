@@ -3528,27 +3528,8 @@
           }
         },
         "responses": {
-          "200": {
-            "description": "Already completed. Returns the original completion.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ObjectiveCompletionResponse"
-                },
-                "examples": {
-                  "Successful operation": {
-                    "value": {
-                      "key": "finish-onboarding",
-                      "name": "Finish onboarding",
-                      "completedAt": "2026-12-01T09:30:00.000Z"
-                    }
-                  }
-                }
-              }
-            }
-          },
           "201": {
-            "description": "Completed.",
+            "description": "The activation objective completion.",
             "content": {
               "application/json": {
                 "schema": {
@@ -3560,6 +3541,25 @@
                       "key": "finish-onboarding",
                       "name": "Finish onboarding",
                       "completedAt": "2026-12-08T14:21:08.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "The activation objective completion.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectiveCompletionResponse"
+                },
+                "examples": {
+                  "Successful operation": {
+                    "value": {
+                      "key": "finish-onboarding",
+                      "name": "Finish onboarding",
+                      "completedAt": "2026-12-01T09:30:00.000Z"
                     }
                   }
                 }
@@ -10253,7 +10253,6 @@
       "CompleteObjectiveRequest": {
         "title": "CompleteObjectiveRequest",
         "type": "object",
-        "description": "When an activation objective was completed.",
         "properties": {
           "completedAt": {
             "type": "string",
@@ -10266,7 +10265,6 @@
       "ObjectiveCompletionResponse": {
         "title": "ObjectiveCompletionResponse",
         "type": "object",
-        "description": "An activation objective completed for a user.",
         "properties": {
           "key": {
             "type": "string",
