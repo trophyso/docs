@@ -102,6 +102,8 @@ export async function signIn(page) {
  */
 async function lockProfile() {
   const lock = `${PROFILE_DIR}.lock`
+  // On a fresh machine the parent is missing, and mkdir(lock) would fail forever
+  mkdirSync(path.dirname(lock), { recursive: true })
   const deadline = Date.now() + 30 * 60 * 1000
   let announced = false
   for (;;) {
