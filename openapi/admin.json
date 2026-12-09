@@ -3438,7 +3438,7 @@
         }
       ],
       "post": {
-        "description": "Set historical metric totals for existing users from before tracking started in Trophy. Baselines count toward lifetime metric totals and metric achievements, replacing any previous baseline for the same user and metric.",
+        "description": "Set historical metric totals for existing users from before tracking started in Trophy.",
         "operationId": "admin_metrics_baselines_set",
         "x-fern-server-name": "admin",
         "x-fern-sdk-group-name": [
