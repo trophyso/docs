@@ -51,6 +51,15 @@ Use informal **tú** throughout.
 | Reward(s) | Recompensa(s) | |
 | Goal(s) | Meta(s) | |
 | Objective(s) | Objetivo(s) | Agentic messaging objectives |
+| Activation by API | Activación por API | Activation objectives met through the API |
+| Worth | Valor | What an objective or plan is worth; a plan's is its LTV (kept as LTV) |
+| Billing (data source) | Facturación | Customers' plans and subscriptions, not Trophy's own billing; quote the UI label **Billing** |
+| Subscription(s) | Suscripción / suscripciones | |
+| Activation window | Ventana de activación | |
+| Plan(s) | Plan(es) | The plans a customer sells |
+| Trial | Prueba | |
+| Currency | Moneda | |
+| Lifetime (plan, purchase) | De por vida | |
 | Guardrails | Salvaguardas | |
 | Rollout | Despliegue | |
 | User preferences | Preferencias de usuario | |

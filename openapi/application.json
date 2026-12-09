@@ -2,13 +2,13 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Trophy",
-    "version": "1.32.0"
+    "version": "1.33.0"
   },
   "x-fern-global-headers": [
     {
       "header": "X-SDK-VERSION",
       "name": "sdkVersion",
-      "x-fern-default": "1.32.0"
+      "x-fern-default": "1.33.0"
     }
   ],
   "paths": {
@@ -3448,6 +3448,163 @@
         ]
       }
     },
+    "/users/{id}/objectives/{key}/complete": {
+      "servers": [
+        {
+          "url": "https://api.trophy.so/v1",
+          "description": "Application API"
+        }
+      ],
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/TenantId"
+        }
+      ],
+      "post": {
+        "description": "Mark an API activation objective as completed for a user.",
+        "operationId": "users_complete_objective",
+        "x-fern-server-name": "api",
+        "x-fern-sdk-group-name": [
+          "users"
+        ],
+        "x-fern-sdk-method-name": "completeObjective",
+        "tags": [
+          "Users"
+        ],
+        "x-codeSamples": [
+          {
+            "lang": "javascript",
+            "source": "import { TrophyApiClient } from '@trophyso/node';\n\nconst trophy = new TrophyApiClient({\n  apiKey: 'YOUR_API_KEY'\n});\n\nconst response = await trophy.users.completeObjective(\"user-123\", \"finish-onboarding\");\n"
+          },
+          {
+            "lang": "python",
+            "source": "from trophy import TrophyApi\n\nclient = TrophyApi(api_key='YOUR_API_KEY')\n\nresponse = client.users.complete_objective(\n  id=\"user-123\",\n  key=\"finish-onboarding\"\n)\n"
+          },
+          {
+            "lang": "go",
+            "source": "import (\n  \"context\"\n\n  api \"github.com/trophyso/trophy-go\"\n  trophyclient \"github.com/trophyso/trophy-go/client\"\n  \"github.com/trophyso/trophy-go/option\"\n)\n\nclient := trophyclient.NewClient(\n  option.WithApiKey(\"YOUR_API_KEY\"),\n)\n\nresponse, err := client.Users.CompleteObjective(\n  context.TODO(),\n  \"user-123\",\n  \"finish-onboarding\",\n  &api.CompleteObjectiveRequest{},\n)\n"
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The user's ID in your database.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "user-123"
+          },
+          {
+            "name": "key",
+            "in": "path",
+            "description": "The activation objective's key.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "finish-onboarding"
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CompleteObjectiveRequest"
+              },
+              "examples": {
+                "Completed now": {
+                  "value": {}
+                },
+                "Completed earlier": {
+                  "value": {
+                    "completedAt": "2026-12-01T09:30:00Z"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The activation objective completion.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectiveCompletionResponse"
+                },
+                "examples": {
+                  "Successful operation": {
+                    "value": {
+                      "key": "finish-onboarding",
+                      "name": "Finish onboarding",
+                      "completedAt": "2026-12-08T14:21:08.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "The activation objective completion.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectiveCompletionResponse"
+                },
+                "examples": {
+                  "Successful operation": {
+                    "value": {
+                      "key": "finish-onboarding",
+                      "name": "Finish onboarding",
+                      "completedAt": "2026-12-01T09:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "User or objective not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessible Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Mark an objective completed for a user",
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ]
+      }
+    },
     "/users/{id}/streak": {
       "servers": [
         {
@@ -4310,7 +4467,7 @@
           {
             "name": "run",
             "in": "query",
-            "description": "Specific run date in YYYY-MM-DD format. If not provided, returns the current run.",
+            "description": "Specific run date in YYYY-MM-DD format. If not provided, returns the user's current run, in their timezone, or the last run once the leaderboard has ended.",
             "required": false,
             "schema": {
               "type": "string",
@@ -5701,7 +5858,7 @@
           {
             "name": "run",
             "in": "query",
-            "description": "Specific run date in YYYY-MM-DD format. If not provided, returns the current run.",
+            "description": "Specific run date in YYYY-MM-DD format, on or before today in any timezone. If not provided, returns the current run, in the timezone of the user given by userId, or in UTC without one, or the last run once the leaderboard has ended.",
             "required": false,
             "schema": {
               "type": "string",
@@ -10092,6 +10249,45 @@
             }
           }
         }
+      },
+      "CompleteObjectiveRequest": {
+        "title": "CompleteObjectiveRequest",
+        "type": "object",
+        "properties": {
+          "completedAt": {
+            "type": "string",
+            "nullable": true,
+            "description": "When the user completed the objective, in ISO 8601.",
+            "example": "2026-12-01T09:30:00Z"
+          }
+        }
+      },
+      "ObjectiveCompletionResponse": {
+        "title": "ObjectiveCompletionResponse",
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "description": "The objective's key.",
+            "example": "finish-onboarding"
+          },
+          "name": {
+            "type": "string",
+            "description": "The objective's name.",
+            "example": "Finish onboarding"
+          },
+          "completedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When the user completed the objective.",
+            "example": "2026-12-08T14:21:08.000Z"
+          }
+        },
+        "required": [
+          "key",
+          "name",
+          "completedAt"
+        ]
       },
       "UserRewardResponse": {
         "title": "UserRewardResponse",

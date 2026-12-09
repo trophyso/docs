@@ -1,0 +1,230 @@
+---
+title: Billing
+description: Learn how to tell Trophy about the plans you sell and what each user subscribes to, so agentic messaging can work towards converting users to your plans.
+og:description: Tell Trophy about the plans you sell and which of them each
+  user subscribes to or trials. Agents use them to work towards your conversion
+  objectives.
+icon: credit-card
+---
+
+import AdminSetSubscriptionsRequestBlock from "../snippets/admin-set-subscriptions-request-block.mdx";
+
+## What is billing? {#what-is-billing}
+
+Billing tells Trophy what each user pays for. There are two parts:
+
+- **Plans** are what you sell, like Pro and Team. You set them up once, on the [Billing](https://app.trophy.so/billing) page or through the [Admin API](/admin-api/endpoints/plans/list-plans).
+- **Subscriptions** are the plans each user pays for or trials. You keep them up to date through the [Admin API](/admin-api/endpoints/subscriptions/set-subscriptions), usually whenever your payment provider tells you a subscription changed.
+
+[Agentic messaging](/agentic-messaging/overview) uses subscriptions to work towards your [conversion objectives](/agentic-messaging/objectives#types-of-objectives): it knows which users already pay for a plan, which are trialing one, and which to work towards converting.
+
+## Currency {#currency}
+
+Your business's primary currency is the currency of your plans' prices, and of what your plans and [objectives](/agentic-messaging/objectives) are worth. It's USD unless you change it. Set it on the [Billing](https://app.trophy.so/billing) page, under **Data sources** in the Trophy dashboard, or with `currency` in the [organization settings](/admin-api/endpoints/settings/update-organization-settings) endpoint. It's an ISO 4217 code, like `EUR`.
+
+Each subscription has its own currency, so a user can pay in a different currency from yours.
+
+## Plans {#plans}
+
+A plan is something you sell. Add your plans on the [Billing](https://app.trophy.so/billing) page, which also shows how many users pay for or trial each one, or with the [create plans](/admin-api/endpoints/plans/create-plans) endpoint.
+
+<Frame>
+  <video
+    autoPlay
+    muted
+    loop
+    playsInline
+    className="w-full aspect-video"
+    src="../assets/features/billing/add_plan.mp4"
+  ></video>
+</Frame>
+
+<ParamField path="key" type="string" required={true}>
+  The unique key to reference the plan via the API. 1–100 letters, numbers,
+  hyphens or underscores, and it can't be changed. `plural` and `singular` are
+  reserved.
+</ParamField>
+
+<ParamField path="name" type="string" required={true}>
+  The plan's name, like "Pro".
+</ParamField>
+
+<ParamField path="worth" type="number" required={true}>
+  What a subscriber to the plan is worth to you, in your currency, like their
+  lifetime value (LTV). The dashboard calls it **LTV**, and fills it in with a
+  year of the plan's price until you enter your own.
+</ParamField>
+
+<ParamField path="price" type="number">
+  The plan's price for each billing period, in your currency, or its one-time
+  price if it's a lifetime plan.
+</ParamField>
+
+<ParamField path="interval" type="string">
+  How often the plan renews: `day`, `week`, `month` or `year`. Leave it out for
+  a lifetime plan, which users pay for once.
+</ParamField>
+
+<ParamField path="intervalCount" type="number" default="1">
+  How many intervals make one billing period, up to 100, like 3 months for a
+  quarterly plan. Only for plans with an `interval`.
+</ParamField>
+
+A plan's worth is what agents work towards when they try to convert a user to it, so a more valuable plan counts for more.
+
+Deleting a plan archives it. Its key is free to use for a new plan, and its subscriptions stay with the user but no longer have a plan, so they don't count towards any objective. Plans are copied between [environments](/platform/environments) like metrics.
+
+## Subscriptions {#user-subscriptions}
+
+A subscription is one of your plans that a user pays for or trials. Each one has a `key` that you choose, unique for that user, like your payment provider's subscription ID. The user must already exist in Trophy, so [identify the user](/data-sources/users) before setting their subscriptions.
+
+### Key attributes {#subscription-attributes}
+
+<ParamField path="userId" type="string" required={true}>
+  The user's ID in your database.
+</ParamField>
+
+<ParamField path="key" type="string" required={true}>
+  The subscription's key, unique per user, like your payment provider's
+  subscription ID. 1–100 letters, numbers, hyphens or underscores.
+</ParamField>
+
+<ParamField path="plan" type="string" required={true}>
+  The key of the [plan](#plans) the subscription is for.
+</ParamField>
+
+<ParamField path="status" type="string" required={true}>
+  Where the subscription is now: `trialing`, `active`, `past_due`, `paused` or
+  `expired`. See [statuses](#statuses).
+</ParamField>
+
+<ParamField path="product" type="string">
+  Your product ID, like your payment provider's price or product ID.
+</ParamField>
+
+<ParamField path="willRenew" type="boolean" default="true">
+  Whether the subscription renews at the end of the billing period. Set it to
+  `false` when the user cancels but keeps the plan until the end of the period.
+  Expired and lifetime subscriptions can't renew.
+</ParamField>
+
+<ParamField path="interval" type="string">
+  How often the subscription renews: `day`, `week`, `month` or `year`. Defaults
+  to the plan's. Set it to `null` for a lifetime purchase of the plan.
+</ParamField>
+
+<ParamField path="intervalCount" type="number" default="1">
+  How many intervals make one billing period, like 3 for quarterly. Only with
+  `interval`.
+</ParamField>
+
+<ParamField path="price" type="number">
+  The price for each billing period. Defaults to the plan's price, in your
+  currency.
+</ParamField>
+
+<ParamField path="currency" type="string">
+  The ISO 4217 code of `price` and `amount`, like `USD`. Defaults to your
+  currency, so send a `price` with any other currency.
+</ParamField>
+
+<ParamField path="startedAt" type="string">
+  When the subscription started. Defaults to when you first set it.
+</ParamField>
+
+<ParamField path="trialEndsAt" type="string">
+  When the subscription's trial ends.
+</ParamField>
+
+<ParamField path="periodEndsAt" type="string">
+  When the current billing period ends. Lifetime subscriptions don't have one.
+</ParamField>
+
+<ParamField path="endedAt" type="string">
+  When the subscription ended. Only for expired subscriptions, and defaults to
+  when the subscription became expired.
+</ParamField>
+
+<ParamField path="amount" type="number">
+  A payment to record with this change, like a renewal's, in `currency`.
+</ParamField>
+
+Times are ISO 8601 dates and times. A time without an offset, like `2026-12-17T09:00:00`, is in the user's time zone, so set the user's [`tz`](/data-sources/users#optional-attributes). `trialEndsAt`, `periodEndsAt` and `endedAt` can't be before `startedAt`.
+
+### Statuses {#statuses}
+
+| `status`   | When                                                       |
+| ---------- | ---------------------------------------------------------- |
+| `trialing` | The user is in a trial                                     |
+| `active`   | The user has paid and the subscription is current, or it's a lifetime purchase |
+| `past_due` | A payment failed and is being retried, and the user still has the plan |
+| `paused`   | Payments are paused                                        |
+| `expired`  | The subscription has ended, so the user no longer has the plan |
+
+A user pays for a plan while one of their subscriptions to it is `active` or `past_due`, and trials it while one is `trialing`. A lifetime purchase of a plan is an `active` subscription with no `interval`.
+
+### Setting subscriptions {#setting-subscriptions}
+
+Set subscriptions with the [create or replace subscriptions](/admin-api/endpoints/subscriptions/set-subscriptions) endpoint, up to 100 at a time. Each one is matched by its `userId` and `key`: the endpoint creates the subscription the first time and replaces it after that. Every field is set each time, and those you leave out reset to their defaults, so send the whole subscription as it is now, like when your payment provider tells you it changed.
+
+Here's a subscription that started with a trial, being renewed:
+
+<AdminSetSubscriptionsRequestBlock />
+
+Send `amount` with the change that brought a payment, like a renewal. When a user cancels, set `willRenew` to `false`. When the subscription ends, set its `status` to `expired`.
+
+The response returns the subscriptions it set, and an issue for each one it couldn't, by its index in the request: for example, a user that doesn't exist or a plan you don't have. Subscriptions are set in order, so a later one with the same user and key applies on top of an earlier one.
+
+Trophy keeps each subscription's history, like when it started, converted from a trial, renewed, changed plan or expired, and you can see it on the **Subscriptions** tab of each user's profile in the dashboard. Setting a subscription for the first time records only that it started, and that it expired if it's `expired`, so you can import your users' existing subscriptions.
+
+### Deleting subscriptions {#deleting-subscriptions}
+
+Delete subscriptions by their IDs with the [delete subscriptions](/admin-api/endpoints/subscriptions/delete-subscriptions) endpoint. Their history is kept, and setting the same user and key again creates a new subscription with a new ID. To record that a subscription ended, set its `status` to `expired` instead, so Trophy keeps it as the user's past subscription.
+
+### Retrieving subscriptions {#retrieving-subscriptions}
+
+The [list subscriptions](/admin-api/endpoints/subscriptions/list-subscriptions) endpoint returns a user's subscriptions, those that aren't expired first and then newest first. Pass the user's ID as `userId`, and `skip` and `limit` to page through them, up to 100 at a time. Each subscription has an `id`, its `userId`, its `plan`'s key, the fields above, and `created` and `updated` times. A subscription to a deleted plan has a `plan` of `null`.
+
+Subscriptions are only on the Admin API, so set and read them from your backend with an [admin API key](/admin-api/authentication). [Application API keys](/api-reference/authentication#application-api-keys) can't reach them.
+
+## How agents use subscriptions {#how-agents-use-subscriptions}
+
+Agents read each user's subscriptions to know where they are with your plans:
+
+- **Conversion objectives**: a [conversion objective](/agentic-messaging/objectives#types-of-objectives) is met while the user has a subscription to one of its plans that's `active` and renews, or is a lifetime purchase. Agents work towards it for users who haven't met it, including users whose subscription has expired, is `past_due` or won't renew.
+- **Offers**: messages that offer a plan aren't sent to users who already pay for or trial it, and a scheduled offer is cancelled if the user subscribes before it sends. Offers wait while the user is still [activating](/agentic-messaging/objectives#types-of-objectives).
+
+## Frequently asked questions {#frequently-asked-questions}
+
+<AccordionGroup>
+  <Accordion title="Do I need to send every field each time?" id="sending-every-field">
+    Yes. Setting a subscription replaces it, and fields you leave out reset to
+    their defaults. The easiest way is to send the subscription as your payment
+    provider describes it whenever it changes.
+  </Accordion>
+
+  <Accordion title="Can a user have more than one subscription?" id="multiple-subscriptions">
+    Yes. Each subscription has its own key, and a user pays for every plan
+    they have an `active` or `past_due` subscription to.
+  </Accordion>
+
+  <Accordion title="What happens to subscriptions when I delete a plan?" id="deleting-plans">
+    They stay with the user, with a `plan` of `null`, and don't count towards
+    any objective. A new plan can reuse the deleted plan's key.
+  </Accordion>
+
+  <Accordion title="Can I import existing subscriptions?" id="importing-subscriptions">
+    Yes. Set each one with its `startedAt`, and `endedAt` for expired ones, up
+    to 100 per request. Setting a subscription for the first time records only
+    that it started, and that it expired if it's `expired`.
+  </Accordion>
+
+  <Accordion title="How do I record one-time payments, like credits?" id="one-time-payments">
+    Trophy doesn't track one-time payments. A lifetime purchase of a plan is a
+    subscription with no `interval`.
+  </Accordion>
+</AccordionGroup>
+
+## Get support {#get-support}
+
+Want to get in touch with the Trophy team? Reach out to us via [email](mailto:support@trophy.so). We're here to help!

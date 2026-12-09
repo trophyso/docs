@@ -1,10 +1,13 @@
 ---
 title: Objectives
-description: Learn how objectives tell Trophy's lifecycle agents what success looks like for your product.
-og:description: Objectives tell lifecycle agents what success looks like. Agents
-  send the messages most likely to move your objectives for each user.
+description: Learn how objectives tell Trophy's lifecycle agents what success looks like for your product, and what each result is worth.
+og:description: Objectives tell lifecycle agents what success looks like and
+  what each result is worth. Agents send the messages most likely to move your
+  objectives for each user.
 icon: crosshair
 ---
+
+import CompleteObjectiveRequestBlock from "../snippets/complete-objective-request-block.mdx";
 
 Objectives tell agents what success looks like for your product. For each user, agents send the messages most likely to move your objectives, and Trophy reports the impact of agentic messaging on each one.
 
@@ -12,28 +15,73 @@ Agents aren't working through a send schedule. Every decision they make, includi
 
 ## Types of objectives {#types-of-objectives}
 
-Agentic messaging supports four objectives, covering every stage of the user lifecycle:
+Agentic messaging supports four types of objectives, covering every stage of the user lifecycle:
 
 - **Activation** helps new users reach the moments that make your app valuable, like finishing onboarding or completing a first lesson.
 - **Engagement** gets active users to do more of what matters in your app, like logging workouts or solving puzzles.
-- **Conversion** moves users toward the actions that drive revenue, like starting a trial, upgrading or making a purchase.
-- **Retention** keeps users coming back to your app. This is the default: if you don't set any objectives, agentic messaging works towards retention.
+- **Conversion** moves users toward paying for your plans, like starting a subscription or upgrading.
+- **Retention** keeps users coming back to your app. This is the default: if you don't set any other objectives, agentic messaging works towards retention.
 
-## Weighting objectives {#weighting-objectives}
+You can have several objectives of each type, except retention, up to 10 in total. Each one is measured with your [metrics](/data-sources/metrics) or [subscriptions](/data-sources/billing#user-subscriptions):
 
-You can combine objectives and weight the specific results that matter most to your business, measured with your [metrics](/data-sources/metrics). For example, an upgrade might count for more than a completed lesson.
+| Type       | Met when                                                                                                     | Works towards it for                                 |
+| ---------- | ------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------- |
+| Activation | A metric's total reaches a target, or you [mark it completed](#activation-by-api), within its activation window, 1–30 days after sign-up | New users who haven't met it, until the window ends |
+| Engagement | **Habitual**: the user is active on its metrics on enough days of the last 7. **Volume**: never met, since there's no target. Agents work to increase how much of a metric users do | Every user |
+| Conversion | The user has a subscription to one of its plans | Users who haven't met it                             |
+| Retention  | The user is active on any of the last 7 days                                                                 | Every user                                           |
 
-The weights tell agents what each result is worth, so they chase the actions that matter most. Agents also adjust for each user: each agent works toward the objective that fits where its user is now, whether that's a new user who hasn't activated yet or a habitual user who's starting to slip.
+Activation is met once, so agents stop working towards it once a user has activated. Conversion is met while it holds: if a user's subscription expires, stops renewing or has a failed payment, agents work towards it again.
 
-## Viewing objectives {#viewing-objectives}
+### Activation by API {#activation-by-api}
 
-Your current objectives and their shares are listed on the [Objectives](https://app.trophy.so/agentic-messaging/objectives) page under **Agentic messaging** in the Trophy dashboard.
+An activation objective can be met by API instead of by a metric, for actions you don't track with a metric, like finishing onboarding. It has:
 
-<Note>
-  Objectives are set with the Trophy team during
-  [rollout](/agentic-messaging/rollout). To change your objectives, reach out to
-  your Trophy contact or [email us](mailto:support@trophy.so).
-</Note>
+- a `key`, which the API names it by, like `finish-onboarding`;
+- a description of what the user does to complete the objective, which agents use to write messages that explain it and why it helps;
+- an optional URL where the user goes to complete the objective, which messages link to.
+
+When a user completes the objective, mark the objective completed for them with the [complete objective](/api-reference/endpoints/users/complete-an-objective-for-a-user) endpoint:
+
+<CompleteObjectiveRequestBlock />
+
+The first time, it returns a `201` with the time the objective was completed. An objective is met once, so marking it again returns a `200` with the time it was first completed. An unknown user or objective `key` returns a `404`.
+
+To backfill users who completed the objective before you started reporting it, pass `completedAt` with when they did it, as an ISO 8601 date and time. It can't be in the future, and without an offset it's in the user's time zone. Users marked completed aren't asked to complete it again.
+
+## What objectives are worth {#what-objectives-are-worth}
+
+Each objective has a worth: what a result is worth to your business, in your [currency](/data-sources/billing#currency). For example, a user subscribing to your Pro plan might be worth $100, and a user who activates $5.
+
+| Type       | Worth                                                                                                  |
+| ---------- | ------------------------------------------------------------------------------------------------------ |
+| Activation | What each activated user is worth                                                                      |
+| Engagement | Habitual: what each week that meets it is worth. Volume: what each unit of its metric is worth         |
+| Conversion | The LTV of each of its [plans](/data-sources/billing#plans), so a more valuable plan counts for more |
+| Retention  | What each week a user is retained is worth                                                             |
+
+Agents value every message they could send by how likely it is to move each objective that applies to the user, and what each is worth, and weigh that against the cost of sending it. They send only when a message is worth more than it costs, so they chase the results that matter most.
+
+Agents also adjust for each user, because only the objectives that apply to a user count. A new user who hasn't activated yet gets messages that help them activate, and offers of your plans wait until they have. A user who already pays for a plan isn't offered it.
+
+## Managing objectives {#managing-objectives}
+
+Your objectives are listed on the [Objectives](https://app.trophy.so/agentic-messaging/objectives) page under **Agentic messaging** in the Trophy dashboard, with a table for each type, sorted by worth: each objective's name, what it counts, and its worth.
+
+<Frame>
+  <video
+    autoPlay
+    muted
+    loop
+    playsInline
+    className="w-full aspect-video"
+    src="../assets/agentic-messaging/create_objective.mp4"
+  ></video>
+</Frame>
+
+To add an objective, click **New objective**, give it a name and a type, fill in what it counts and what it's worth, and click **Add objective**. To change or remove one, use **Edit** or **Delete** in its row's menu. Agents use your changes from their next run.
+
+The **Retention** section turns retention on or off and sets what a retained week is worth.
 
 ## Measuring objectives {#measuring-objectives}
 

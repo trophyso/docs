@@ -65,6 +65,7 @@ await renderMedia({ serveUrl, composition, inputProps, codec: 'h264', crf: 18, o
 console.log(`Rendered ${(durationInFrames / fps).toFixed(1)}s → out/${name}/${name}.mp4 (${((Date.now() - t) / 1000).toFixed(0)}s)`)
 
 if (meta.output && !has('--no-copy')) {
+  await mkdir(path.dirname(path.join(docsRoot, meta.output)), { recursive: true })
   await copyFile(video, path.join(docsRoot, meta.output))
   console.log(`Copied → ${meta.output}`)
 }
