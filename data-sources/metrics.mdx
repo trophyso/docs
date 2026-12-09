@@ -65,6 +65,31 @@ To create a Metric, head over to the [Metrics](https://app.trophy.so/metrics) pa
   </Step>
 </Steps>
 
+## Metric baselines {#metric-baselines}
+
+If your users were active before you integrated Trophy, you can credit them for that usage with a **metric baseline**: a user's total for a metric from before it was tracked in Trophy.
+
+Set baselines with the Admin API endpoint [Set metric baselines](/admin-api/endpoints/metrics/set-metric-baselines), up to 100 per request. The users must already exist in Trophy.
+
+A baseline counts toward:
+
+- The user's lifetime total for the metric, as returned when you track events and by the user metrics APIs.
+- [Metric milestones](/features/milestones#metric-achievements). Setting a baseline completes every metric milestone the user's total now reaches, and milestones created later take baselines into account when [backdating](/features/milestones#backdating-achievements).
+- Recap emails, and the metric totals and milestone progress used by [agentic messaging](/agentic-messaging/overview).
+
+It doesn't count toward events, points, rewards, leaderboards, streaks, goals or wrapped, and the metric's total and user count in the dashboard leave it out.
+
+Some things to know:
+
+- Setting a baseline replaces the user's previous baseline for that metric, so you can rerun or correct an import without double counting.
+- Milestones a baseline completes are silent by default: no emails, push notifications or webhooks. Pass `notify: true` to send them. Either way, they don't award points or rewards.
+- Lowering a baseline doesn't undo milestones it completed.
+- Milestones with an event attribute filter only count tracked events, so baselines never complete them.
+
+<Tip>
+  If you want past usage to count toward streaks, points and leaderboards too, send the individual events instead with [Submit a batch of metric events](/admin-api/endpoints/events/submit-a-batch-of-metric-events).
+</Tip>
+
 ## Metric analytics {#metric-analytics}
 
 Trophy has a built-in analytics dashboard for each metric you create. It shows you:

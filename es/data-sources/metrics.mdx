@@ -66,6 +66,31 @@ Para crear una métrica, dirígete a la página de [Métricas](https://app.troph
   </Step>
 </Steps>
 
+## Valores Base de Métricas {#metric-baselines}
+
+Si tus usuarios ya estaban activos antes de que integraras Trophy, puedes reconocerles ese uso con un **valor base de métrica**: el total de un usuario para una métrica antes de que se registrara en Trophy.
+
+Establece los valores base con el endpoint de la Admin API [Establecer valores base de métricas](/es/admin-api/endpoints/metrics/set-metric-baselines), hasta 100 por solicitud. Los usuarios ya deben existir en Trophy.
+
+Un valor base cuenta para:
+
+- El total histórico del usuario para la métrica, tal como se devuelve al registrar eventos y en las APIs de métricas de usuario.
+- Los [hitos de métrica](/es/features/milestones#metric-achievements). Al establecer un valor base se completan todos los hitos de métrica que el total del usuario alcanza ahora, y los hitos creados más tarde tienen en cuenta los valores base en la [aplicación retroactiva](/es/features/milestones#backdating-achievements).
+- Los emails de resumen, y los totales de métricas y el progreso de hitos que usa la [mensajería agéntica](/es/agentic-messaging/overview).
+
+No cuenta para eventos, puntos, recompensas, clasificaciones, rachas, metas ni el resumen anual, y el total y el número de usuarios de la métrica en el panel no lo incluyen.
+
+Algunas cosas que debes saber:
+
+- Establecer un valor base reemplaza el valor base anterior del usuario para esa métrica, así que puedes repetir o corregir una importación sin contar dos veces.
+- Los hitos que completa un valor base son silenciosos de forma predeterminada: sin emails, notificaciones push ni webhooks. Pasa `notify: true` para enviarlos. En cualquier caso, no otorgan puntos ni recompensas.
+- Reducir un valor base no deshace los hitos que completó.
+- Los hitos con un filtro de atributo de evento solo cuentan los eventos registrados, así que los valores base nunca los completan.
+
+<Tip>
+  Si quieres que el uso pasado cuente también para rachas, puntos y clasificaciones, envía en su lugar los eventos individuales con [Enviar un lote de eventos de métrica](/es/admin-api/endpoints/events/submit-a-batch-of-metric-events).
+</Tip>
+
 ## Analíticas de Métricas {#metric-analytics}
 
 Trophy tiene un panel de analíticas integrado para cada métrica que creas. Te muestra:

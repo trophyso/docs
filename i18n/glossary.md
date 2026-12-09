@@ -64,6 +64,7 @@ Use informal **tú** throughout.
 | Rollout | Despliegue | |
 | User preferences | Preferencias de usuario | |
 | Metric(s) | Métrica(s) | |
+| Metric baseline(s) | Valor(es) base de métrica | A user's pre-Trophy total for a metric |
 | Event(s) | Evento(s) | |
 | User attributes | Atributos de usuario | |
 | Brand kit | Kit de marca | In prose; quote the UI label in English |
