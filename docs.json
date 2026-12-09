@@ -279,18 +279,13 @@
                 ]
               },
               {
-                "group": "Plans",
+                "group": "Billing",
                 "pages": [
                   "admin-api/endpoints/plans/list-plans",
                   "admin-api/endpoints/plans/get-a-plan",
                   "admin-api/endpoints/plans/update-plans",
                   "admin-api/endpoints/plans/create-plans",
-                  "admin-api/endpoints/plans/delete-plans"
-                ]
-              },
-              {
-                "group": "Subscriptions",
-                "pages": [
+                  "admin-api/endpoints/plans/delete-plans",
                   "admin-api/endpoints/subscriptions/list-subscriptions",
                   "admin-api/endpoints/subscriptions/set-subscriptions",
                   "admin-api/endpoints/subscriptions/delete-subscriptions"
@@ -744,18 +739,13 @@
                 ]
               },
               {
-                "group": "Planes",
+                "group": "Facturación",
                 "pages": [
                   "es/admin-api/endpoints/plans/list-plans",
                   "es/admin-api/endpoints/plans/get-a-plan",
                   "es/admin-api/endpoints/plans/update-plans",
                   "es/admin-api/endpoints/plans/create-plans",
-                  "es/admin-api/endpoints/plans/delete-plans"
-                ]
-              },
-              {
-                "group": "Suscripciones",
-                "pages": [
+                  "es/admin-api/endpoints/plans/delete-plans",
                   "es/admin-api/endpoints/subscriptions/list-subscriptions",
                   "es/admin-api/endpoints/subscriptions/set-subscriptions",
                   "es/admin-api/endpoints/subscriptions/delete-subscriptions"
