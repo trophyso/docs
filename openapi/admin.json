@@ -3438,7 +3438,7 @@
         }
       ],
       "post": {
-        "description": "Set historical metric totals for existing users from before tracking started in Trophy.",
+        "description": "Set historical metric totals for users from before tracking started in Trophy.",
         "operationId": "admin_metrics_baselines_set",
         "x-fern-server-name": "admin",
         "x-fern-sdk-group-name": [
@@ -3452,15 +3452,15 @@
         "x-codeSamples": [
           {
             "lang": "javascript",
-            "source": "import { TrophyApiClient } from '@trophyso/node';\n\nconst trophy = new TrophyApiClient({\n  apiKey: 'YOUR_API_KEY'\n});\n\nconst response = await trophy.admin.metrics.setBaselines({\n  baselines: [\n    {\n      userId: 'user-123',\n      metricId: 'd01dcbcb-d51e-4c12-b054-dc811dcdc623',\n      value: 48000\n    }\n  ]\n});\n"
+            "source": "import { TrophyApiClient } from '@trophyso/node';\n\nconst trophy = new TrophyApiClient({\n  apiKey: 'YOUR_API_KEY'\n});\n\nconst response = await trophy.admin.metrics.setBaselines({\n  baselines: [\n    {\n      user: {\n        id: 'user-123',\n        email: 'user@example.com',\n        tz: 'Europe/London'\n      },\n      metricId: 'd01dcbcb-d51e-4c12-b054-dc811dcdc623',\n      value: 48000\n    }\n  ]\n});\n"
           },
           {
             "lang": "python",
-            "source": "from trophy import TrophyApi\n\nclient = TrophyApi(api_key='YOUR_API_KEY')\n\nresponse = client.admin.metrics.set_baselines(\n  baselines=[\n    {\n      \"userId\": \"user-123\",\n      \"metricId\": \"d01dcbcb-d51e-4c12-b054-dc811dcdc623\",\n      \"value\": 48000\n    }\n  ]\n)\n"
+            "source": "from trophy import TrophyApi\n\nclient = TrophyApi(api_key='YOUR_API_KEY')\n\nresponse = client.admin.metrics.set_baselines(\n  baselines=[\n    {\n      \"user\": {\n        \"id\": \"user-123\",\n        \"email\": \"user@example.com\",\n        \"tz\": \"Europe/London\"\n      },\n      \"metricId\": \"d01dcbcb-d51e-4c12-b054-dc811dcdc623\",\n      \"value\": 48000\n    }\n  ]\n)\n"
           },
           {
             "lang": "go",
-            "source": "import (\n  \"context\"\n\n  api \"github.com/trophyso/trophy-go\"\n  trophyclient \"github.com/trophyso/trophy-go/client\"\n  \"github.com/trophyso/trophy-go/option\"\n)\n\nclient := trophyclient.NewClient(\n  option.WithApiKey(\"YOUR_API_KEY\"),\n)\n\nresponse, err := client.Admin.Metrics.SetBaselines(\n  context.TODO(),\n  &api.SetMetricBaselinesRequest{\n    Baselines: []*api.SetMetricBaselinesRequestBaselinesItem{\n      {\n        UserId:   \"user-123\",\n        MetricId: \"d01dcbcb-d51e-4c12-b054-dc811dcdc623\",\n        Value:    48000,\n      },\n    },\n  },\n)\n"
+            "source": "import (\n  \"context\"\n\n  api \"github.com/trophyso/trophy-go\"\n  trophyclient \"github.com/trophyso/trophy-go/client\"\n  \"github.com/trophyso/trophy-go/option\"\n)\n\nclient := trophyclient.NewClient(\n  option.WithApiKey(\"YOUR_API_KEY\"),\n)\n\nresponse, err := client.Admin.Metrics.SetBaselines(\n  context.TODO(),\n  &api.SetMetricBaselinesRequest{\n    Baselines: []*api.SetMetricBaselinesRequestBaselinesItem{\n      {\n        User:     &api.AdminUpsertedUser{Id: \"user-123\"},\n        MetricId: \"d01dcbcb-d51e-4c12-b054-dc811dcdc623\",\n        Value:    48000,\n      },\n    },\n  },\n)\n"
           }
         ],
         "requestBody": {
@@ -3475,12 +3475,18 @@
                   "value": {
                     "baselines": [
                       {
-                        "userId": "user-123",
+                        "user": {
+                          "id": "user-123",
+                          "email": "user@example.com",
+                          "tz": "Europe/London"
+                        },
                         "metricId": "d01dcbcb-d51e-4c12-b054-dc811dcdc623",
                         "value": 48000
                       },
                       {
-                        "userId": "user-456",
+                        "user": {
+                          "id": "user-456"
+                        },
                         "metricId": "d01dcbcb-d51e-4c12-b054-dc811dcdc623",
                         "value": 1200
                       }
@@ -3505,10 +3511,10 @@
                       "baselines": [],
                       "issues": [
                         {
-                          "userId": "non-existent-user",
-                          "metricId": "d01dcbcb-d51e-4c12-b054-dc811dcdc623",
+                          "userId": "user-123",
+                          "metricId": "00000000-0000-0000-0000-000000000000",
                           "severity": "error",
-                          "message": "User does not exist"
+                          "message": "Metric does not exist"
                         }
                       ]
                     }
@@ -10302,6 +10308,87 @@
           "accepted"
         ]
       },
+      "AdminUpsertedUser": {
+        "title": "AdminUpsertedUser",
+        "type": "object",
+        "description": "A user to identify inline. Created if not found, or updated with any fields provided.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The ID of the user in your database.",
+            "example": "user-123"
+          },
+          "email": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The user's email address. Required if subscribeToEmails is true.",
+            "example": "user@example.com"
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The name to refer to the user by in emails.",
+            "example": "User"
+          },
+          "tz": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The user's IANA timezone name.",
+            "example": "Europe/London"
+          },
+          "signUpDate": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date",
+            "description": "The date the user signed up, as YYYY-MM-DD.",
+            "example": "2020-08-20"
+          },
+          "deviceTokens": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "description": "Device tokens for push notifications.",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "token1",
+              "token2"
+            ]
+          },
+          "subscribeToEmails": {
+            "type": "boolean",
+            "default": true,
+            "description": "Whether the user receives Trophy emails. If false, no email address is stored.",
+            "example": true
+          },
+          "attributes": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "User attributes as key-value pairs.",
+            "example": {
+              "department": "engineering"
+            }
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
       "SetMetricBaselinesRequest": {
         "title": "SetMetricBaselinesRequest",
         "type": "object",
@@ -10312,10 +10399,9 @@
             "items": {
               "type": "object",
               "properties": {
-                "userId": {
-                  "type": "string",
-                  "description": "The ID of the user in your database.",
-                  "example": "user-123"
+                "user": {
+                  "$ref": "#/components/schemas/AdminUpsertedUser",
+                  "description": "The user to set the baseline for."
                 },
                 "metricId": {
                   "type": "string",
@@ -10330,7 +10416,7 @@
                 }
               },
               "required": [
-                "userId",
+                "user",
                 "metricId",
                 "value"
               ]
