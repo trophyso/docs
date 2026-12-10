@@ -259,7 +259,8 @@
                   "admin-api/endpoints/metrics/get-a-metric",
                   "admin-api/endpoints/metrics/update-metrics",
                   "admin-api/endpoints/metrics/create-metrics",
-                  "admin-api/endpoints/metrics/delete-metrics"
+                  "admin-api/endpoints/metrics/delete-metrics",
+                  "admin-api/endpoints/metrics/set-metric-baselines"
                 ]
               },
               {
@@ -719,7 +720,8 @@
                   "es/admin-api/endpoints/metrics/get-a-metric",
                   "es/admin-api/endpoints/metrics/update-metrics",
                   "es/admin-api/endpoints/metrics/create-metrics",
-                  "es/admin-api/endpoints/metrics/delete-metrics"
+                  "es/admin-api/endpoints/metrics/delete-metrics",
+                  "es/admin-api/endpoints/metrics/set-metric-baselines"
                 ]
               },
               {

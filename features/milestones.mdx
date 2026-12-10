@@ -267,6 +267,8 @@ This means when you release new milestones into production, or edit an existing 
 
 The same applies when you set or change a user's [`signUpDate`](/data-sources/users#optional-attributes). If the user already qualifies for any active anniversary milestones, Trophy completes them silently.
 
+Setting a [metric baseline](/data-sources/metrics#metric-baselines) does the same for metric milestones: Trophy completes every one the user's total now reaches, silently unless you ask it to notify them.
+
 <Note>
   When milestones are completed in this way, users don't receive any
   notifications this has happened. This is to prevent changes to your
