@@ -4000,7 +4000,7 @@
         ]
       },
       "delete": {
-        "description": "Delete entitlements by ID. Deleted entitlements are archived and omitted from plans' `entitlementIds`.",
+        "description": "Delete entitlements by ID. Deleted entitlements are removed from any plans they were attached to.",
         "operationId": "admin_entitlements_delete",
         "x-fern-server-name": "admin",
         "x-fern-sdk-group-name": [
@@ -13102,7 +13102,7 @@
               "type": "string",
               "format": "uuid"
             },
-            "description": "Optional list of active entitlement IDs to attach to this plan.",
+            "description": "Optional list of entitlement IDs to attach to this plan.",
             "example": [
               "660e8400-e29b-41d4-a716-446655440000"
             ]
@@ -13167,7 +13167,7 @@
               "type": "string",
               "format": "uuid"
             },
-            "description": "Active entitlement IDs attached to this plan."
+            "description": "Entitlement IDs attached to this plan."
           }
         },
         "required": [
@@ -13277,7 +13277,7 @@
               "type": "string",
               "format": "uuid"
             },
-            "description": "Replaces the plan's attached entitlements with these active entitlement IDs. Leave out to keep existing attachments; pass `[]` to clear them.",
+            "description": "Replaces the plan's attached entitlements with these entitlement IDs. Leave out to keep existing attachments; pass `[]` to clear them.",
             "example": [
               "660e8400-e29b-41d4-a716-446655440000"
             ]
