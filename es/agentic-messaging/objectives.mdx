@@ -28,10 +28,19 @@ Puedes tener varios objetivos de cada tipo, salvo de retención, hasta 10 en tot
 | ---------- | ------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------- |
 | Activación | El total de una métrica alcanza un objetivo, o lo [marcas como completado](#activation-by-api), dentro de su ventana de activación, de 1 a 30 días desde el registro | Los usuarios nuevos que no lo cumplen, hasta que termina la ventana |
 | Engagement | **Habitual**: el usuario está activo en sus métricas suficientes días de los últimos 7. **Volume**: nunca se cumple, porque no tiene una meta. Los agentes trabajan para aumentar cuánto hacen los usuarios de una métrica | Todos los usuarios |
-| Conversión | El usuario tiene una suscripción a uno de sus planes | Los usuarios que no lo cumplen                       |
+| Conversión | **Paid**: el usuario tiene una suscripción que se renueva o de por vida a uno de sus planes. **Trial**: el usuario empieza una prueba de uno de sus planes o se suscribe a uno | **Paid**: los usuarios que no lo cumplen. **Trial**: los usuarios que no pagan ni prueban sus planes |
 | Retención  | El usuario está activo alguno de los últimos 7 días                                                          | Todos los usuarios                                   |
 
-La activación se cumple una sola vez, así que los agentes dejan de trabajar en ella cuando un usuario se ha activado. La conversión se cumple mientras se mantiene: si la suscripción de un usuario caduca, deja de renovarse o tiene un pago fallido, los agentes vuelven a trabajar en ella.
+La activación se cumple una sola vez, así que los agentes dejan de trabajar en ella cuando un usuario se ha activado. Un objetivo de conversión **Paid** se cumple mientras se mantiene: si la suscripción de un usuario caduca, deja de renovarse o tiene un pago fallido, los agentes vuelven a trabajar en él.
+
+### Modos de conversión {#conversion-modes}
+
+Un objetivo de conversión tiene uno de dos modos, que eliges al crearlo y no puedes cambiar después:
+
+- **Paid** trabaja para que los usuarios paguen sus planes. Se cumple mientras el usuario tiene una suscripción a uno de sus planes que está `active` y se renueva, o que es una compra de por vida. Su valor es el LTV de cada plan.
+- **Trial** trabaja para que los usuarios empiecen una prueba. Se cumple en cuanto el usuario empieza una prueba de uno de sus planes o se suscribe a uno, y deja de aplicarse a los usuarios que pagan o prueban cualquiera de sus planes. Tiene su propio valor, por cada prueba iniciada.
+
+Usa **Trial** si empezar una prueba es el paso que quieres que impulsen los agentes, y añade un objetivo **Paid** para los mismos planes si también quieres que trabajen en convertir las pruebas en suscripciones de pago. Los mensajes sobre una prueba que termina, una suscripción que termina, una renovación desactivada o un pago fallido solo se envían para objetivos **Paid**. Consulta los [mensajes de suscripción](/es/data-sources/billing#subscription-messages).
 
 ### Activación por API {#activation-by-api}
 
@@ -57,7 +66,7 @@ Cada objetivo tiene un valor: lo que vale un resultado para tu negocio, en tu [m
 | ---------- | ------------------------------------------------------------------------------------------------------ |
 | Activación | Lo que vale cada usuario activado                                                                      |
 | Engagement | Habitual: lo que vale cada semana que lo cumple. Volume: lo que vale cada unidad de su métrica          |
-| Conversión | El LTV de sus [planes](/es/data-sources/billing#plans), así que un plan más valioso cuenta más        |
+| Conversión | Paid: el LTV de cada uno de sus [planes](/es/data-sources/billing#plans), así que un plan más valioso cuenta más. Trial: lo que vale cada prueba iniciada |
 | Retención  | Lo que vale cada semana que se retiene a un usuario                                                    |
 
 Los agentes valoran cada mensaje que podrían enviar según la probabilidad de que haga avanzar cada objetivo que se aplica al usuario y lo que vale cada uno, y lo comparan con el coste de enviarlo. Solo envían cuando un mensaje vale más de lo que cuesta, para perseguir los resultados que más importan.
@@ -79,7 +88,7 @@ Tus objetivos aparecen en la página [Objectives](https://app.trophy.so/agentic-
   ></video>
 </Frame>
 
-Para añadir un objetivo, haz clic en **New objective**, dale un nombre y un tipo, completa lo que cuenta y lo que vale, y haz clic en **Add objective**. Para cambiarlo o eliminarlo, usa **Edit** o **Delete** en el menú de su fila. Los agentes usan tus cambios a partir de su siguiente ejecución.
+Para añadir un objetivo, haz clic en **New objective**, dale un nombre y un tipo, completa lo que cuenta y lo que vale, y haz clic en **Add objective**. Un objetivo de conversión también tiene un **Conversion mode**, **Paid** o **Trial**, que no se puede cambiar una vez añadido. Para cambiarlo o eliminarlo, usa **Edit** o **Delete** en el menú de su fila. Los agentes usan tus cambios a partir de su siguiente ejecución.
 
 La sección **Retention** activa o desactiva la retención y define lo que vale una semana retenida.
 

@@ -3587,6 +3587,655 @@
         ]
       }
     },
+    "/entitlements": {
+      "servers": [
+        {
+          "url": "https://admin.trophy.so/v1",
+          "description": "Admin API"
+        }
+      ],
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/TenantId"
+        }
+      ],
+      "get": {
+        "description": "List entitlements.",
+        "operationId": "admin_entitlements_list",
+        "x-fern-server-name": "admin",
+        "x-fern-sdk-group-name": [
+          "admin",
+          "entitlements"
+        ],
+        "x-fern-sdk-method-name": "list",
+        "tags": [
+          "Admin"
+        ],
+        "x-codeSamples": [
+          {
+            "lang": "javascript",
+            "source": "import { TrophyApiClient } from '@trophyso/node';\n\nconst trophy = new TrophyApiClient({\n  apiKey: 'YOUR_API_KEY'\n});\n\nconst entitlements = await trophy.admin.entitlements.list({\n  limit: 10,\n  skip: 0\n});\n"
+          },
+          {
+            "lang": "python",
+            "source": "from trophy import TrophyApi\n\nclient = TrophyApi(api_key='YOUR_API_KEY')\n\nentitlements = client.admin.entitlements.list(\n  limit=10,\n  skip=0\n)\n"
+          },
+          {
+            "lang": "go",
+            "source": "import (\n  \"context\"\n\n  api \"github.com/trophyso/trophy-go\"\n  trophyclient \"github.com/trophyso/trophy-go/client\"\n  \"github.com/trophyso/trophy-go/option\"\n)\n\nclient := trophyclient.NewClient(\n  option.WithApiKey(\"YOUR_API_KEY\"),\n)\n\nresponse, err := client.Admin.Entitlements.List(context.TODO(), nil)\n"
+          }
+        ],
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Number of records to return.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 10
+            },
+            "example": 10
+          },
+          {
+            "name": "skip",
+            "in": "query",
+            "description": "Number of records to skip from the start of the list.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0
+            },
+            "example": 0
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListEntitlementsResponse"
+                },
+                "examples": {
+                  "Entitlements list": {
+                    "value": [
+                      {
+                        "id": "660e8400-e29b-41d4-a716-446655440000",
+                        "key": "unlimited-exports",
+                        "name": "Unlimited exports",
+                        "description": "Export reports to CSV and PDF without monthly limits."
+                      },
+                      {
+                        "id": "660e8400-e29b-41d4-a716-446655440001",
+                        "key": "priority-support",
+                        "name": "Priority support",
+                        "description": null
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessible Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminErrorBody"
+                }
+              }
+            }
+          }
+        },
+        "summary": "List entitlements",
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ]
+      },
+      "post": {
+        "description": "Create entitlements.",
+        "operationId": "admin_entitlements_create",
+        "x-fern-server-name": "admin",
+        "x-fern-sdk-group-name": [
+          "admin",
+          "entitlements"
+        ],
+        "x-fern-sdk-method-name": "create",
+        "tags": [
+          "Admin"
+        ],
+        "x-codeSamples": [
+          {
+            "lang": "javascript",
+            "source": "import { TrophyApiClient } from '@trophyso/node';\n\nconst trophy = new TrophyApiClient({\n  apiKey: 'YOUR_API_KEY'\n});\n\nconst response = await trophy.admin.entitlements.create([\n  {\n    key: 'unlimited-exports',\n    name: 'Unlimited exports',\n    description: 'Export reports to CSV and PDF without monthly limits.'\n  },\n  {\n    key: 'priority-support',\n    name: 'Priority support'\n  }\n]);\n"
+          },
+          {
+            "lang": "python",
+            "source": "from trophy import TrophyApi\n\nclient = TrophyApi(api_key='YOUR_API_KEY')\n\nresponse = client.admin.entitlements.create([\n  {\n    \"key\": \"unlimited-exports\",\n    \"name\": \"Unlimited exports\",\n    \"description\": \"Export reports to CSV and PDF without monthly limits.\"\n  },\n  {\n    \"key\": \"priority-support\",\n    \"name\": \"Priority support\"\n  }\n])\n"
+          },
+          {
+            "lang": "go",
+            "source": "import (\n  \"context\"\n\n  api \"github.com/trophyso/trophy-go\"\n  trophyclient \"github.com/trophyso/trophy-go/client\"\n  \"github.com/trophyso/trophy-go/option\"\n)\n\nclient := trophyclient.NewClient(\n  option.WithApiKey(\"YOUR_API_KEY\"),\n)\n\nresponse, err := client.Admin.Entitlements.Create(context.TODO(), api.CreateEntitlementsRequest{})\n"
+          }
+        ],
+        "requestBody": {
+          "description": "Array of entitlements to create. Maximum 100 entitlements per request.",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateEntitlementsRequest"
+              },
+              "examples": {
+                "Create entitlements": {
+                  "value": [
+                    {
+                      "key": "unlimited-exports",
+                      "name": "Unlimited exports",
+                      "description": "Export reports to CSV and PDF without monthly limits."
+                    },
+                    {
+                      "key": "priority-support",
+                      "name": "Priority support"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation (no entitlements created)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateEntitlementsResponse"
+                },
+                "examples": {
+                  "All requests had errors": {
+                    "value": {
+                      "created": [],
+                      "issues": [
+                        {
+                          "index": 0,
+                          "severity": "error",
+                          "message": "Key already in use by another entitlement"
+                        },
+                        {
+                          "index": 1,
+                          "severity": "error",
+                          "message": "Name must be 1-200 characters"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Created (at least one entitlement created)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateEntitlementsResponse"
+                },
+                "examples": {
+                  "Success with no issues": {
+                    "value": {
+                      "created": [
+                        {
+                          "id": "660e8400-e29b-41d4-a716-446655440000",
+                          "key": "unlimited-exports",
+                          "name": "Unlimited exports",
+                          "description": "Export reports to CSV and PDF without monthly limits."
+                        },
+                        {
+                          "id": "660e8400-e29b-41d4-a716-446655440001",
+                          "key": "priority-support",
+                          "name": "Priority support",
+                          "description": null
+                        }
+                      ],
+                      "issues": []
+                    }
+                  },
+                  "Mixed success and errors": {
+                    "value": {
+                      "created": [
+                        {
+                          "id": "660e8400-e29b-41d4-a716-446655440002",
+                          "key": "offline-mode",
+                          "name": "Offline mode",
+                          "description": "Download lessons for offline practice."
+                        }
+                      ],
+                      "issues": [
+                        {
+                          "index": 0,
+                          "severity": "error",
+                          "message": "Key already in use by another entitlement"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessible Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminErrorBody"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Create entitlements",
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ]
+      },
+      "patch": {
+        "description": "Update entitlements by ID. Fields you leave out don't change.",
+        "operationId": "admin_entitlements_update",
+        "x-fern-server-name": "admin",
+        "x-fern-sdk-group-name": [
+          "admin",
+          "entitlements"
+        ],
+        "x-fern-sdk-method-name": "update",
+        "tags": [
+          "Admin"
+        ],
+        "x-codeSamples": [
+          {
+            "lang": "javascript",
+            "source": "import { TrophyApiClient } from '@trophyso/node';\n\nconst trophy = new TrophyApiClient({\n  apiKey: 'YOUR_API_KEY'\n});\n\nconst response = await trophy.admin.entitlements.update([\n  {\n    id: '660e8400-e29b-41d4-a716-446655440000',\n    name: 'Unlimited data exports',\n    description: 'Export CSV, PDF, and JSON reports.'\n  },\n  {\n    id: '660e8400-e29b-41d4-a716-446655440001',\n    description: null\n  }\n]);\n"
+          },
+          {
+            "lang": "python",
+            "source": "from trophy import TrophyApi\n\nclient = TrophyApi(api_key='YOUR_API_KEY')\n\nresponse = client.admin.entitlements.update([\n  {\n    \"id\": \"660e8400-e29b-41d4-a716-446655440000\",\n    \"name\": \"Unlimited data exports\",\n    \"description\": \"Export CSV, PDF, and JSON reports.\"\n  },\n  {\n    \"id\": \"660e8400-e29b-41d4-a716-446655440001\",\n    \"description\": None\n  }\n])\n"
+          },
+          {
+            "lang": "go",
+            "source": "import (\n  \"context\"\n\n  api \"github.com/trophyso/trophy-go\"\n  trophyclient \"github.com/trophyso/trophy-go/client\"\n  \"github.com/trophyso/trophy-go/option\"\n)\n\nclient := trophyclient.NewClient(\n  option.WithApiKey(\"YOUR_API_KEY\"),\n)\n\nresponse, err := client.Admin.Entitlements.Update(context.TODO(), api.UpdateEntitlementsRequest{})\n"
+          }
+        ],
+        "requestBody": {
+          "description": "Array of entitlements to update. Each item must include an ID and may include `name` and/or `description`. `key` cannot be changed.",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateEntitlementsRequest"
+              },
+              "examples": {
+                "Update entitlement fields": {
+                  "value": [
+                    {
+                      "id": "660e8400-e29b-41d4-a716-446655440000",
+                      "name": "Unlimited data exports",
+                      "description": "Export CSV, PDF, and JSON reports."
+                    },
+                    {
+                      "id": "660e8400-e29b-41d4-a716-446655440001",
+                      "description": null
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdateEntitlementsResponse"
+                },
+                "examples": {
+                  "Success with no issues": {
+                    "value": {
+                      "updated": [
+                        {
+                          "id": "660e8400-e29b-41d4-a716-446655440000",
+                          "key": "unlimited-exports",
+                          "name": "Unlimited data exports",
+                          "description": "Export CSV, PDF, and JSON reports."
+                        }
+                      ],
+                      "issues": []
+                    }
+                  },
+                  "Mixed success and errors": {
+                    "value": {
+                      "updated": [
+                        {
+                          "id": "660e8400-e29b-41d4-a716-446655440001",
+                          "key": "priority-support",
+                          "name": "Priority support",
+                          "description": null
+                        }
+                      ],
+                      "issues": [
+                        {
+                          "id": "660e8400-e29b-41d4-a716-446655440000",
+                          "severity": "error",
+                          "message": "Key cannot be changed"
+                        },
+                        {
+                          "id": "660e8400-e29b-41d4-a716-446655440999",
+                          "severity": "error",
+                          "message": "Entitlement not found by ID"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessible Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminErrorBody"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Update entitlements",
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ]
+      },
+      "delete": {
+        "description": "Delete entitlements by ID. Deleted entitlements are archived and omitted from plans' `entitlementIds`.",
+        "operationId": "admin_entitlements_delete",
+        "x-fern-server-name": "admin",
+        "x-fern-sdk-group-name": [
+          "admin",
+          "entitlements"
+        ],
+        "x-fern-sdk-method-name": "delete",
+        "tags": [
+          "Admin"
+        ],
+        "x-codeSamples": [
+          {
+            "lang": "javascript",
+            "source": "import { TrophyApiClient } from '@trophyso/node';\n\nconst trophy = new TrophyApiClient({\n  apiKey: 'YOUR_API_KEY'\n});\n\nconst response = await trophy.admin.entitlements.delete({\n  ids: [\n    '660e8400-e29b-41d4-a716-446655440000',\n    '660e8400-e29b-41d4-a716-446655440001'\n  ]\n});\n"
+          },
+          {
+            "lang": "python",
+            "source": "from trophy import TrophyApi\n\nclient = TrophyApi(api_key='YOUR_API_KEY')\n\nresponse = client.admin.entitlements.delete(\n  ids=[\n    '660e8400-e29b-41d4-a716-446655440000',\n    '660e8400-e29b-41d4-a716-446655440001'\n  ]\n)\n"
+          },
+          {
+            "lang": "go",
+            "source": "import (\n  \"context\"\n\n  api \"github.com/trophyso/trophy-go\"\n  trophyclient \"github.com/trophyso/trophy-go/client\"\n  \"github.com/trophyso/trophy-go/option\"\n)\n\nclient := trophyclient.NewClient(\n  option.WithApiKey(\"YOUR_API_KEY\"),\n)\n\nresponse, err := client.Admin.Entitlements.Delete(context.TODO(), nil)\n"
+          }
+        ],
+        "parameters": [
+          {
+            "name": "ids",
+            "in": "query",
+            "description": "Entitlement IDs to delete. Repeat the query param or provide a comma-separated list.",
+            "required": true,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "minItems": 1,
+              "maxItems": 100
+            },
+            "style": "form",
+            "explode": true,
+            "examples": {
+              "Multiple query params": {
+                "value": [
+                  "660e8400-e29b-41d4-a716-446655440000",
+                  "660e8400-e29b-41d4-a716-446655440001"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeleteEntitlementsResponse"
+                },
+                "examples": {
+                  "Success with no issues": {
+                    "value": {
+                      "deleted": [
+                        {
+                          "id": "660e8400-e29b-41d4-a716-446655440000"
+                        }
+                      ],
+                      "issues": []
+                    }
+                  },
+                  "Mixed success and errors": {
+                    "value": {
+                      "deleted": [
+                        {
+                          "id": "660e8400-e29b-41d4-a716-446655440000"
+                        }
+                      ],
+                      "issues": [
+                        {
+                          "id": "not-a-uuid",
+                          "severity": "error",
+                          "message": "id must be a valid UUID"
+                        },
+                        {
+                          "id": "660e8400-e29b-41d4-a716-446655440999",
+                          "severity": "error",
+                          "message": "Entitlement not found by ID"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessible Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminErrorBody"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Delete entitlements",
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ]
+      }
+    },
+    "/entitlements/{id}": {
+      "servers": [
+        {
+          "url": "https://admin.trophy.so/v1",
+          "description": "Admin API"
+        }
+      ],
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/TenantId"
+        }
+      ],
+      "get": {
+        "description": "Get an entitlement by ID.",
+        "operationId": "admin_entitlements_get",
+        "x-fern-server-name": "admin",
+        "x-fern-sdk-group-name": [
+          "admin",
+          "entitlements"
+        ],
+        "x-fern-sdk-method-name": "get",
+        "tags": [
+          "Admin"
+        ],
+        "x-codeSamples": [
+          {
+            "lang": "javascript",
+            "source": "import { TrophyApiClient } from '@trophyso/node';\n\nconst trophy = new TrophyApiClient({\n  apiKey: 'YOUR_API_KEY'\n});\n\nconst entitlement = await trophy.admin.entitlements.get(\n  '660e8400-e29b-41d4-a716-446655440000'\n);\n"
+          },
+          {
+            "lang": "python",
+            "source": "from trophy import TrophyApi\n\nclient = TrophyApi(api_key='YOUR_API_KEY')\n\nentitlement = client.admin.entitlements.get(\n  \"660e8400-e29b-41d4-a716-446655440000\"\n)\n"
+          },
+          {
+            "lang": "go",
+            "source": "import (\n  \"context\"\n\n  api \"github.com/trophyso/trophy-go\"\n  trophyclient \"github.com/trophyso/trophy-go/client\"\n  \"github.com/trophyso/trophy-go/option\"\n)\n\nclient := trophyclient.NewClient(\n  option.WithApiKey(\"YOUR_API_KEY\"),\n)\n\nresponse, err := client.Admin.Entitlements.Get(context.TODO(), \"660e8400-e29b-41d4-a716-446655440000\")\n"
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The UUID of the entitlement to retrieve.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "example": "660e8400-e29b-41d4-a716-446655440000"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminEntitlement"
+                },
+                "examples": {
+                  "Entitlement": {
+                    "value": {
+                      "id": "660e8400-e29b-41d4-a716-446655440000",
+                      "key": "unlimited-exports",
+                      "name": "Unlimited exports",
+                      "description": "Export reports to CSV and PDF without monthly limits."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessible Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminErrorBody"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Get an entitlement by ID",
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ]
+      }
+    },
     "/plans": {
       "servers": [
         {
@@ -3670,7 +4319,10 @@
                         "price": 10,
                         "interval": "month",
                         "intervalCount": 1,
-                        "worth": 120
+                        "worth": 120,
+                        "entitlementIds": [
+                          "660e8400-e29b-41d4-a716-446655440000"
+                        ]
                       },
                       {
                         "id": "550e8400-e29b-41d4-a716-446655440001",
@@ -3679,7 +4331,8 @@
                         "price": 199,
                         "interval": null,
                         "intervalCount": null,
-                        "worth": 300
+                        "worth": 300,
+                        "entitlementIds": []
                       }
                     ]
                   }
@@ -3757,7 +4410,10 @@
                       "name": "Pro",
                       "price": 10,
                       "interval": "month",
-                      "worth": 120
+                      "worth": 120,
+                      "entitlementIds": [
+                        "660e8400-e29b-41d4-a716-446655440000"
+                      ]
                     },
                     {
                       "key": "quarterly",
@@ -3821,7 +4477,10 @@
                           "price": 10,
                           "interval": "month",
                           "intervalCount": 1,
-                          "worth": 120
+                          "worth": 120,
+                          "entitlementIds": [
+                            "660e8400-e29b-41d4-a716-446655440000"
+                          ]
                         },
                         {
                           "id": "550e8400-e29b-41d4-a716-446655440001",
@@ -3830,7 +4489,8 @@
                           "price": 25,
                           "interval": "month",
                           "intervalCount": 3,
-                          "worth": 120
+                          "worth": 120,
+                          "entitlementIds": []
                         }
                       ],
                       "issues": []
@@ -3846,7 +4506,8 @@
                           "price": 100,
                           "interval": "year",
                           "intervalCount": 1,
-                          "worth": 150
+                          "worth": 150,
+                          "entitlementIds": []
                         }
                       ],
                       "issues": [
@@ -3970,7 +4631,10 @@
                           "price": 100,
                           "interval": "year",
                           "intervalCount": 1,
-                          "worth": 150
+                          "worth": 150,
+                          "entitlementIds": [
+                            "660e8400-e29b-41d4-a716-446655440000"
+                          ]
                         }
                       ],
                       "issues": []
@@ -3986,7 +4650,8 @@
                           "price": 100,
                           "interval": "year",
                           "intervalCount": 1,
-                          "worth": 150
+                          "worth": 150,
+                          "entitlementIds": []
                         }
                       ],
                       "issues": [
@@ -4229,7 +4894,10 @@
                       "price": 10,
                       "interval": "month",
                       "intervalCount": 1,
-                      "worth": 120
+                      "worth": 120,
+                      "entitlementIds": [
+                        "660e8400-e29b-41d4-a716-446655440000"
+                      ]
                     }
                   }
                 }
@@ -12151,6 +12819,207 @@
           "$ref": "#/components/schemas/CreatedMetric"
         }
       },
+      "CreateEntitlementsRequest": {
+        "title": "CreateEntitlementsRequest",
+        "type": "array",
+        "description": "Request body for creating entitlements.",
+        "items": {
+          "$ref": "#/components/schemas/CreateEntitlementRequestItem"
+        },
+        "minItems": 1,
+        "maxItems": 100
+      },
+      "CreateEntitlementRequestItem": {
+        "title": "CreateEntitlementRequestItem",
+        "type": "object",
+        "description": "An entitlement to create.",
+        "properties": {
+          "key": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,100}$",
+            "description": "A unique key for the entitlement. 1–100 letters, numbers, hyphens or underscores, except `plural` and `singular`. Can't be changed.",
+            "example": "unlimited-exports"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "The entitlement name.",
+            "example": "Unlimited exports"
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 500,
+            "description": "Optional description of what this entitlement unlocks.",
+            "example": "Export reports to CSV and PDF without monthly limits."
+          }
+        },
+        "required": [
+          "key",
+          "name"
+        ]
+      },
+      "AdminEntitlement": {
+        "title": "AdminEntitlement",
+        "type": "object",
+        "description": "An entitlement unlocked by one or more plans.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The entitlement's ID."
+          },
+          "key": {
+            "type": "string",
+            "description": "The entitlement's key."
+          },
+          "name": {
+            "type": "string",
+            "description": "The entitlement's name."
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Description of what this entitlement unlocks, or `null`."
+          }
+        },
+        "required": [
+          "id",
+          "key",
+          "name",
+          "description"
+        ]
+      },
+      "CreateEntitlementsResponse": {
+        "title": "CreateEntitlementsResponse",
+        "type": "object",
+        "description": "Response containing created entitlements and any per-item issues.",
+        "properties": {
+          "created": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminEntitlement"
+            },
+            "description": "Array of successfully created entitlements."
+          },
+          "issues": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminIssue"
+            },
+            "description": "Array of issues encountered during entitlement creation."
+          }
+        },
+        "required": [
+          "created",
+          "issues"
+        ]
+      },
+      "UpdateEntitlementsRequest": {
+        "title": "UpdateEntitlementsRequest",
+        "type": "array",
+        "description": "Request body for updating entitlements.",
+        "items": {
+          "$ref": "#/components/schemas/UpdateEntitlementRequestItem"
+        },
+        "minItems": 1,
+        "maxItems": 100
+      },
+      "UpdateEntitlementRequestItem": {
+        "title": "UpdateEntitlementRequestItem",
+        "type": "object",
+        "description": "Changes to an entitlement. Fields you leave out don't change.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The entitlement's ID.",
+            "example": "660e8400-e29b-41d4-a716-446655440000"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "The new name.",
+            "example": "Unlimited data exports"
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 500,
+            "description": "The new description, or `null` to clear it.",
+            "example": "Export CSV, PDF, and JSON reports."
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "UpdateEntitlementsResponse": {
+        "title": "UpdateEntitlementsResponse",
+        "type": "object",
+        "description": "Response containing updated entitlements and any per-item issues identified by entitlement ID.",
+        "properties": {
+          "updated": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminEntitlement"
+            },
+            "description": "Array of successfully updated entitlements."
+          },
+          "issues": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminIssue"
+            },
+            "description": "Array of issues encountered during entitlement update."
+          }
+        },
+        "required": [
+          "updated",
+          "issues"
+        ]
+      },
+      "DeleteEntitlementsResponse": {
+        "title": "DeleteEntitlementsResponse",
+        "type": "object",
+        "description": "Response containing deleted entitlements represented by ID and any per-item issues.",
+        "properties": {
+          "deleted": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DeletedResource"
+            },
+            "description": "Array of deleted entitlements represented by ID."
+          },
+          "issues": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminIssue"
+            },
+            "description": "Array of issues encountered during entitlement deletion."
+          }
+        },
+        "required": [
+          "deleted",
+          "issues"
+        ]
+      },
+      "ListEntitlementsResponse": {
+        "title": "ListEntitlementsResponse",
+        "type": "array",
+        "description": "A paginated list of entitlements.",
+        "items": {
+          "$ref": "#/components/schemas/AdminEntitlement"
+        }
+      },
       "AdminPlanInterval": {
         "title": "AdminPlanInterval",
         "type": "string",
@@ -12226,6 +13095,17 @@
             "exclusiveMinimum": 0,
             "description": "What a subscriber to the plan is worth to you, like their lifetime value (LTV).",
             "example": 120
+          },
+          "entitlementIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Optional list of active entitlement IDs to attach to this plan.",
+            "example": [
+              "660e8400-e29b-41d4-a716-446655440000"
+            ]
           }
         },
         "required": [
@@ -12280,6 +13160,14 @@
           "worth": {
             "type": "number",
             "description": "What a subscriber to the plan is worth to you, like their lifetime value (LTV)."
+          },
+          "entitlementIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Active entitlement IDs attached to this plan."
           }
         },
         "required": [
@@ -12289,7 +13177,8 @@
           "price",
           "interval",
           "intervalCount",
-          "worth"
+          "worth",
+          "entitlementIds"
         ]
       },
       "CreatePlansResponse": {
@@ -12381,6 +13270,17 @@
             "exclusiveMinimum": 0,
             "description": "The new worth (LTV).",
             "example": 120
+          },
+          "entitlementIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Replaces the plan's attached entitlements with these active entitlement IDs. Leave out to keep existing attachments; pass `[]` to clear them.",
+            "example": [
+              "660e8400-e29b-41d4-a716-446655440000"
+            ]
           }
         },
         "required": [

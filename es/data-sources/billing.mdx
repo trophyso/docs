@@ -1,9 +1,9 @@
 ---
 title: Facturación
 description: Aprende a indicar a Trophy los planes que vendes y a cuáles se suscribe cada usuario, para que la mensajería agéntica trabaje para convertir usuarios a tus planes.
-og:description: Indica a Trophy los planes que vendes y a cuáles se suscribe o
-  prueba cada usuario. Los agentes los usan para trabajar en tus objetivos de
-  conversión.
+og:description: Indica a Trophy los planes que vendes, lo que desbloquea cada
+  uno y a cuáles se suscribe o prueba cada usuario. Los agentes los usan para
+  trabajar en tus objetivos de conversión.
 icon: credit-card
 ---
 
@@ -11,12 +11,13 @@ import AdminSetSubscriptionsRequestBlock from "../../snippets/admin-set-subscrip
 
 ## ¿Qué es la facturación? {#what-is-billing}
 
-La facturación indica a Trophy lo que paga cada usuario. Tiene dos partes:
+La facturación indica a Trophy lo que paga cada usuario. Tiene tres partes:
 
 - Los **planes** son lo que vendes, como Pro y Team. Los configuras una vez, en la página [Billing](https://app.trophy.so/billing) o con la [API de Administración](/es/admin-api/endpoints/plans/list-plans).
+- Los **beneficios** son lo que desbloquean tus planes, como exportaciones ilimitadas o el modo sin conexión. Los configuras junto a tus planes, en la página [Billing](https://app.trophy.so/billing) o con la [API de Administración](/es/admin-api/endpoints/entitlements/list-entitlements).
 - Las **suscripciones** son los planes que paga o prueba cada usuario. Las mantienes al día con la [API de Administración](/es/admin-api/endpoints/subscriptions/set-subscriptions), normalmente cada vez que tu proveedor de pagos te avisa de que una suscripción ha cambiado.
 
-La [mensajería agéntica](/es/agentic-messaging/overview) usa las suscripciones para trabajar en tus [objetivos de conversión](/es/agentic-messaging/objectives#types-of-objectives): sabe qué usuarios ya pagan un plan, cuáles lo están probando y a cuáles intentar convertir.
+La [mensajería agéntica](/es/agentic-messaging/overview) usa las suscripciones para trabajar en tus [objetivos de conversión](/es/agentic-messaging/objectives#types-of-objectives): sabe qué usuarios ya pagan un plan, cuáles lo están probando y a cuáles intentar convertir, y usa los beneficios para contar a los usuarios lo que les dan tus planes.
 
 ## Moneda {#currency}
 
@@ -70,9 +71,39 @@ Un plan es algo que vendes. Añade tus planes en la página [Billing](https://ap
   para un plan trimestral. Solo para planes con `interval`.
 </ParamField>
 
+<ParamField path="entitlementIds" type="string[]">
+  Los ID de los [beneficios](#entitlements) que desbloquea el plan. Al
+  actualizar un plan, omítelo para conservar sus beneficios o pasa `[]` para
+  quitarlos todos.
+</ParamField>
+
 El valor de un plan es lo que persiguen los agentes cuando intentan convertir a un usuario a él, así que un plan más valioso cuenta más.
 
 Eliminar un plan lo archiva. Su clave queda libre para un plan nuevo, y sus suscripciones siguen siendo del usuario pero ya no tienen plan, así que no cuentan para ningún objetivo. Los planes se copian entre [entornos](/es/platform/environments) igual que las métricas.
+
+## Beneficios {#entitlements}
+
+Un beneficio es una función o ventaja que desbloquea un plan, como exportaciones ilimitadas, el modo sin conexión o el soporte prioritario. Un plan puede desbloquear varios beneficios, y varios planes pueden desbloquear el mismo. Los agentes los usan para contar a los usuarios lo que les da un plan, como lo que conservarían si siguen en él.
+
+Añade tus beneficios en la página [Billing](https://app.trophy.so/billing), que también muestra cuántos planes incluyen cada uno, o con el endpoint para [crear beneficios](/es/admin-api/endpoints/entitlements/create-entitlements). Después asígnalos a tus planes, con el campo **Entitlements** de cada plan, donde también puedes crear un beneficio nuevo, o con `entitlementIds` en los endpoints para [crear planes](/es/admin-api/endpoints/plans/create-plans) y [actualizar planes](/es/admin-api/endpoints/plans/update-plans).
+
+<ParamField path="key" type="string" required={true}>
+  La clave única para referirte al beneficio desde la API. De 1 a 100 letras,
+  números, guiones o guiones bajos, y no se puede cambiar. `plural` y
+  `singular` están reservadas.
+</ParamField>
+
+<ParamField path="name" type="string" required={true}>
+  El nombre del beneficio, como "Exportaciones ilimitadas". Hasta 200
+  caracteres.
+</ParamField>
+
+<ParamField path="description" type="string">
+  Lo que desbloquea el beneficio, como "Exporta informes a CSV y PDF sin
+  límites mensuales". Hasta 500 caracteres.
+</ParamField>
+
+Eliminar un beneficio lo archiva y lo quita de todos los planes que lo desbloquean. Su clave queda libre para un beneficio nuevo. Los beneficios se copian entre [entornos](/es/platform/environments) igual que los planes, y un plan copiado conserva sus beneficios.
 
 ## Suscripciones {#user-subscriptions}
 
@@ -191,12 +222,48 @@ El endpoint para [listar suscripciones](/es/admin-api/endpoints/subscriptions/li
 
 Las suscripciones solo están en la API de Administración, así que configúralas y léelas desde tu backend con una [clave de API de administración](/es/admin-api/authentication). Las [claves de API de aplicación](/es/api-reference/authentication#application-api-keys) no tienen acceso a ellas.
 
-## Cómo usan los agentes las suscripciones {#how-agents-use-subscriptions}
+## Cómo usan los agentes la facturación {#how-agents-use-billing}
 
 Los agentes leen las suscripciones de cada usuario para saber en qué punto está con tus planes:
 
-- **Objetivos de conversión**: un [objetivo de conversión](/es/agentic-messaging/objectives#types-of-objectives) se cumple mientras el usuario tiene una suscripción a uno de sus planes que está `active` y se renueva, o que es una compra de por vida. Los agentes trabajan en él para los usuarios que no lo cumplen, incluidos aquellos cuya suscripción ha caducado, está `past_due` o no se va a renovar.
+- **Objetivos de conversión**: un [objetivo de conversión](/es/agentic-messaging/objectives#conversion-modes) en modo **Paid** se cumple mientras el usuario tiene una suscripción a uno de sus planes que está `active` y se renueva, o que es una compra de por vida. Los agentes trabajan en él para los usuarios que no lo cumplen, incluidos aquellos cuya suscripción ha caducado, está `past_due` o no se va a renovar. Uno en modo **Trial** se cumple cuando el usuario empieza una prueba de uno de sus planes o se suscribe a uno, así que los agentes solo trabajan en él para los usuarios que no pagan ni prueban sus planes.
+- **Mensajes de suscripción**: los agentes pueden escribir a los usuarios cuando cambia su suscripción, como una prueba a punto de terminar o un pago fallido. Consulta los [mensajes de suscripción](#subscription-messages).
 - **Ofertas**: los mensajes que ofrecen un plan no se envían a los usuarios que ya lo pagan o lo prueban, y una oferta programada se cancela si el usuario se suscribe antes de que se envíe. Las ofertas esperan mientras el usuario aún se está [activando](/es/agentic-messaging/objectives#types-of-objectives).
+
+Los agentes también conocen todos tus planes y lo que desbloquea cada uno, así que cualquier mensaje puede mencionar un plan o sus beneficios. Un mensaje sobre una suscripción o una oferta de un plan puede dar el precio del plan, decir que una prueba es gratis y enumerar lo que desbloquea el plan, pero no puede ofrecer un descuento. Consulta las [salvaguardas](/es/agentic-messaging/guardrails#content-guardrails).
+
+### Mensajes de suscripción {#subscription-messages}
+
+Los agentes pueden enviar un mensaje cuando cambia la suscripción de un usuario:
+
+| Mensaje                  | Cuándo                                                                                                         |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| Suscripción iniciada     | El usuario empezó a pagar un plan en las últimas 36 horas, o su prueba pasó a ser una suscripción de pago      |
+| Prueba a punto de terminar | La prueba del usuario termina en los próximos 3 días                                                         |
+| Renovación desactivada   | El usuario desactivó la renovación en las últimas 36 horas y aún tiene el plan                                 |
+| Suscripción a punto de terminar | Una suscripción `active` que no se va a renovar termina en los próximos 3 días                          |
+| Problema de pago         | Una suscripción está `past_due`, hasta 14 días después de que fallara su pago. Como máximo una vez cada 3 días |
+| Suscripción caducada     | Una suscripción caducó en los últimos 30 días y el usuario no paga ni prueba ese plan. Como máximo una vez cada 14 días |
+
+Los agentes conocen estos cambios por el historial que Trophy guarda cuando [configuras suscripciones](#setting-subscriptions), así que configura cada suscripción cada vez que cambie. Los agentes valoran cada mensaje como cualquier otro y solo envían los que vale la pena enviar:
+
+- Todos los mensajes salvo **Suscripción iniciada** piden al usuario que se suscriba, así que los agentes solo los envían sobre un plan que cuenta para un objetivo de conversión que se aplica al usuario. **Prueba a punto de terminar**, **Renovación desactivada**, **Suscripción a punto de terminar** y **Problema de pago** son para objetivos de conversión **Paid**, porque un objetivo **Trial** deja de aplicarse en cuanto el usuario prueba o paga su plan. **Suscripción caducada** sirve para ambos.
+- Una prueba que se renueva como suscripción de pago recibe un mensaje de **Prueba a punto de terminar** que dice cuándo se convierte y qué conserva el usuario. Una que no se va a renovar recibe un mensaje que pide al usuario que conserve el plan.
+- Una suscripción recibe como máximo uno de **Prueba a punto de terminar**, **Suscripción a punto de terminar**, **Problema de pago** y **Renovación desactivada** a la vez, en ese orden.
+- El último día de una prueba o de un periodo de facturación, el mensaje se envía unas 6 horas antes de que termine, respetando las [horas de silencio](/es/agentic-messaging/guardrails#quiet-hours).
+- Un mensaje programado se cancela si la suscripción cambia antes de enviarse, como un pago que se completa o una renovación que se vuelve a activar.
+- Los emails sobre una suscripción pueden mostrar una tarjeta con el nombre del plan y cuándo termina su prueba, cuándo se renueva o cuándo termina.
+
+Los mensajes sobre una suscripción enlazan a tu URL de facturación, donde los usuarios gestionan su plan. Configúrala como **Billing URL** en la página [Configure](https://app.trophy.so/agentic-messaging/configure), dentro de **Agentic messaging** en el panel de Trophy. Debe empezar por `https://`, y sin ella los mensajes enlazan a la [URL de tu app](/es/context/brand-kit#branding).
+
+<Note>
+  Los mensajes de suscripción se envían como cualquier otro mensaje agéntico,
+  así que respetan los [límites de
+  envío](/es/agentic-messaging/guardrails#sending-limits), las bajas y tu [grupo
+  de control](/es/platform/experimentation#control-ratio). Sigue enviando tus
+  propios emails transaccionales de facturación, como recibos y avisos de pagos
+  fallidos.
+</Note>
 
 ## Preguntas frecuentes {#frequently-asked-questions}
 

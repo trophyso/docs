@@ -1,9 +1,9 @@
 ---
 title: Billing
 description: Learn how to tell Trophy about the plans you sell and what each user subscribes to, so agentic messaging can work towards converting users to your plans.
-og:description: Tell Trophy about the plans you sell and which of them each
-  user subscribes to or trials. Agents use them to work towards your conversion
-  objectives.
+og:description: Tell Trophy about the plans you sell, what each one unlocks,
+  and which of them each user subscribes to or trials. Agents use them to work
+  towards your conversion objectives.
 icon: credit-card
 ---
 
@@ -11,12 +11,13 @@ import AdminSetSubscriptionsRequestBlock from "../snippets/admin-set-subscriptio
 
 ## What is billing? {#what-is-billing}
 
-Billing tells Trophy what each user pays for. There are two parts:
+Billing tells Trophy what each user pays for. There are three parts:
 
 - **Plans** are what you sell, like Pro and Team. You set them up once, on the [Billing](https://app.trophy.so/billing) page or through the [Admin API](/admin-api/endpoints/plans/list-plans).
+- **Entitlements** are what your plans unlock, like unlimited exports or offline mode. You set them up alongside your plans, on the [Billing](https://app.trophy.so/billing) page or through the [Admin API](/admin-api/endpoints/entitlements/list-entitlements).
 - **Subscriptions** are the plans each user pays for or trials. You keep them up to date through the [Admin API](/admin-api/endpoints/subscriptions/set-subscriptions), usually whenever your payment provider tells you a subscription changed.
 
-[Agentic messaging](/agentic-messaging/overview) uses subscriptions to work towards your [conversion objectives](/agentic-messaging/objectives#types-of-objectives): it knows which users already pay for a plan, which are trialing one, and which to work towards converting.
+[Agentic messaging](/agentic-messaging/overview) uses subscriptions to work towards your [conversion objectives](/agentic-messaging/objectives#types-of-objectives): it knows which users already pay for a plan, which are trialing one, and which to work towards converting, and it uses entitlements to tell users what your plans get them.
 
 ## Currency {#currency}
 
@@ -70,9 +71,38 @@ A plan is something you sell. Add your plans on the [Billing](https://app.trophy
   quarterly plan. Only for plans with an `interval`.
 </ParamField>
 
+<ParamField path="entitlementIds" type="string[]">
+  The IDs of the [entitlements](#entitlements) the plan unlocks. When you
+  update a plan, leave it out to keep the plan's entitlements, or pass `[]` to
+  remove them all.
+</ParamField>
+
 A plan's worth is what agents work towards when they try to convert a user to it, so a more valuable plan counts for more.
 
 Deleting a plan archives it. Its key is free to use for a new plan, and its subscriptions stay with the user but no longer have a plan, so they don't count towards any objective. Plans are copied between [environments](/platform/environments) like metrics.
+
+## Entitlements {#entitlements}
+
+An entitlement is a feature or benefit that a plan unlocks, like unlimited exports, offline mode or priority support. A plan can unlock several entitlements, and several plans can unlock the same one. Agents use them to tell users what a plan gets them, like what they'd keep by staying on it.
+
+Add your entitlements on the [Billing](https://app.trophy.so/billing) page, which also shows how many plans include each one, or with the [create entitlements](/admin-api/endpoints/entitlements/create-entitlements) endpoint. Then attach them to your plans, with the **Entitlements** field of each plan, where you can also create a new entitlement, or with `entitlementIds` in the [create plans](/admin-api/endpoints/plans/create-plans) and [update plans](/admin-api/endpoints/plans/update-plans) endpoints.
+
+<ParamField path="key" type="string" required={true}>
+  The unique key to reference the entitlement via the API. 1–100 letters,
+  numbers, hyphens or underscores, and it can't be changed. `plural` and
+  `singular` are reserved.
+</ParamField>
+
+<ParamField path="name" type="string" required={true}>
+  The entitlement's name, like "Unlimited exports". Up to 200 characters.
+</ParamField>
+
+<ParamField path="description" type="string">
+  What the entitlement unlocks, like "Export reports to CSV and PDF without
+  monthly limits." Up to 500 characters.
+</ParamField>
+
+Deleting an entitlement archives it and removes it from every plan that unlocks it. Its key is free to use for a new entitlement. Entitlements are copied between [environments](/platform/environments) like plans, and a copied plan keeps its entitlements.
 
 ## Subscriptions {#user-subscriptions}
 
@@ -187,12 +217,47 @@ The [list subscriptions](/admin-api/endpoints/subscriptions/list-subscriptions) 
 
 Subscriptions are only on the Admin API, so set and read them from your backend with an [admin API key](/admin-api/authentication). [Application API keys](/api-reference/authentication#application-api-keys) can't reach them.
 
-## How agents use subscriptions {#how-agents-use-subscriptions}
+## How agents use billing {#how-agents-use-billing}
 
 Agents read each user's subscriptions to know where they are with your plans:
 
-- **Conversion objectives**: a [conversion objective](/agentic-messaging/objectives#types-of-objectives) is met while the user has a subscription to one of its plans that's `active` and renews, or is a lifetime purchase. Agents work towards it for users who haven't met it, including users whose subscription has expired, is `past_due` or won't renew.
+- **Conversion objectives**: a [conversion objective](/agentic-messaging/objectives#conversion-modes) in **Paid** mode is met while the user has a subscription to one of its plans that's `active` and renews, or is a lifetime purchase. Agents work towards it for users who haven't met it, including users whose subscription has expired, is `past_due` or won't renew. One in **Trial** mode is met when the user starts a trial of one of its plans or subscribes to one, so agents work towards it only for users who neither pay for nor trial its plans.
+- **Subscription messages**: agents can message users when their subscription changes, like a trial that's about to end or a failed payment. See [subscription messages](#subscription-messages).
 - **Offers**: messages that offer a plan aren't sent to users who already pay for or trial it, and a scheduled offer is cancelled if the user subscribes before it sends. Offers wait while the user is still [activating](/agentic-messaging/objectives#types-of-objectives).
+
+Agents also know all your plans and what each one unlocks, so any message can mention a plan or its entitlements. A message about a subscription or an offer of a plan can give the plan's price, say a trial is free and list what the plan unlocks, but it can't offer a discount. See [guardrails](/agentic-messaging/guardrails#content-guardrails).
+
+### Subscription messages {#subscription-messages}
+
+Agents can send a message when a user's subscription changes:
+
+| Message              | When                                                                                                             |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Subscription started | The user started paying for a plan in the last 36 hours, or their trial converted to a paid subscription         |
+| Trial ending         | The user's trial ends in the next 3 days                                                                         |
+| Renewal turned off   | The user turned off renewal in the last 36 hours, and still has the plan                                         |
+| Subscription ending  | An `active` subscription that won't renew ends in the next 3 days                                                |
+| Billing issue        | A subscription is `past_due`, up to 14 days after its payment failed. At most once every 3 days                  |
+| Subscription expired | A subscription expired in the last 30 days, and the user doesn't pay for or trial that plan. At most once every 14 days |
+
+Agents learn about these changes from the history Trophy keeps when you [set subscriptions](#setting-subscriptions), so set each subscription whenever it changes. Agents value each message like any other and only send the ones worth sending:
+
+- Every message except **Subscription started** asks the user to subscribe, so agents only send it about a plan that counts towards a conversion objective that applies to the user. **Trial ending**, **Renewal turned off**, **Subscription ending** and **Billing issue** are for **Paid** conversion objectives, since a **Trial** objective no longer applies once the user trials or pays for its plan. **Subscription expired** works for both.
+- A trial that renews into a paid subscription gets a **Trial ending** message saying when it converts and what the user keeps. One that won't renew gets a message asking the user to keep the plan.
+- A subscription gets at most one of **Trial ending**, **Subscription ending**, **Billing issue** and **Renewal turned off** at a time, in that order.
+- On the last day of a trial or billing period, the message is sent about 6 hours before it ends, inside [quiet hours](/agentic-messaging/guardrails#quiet-hours).
+- A scheduled message is cancelled if the subscription changes before it sends, like a payment that succeeds or renewal turned back on.
+- Emails about a subscription can show a card with the plan's name and when its trial ends, it renews or it ends.
+
+Messages about a subscription link to your billing URL, where users manage their plan. Set it as **Billing URL** on the [Configure](https://app.trophy.so/agentic-messaging/configure) page under **Agentic messaging** in the Trophy dashboard. It must start with `https://`, and without one messages link to your [app URL](/context/brand-kit#branding).
+
+<Note>
+  Subscription messages are sent like any other agentic message, so they
+  respect [sending limits](/agentic-messaging/guardrails#sending-limits),
+  unsubscribes and your [control
+  group](/platform/experimentation#control-ratio). Keep sending your own
+  transactional billing emails, like receipts and failed payment notices.
+</Note>
 
 ## Frequently asked questions {#frequently-asked-questions}
 

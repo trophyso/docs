@@ -287,6 +287,11 @@
                   "admin-api/endpoints/plans/update-plans",
                   "admin-api/endpoints/plans/create-plans",
                   "admin-api/endpoints/plans/delete-plans",
+                  "admin-api/endpoints/entitlements/list-entitlements",
+                  "admin-api/endpoints/entitlements/get-an-entitlement",
+                  "admin-api/endpoints/entitlements/update-entitlements",
+                  "admin-api/endpoints/entitlements/create-entitlements",
+                  "admin-api/endpoints/entitlements/delete-entitlements",
                   "admin-api/endpoints/subscriptions/list-subscriptions",
                   "admin-api/endpoints/subscriptions/set-subscriptions",
                   "admin-api/endpoints/subscriptions/delete-subscriptions"
@@ -748,6 +753,11 @@
                   "es/admin-api/endpoints/plans/update-plans",
                   "es/admin-api/endpoints/plans/create-plans",
                   "es/admin-api/endpoints/plans/delete-plans",
+                  "es/admin-api/endpoints/entitlements/list-entitlements",
+                  "es/admin-api/endpoints/entitlements/get-an-entitlement",
+                  "es/admin-api/endpoints/entitlements/update-entitlements",
+                  "es/admin-api/endpoints/entitlements/create-entitlements",
+                  "es/admin-api/endpoints/entitlements/delete-entitlements",
                   "es/admin-api/endpoints/subscriptions/list-subscriptions",
                   "es/admin-api/endpoints/subscriptions/set-subscriptions",
                   "es/admin-api/endpoints/subscriptions/delete-subscriptions"
