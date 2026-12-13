@@ -85,7 +85,7 @@ Deleting a plan archives it. Its key is free to use for a new plan, and its subs
 
 An entitlement is a feature or benefit that a plan unlocks, like unlimited exports, offline mode or priority support. A plan can unlock several entitlements, and several plans can unlock the same one. Agents use them to tell users what a plan gets them, like what they'd keep by staying on it.
 
-Add your entitlements on the [Billing](https://app.trophy.so/billing) page, which also shows how many plans include each one, or with the [create entitlements](/admin-api/endpoints/entitlements/create-entitlements) endpoint. Then attach them to your plans, with the **Entitlements** field of each plan, where you can also create a new entitlement, or with `entitlementIds` in the [create plans](/admin-api/endpoints/plans/create-plans) and [update plans](/admin-api/endpoints/plans/update-plans) endpoints.
+Add your entitlements on the [Billing](https://app.trophy.so/billing) page, which also shows how many plans include each one, or with the [create entitlements](/admin-api/endpoints/entitlements/create-entitlements) endpoint. Then attach them to your plans, with the **Entitlements** field of each plan or with `entitlementIds` in the [create plans](/admin-api/endpoints/plans/create-plans) and [update plans](/admin-api/endpoints/plans/update-plans) endpoints.
 
 <ParamField path="key" type="string" required={true}>
   The unique key to reference the entitlement via the API. 1–100 letters,

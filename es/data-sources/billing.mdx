@@ -85,7 +85,7 @@ Eliminar un plan lo archiva. Su clave queda libre para un plan nuevo, y sus susc
 
 Un beneficio es una función o ventaja que desbloquea un plan, como exportaciones ilimitadas, el modo sin conexión o el soporte prioritario. Un plan puede desbloquear varios beneficios, y varios planes pueden desbloquear el mismo. Los agentes los usan para contar a los usuarios lo que les da un plan, como lo que conservarían si siguen en él.
 
-Añade tus beneficios en la página [Billing](https://app.trophy.so/billing), que también muestra cuántos planes incluyen cada uno, o con el endpoint para [crear beneficios](/es/admin-api/endpoints/entitlements/create-entitlements). Después asígnalos a tus planes, con el campo **Entitlements** de cada plan, donde también puedes crear un beneficio nuevo, o con `entitlementIds` en los endpoints para [crear planes](/es/admin-api/endpoints/plans/create-plans) y [actualizar planes](/es/admin-api/endpoints/plans/update-plans).
+Añade tus beneficios en la página [Billing](https://app.trophy.so/billing), que también muestra cuántos planes incluyen cada uno, o con el endpoint para [crear beneficios](/es/admin-api/endpoints/entitlements/create-entitlements). Después asígnalos a tus planes, con el campo **Entitlements** de cada plan o con `entitlementIds` en los endpoints para [crear planes](/es/admin-api/endpoints/plans/create-plans) y [actualizar planes](/es/admin-api/endpoints/plans/update-plans).
 
 <ParamField path="key" type="string" required={true}>
   La clave única para referirte al beneficio desde la API. De 1 a 100 letras,
