@@ -28,10 +28,19 @@ You can have several objectives of each type, except retention, up to 10 in tota
 | ---------- | ------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------- |
 | Activation | A metric's total reaches a target, or you [mark it completed](#activation-by-api), within its activation window, 1–30 days after sign-up | New users who haven't met it, until the window ends |
 | Engagement | **Habitual**: the user is active on its metrics on enough days of the last 7. **Volume**: never met, since there's no target. Agents work to increase how much of a metric users do | Every user |
-| Conversion | The user has a subscription to one of its plans | Users who haven't met it                             |
+| Conversion | **Paid**: the user has a renewing or lifetime subscription to one of its plans. **Trial**: the user starts a trial of one of its plans or subscribes to one | **Paid**: users who haven't met it. **Trial**: users who neither pay for nor trial its plans |
 | Retention  | The user is active on any of the last 7 days                                                                 | Every user                                           |
 
-Activation is met once, so agents stop working towards it once a user has activated. Conversion is met while it holds: if a user's subscription expires, stops renewing or has a failed payment, agents work towards it again.
+Activation is met once, so agents stop working towards it once a user has activated. A **Paid** conversion objective is met while it holds: if a user's subscription expires, stops renewing or has a failed payment, agents work towards it again.
+
+### Conversion modes {#conversion-modes}
+
+A conversion objective has one of two modes, which you choose when you create it and can't change later:
+
+- **Paid** works towards users paying for its plans. It's met while the user has a subscription to one of its plans that's `active` and renews, or is a lifetime purchase. Its worth is each plan's LTV.
+- **Trial** works towards users starting a trial. It's met as soon as the user starts a trial of one of its plans or subscribes to one, and it no longer applies to users who pay for or trial any of its plans. It has its own worth, for each trial started.
+
+Use **Trial** if starting a trial is the step you want agents to drive, and add a **Paid** objective for the same plans if you also want agents to work on turning trials into paying subscriptions. Messages about a trial ending, a subscription ending, renewal being turned off or a failed payment are only sent for **Paid** objectives. See [subscription messages](/data-sources/billing#subscription-messages).
 
 ### Activation by API {#activation-by-api}
 
@@ -57,7 +66,7 @@ Each objective has a worth: what a result is worth to your business, in your [cu
 | ---------- | ------------------------------------------------------------------------------------------------------ |
 | Activation | What each activated user is worth                                                                      |
 | Engagement | Habitual: what each week that meets it is worth. Volume: what each unit of its metric is worth         |
-| Conversion | The LTV of each of its [plans](/data-sources/billing#plans), so a more valuable plan counts for more |
+| Conversion | Paid: the LTV of each of its [plans](/data-sources/billing#plans), so a more valuable plan counts for more. Trial: what each trial started is worth |
 | Retention  | What each week a user is retained is worth                                                             |
 
 Agents value every message they could send by how likely it is to move each objective that applies to the user, and what each is worth, and weigh that against the cost of sending it. They send only when a message is worth more than it costs, so they chase the results that matter most.
@@ -79,7 +88,7 @@ Your objectives are listed on the [Objectives](https://app.trophy.so/agentic-mes
   ></video>
 </Frame>
 
-To add an objective, click **New objective**, give it a name and a type, fill in what it counts and what it's worth, and click **Add objective**. To change or remove one, use **Edit** or **Delete** in its row's menu. Agents use your changes from their next run.
+To add an objective, click **New objective**, give it a name and a type, fill in what it counts and what it's worth, and click **Add objective**. A conversion objective also has a **Conversion mode**, **Paid** or **Trial**, which can't be changed once it's added. To change or remove one, use **Edit** or **Delete** in its row's menu. Agents use your changes from their next run.
 
 The **Retention** section turns retention on or off and sets what a retained week is worth.
 
