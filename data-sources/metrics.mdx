@@ -74,21 +74,31 @@ Set baselines with the Admin API endpoint [Set metric baselines](/admin-api/endp
 A baseline counts toward:
 
 - The user's lifetime total for the metric, as returned when you track events and by the user metrics APIs.
-- [Metric milestones](/features/milestones#metric-achievements). Setting a baseline completes every metric milestone the user's total now reaches, and milestones created later take baselines into account when [backdating](/features/milestones#backdating-achievements).
-- Recap emails, and the metric totals and milestone progress used by [agentic messaging](/agentic-messaging/overview).
+- [Metric milestones](/features/milestones#metric-achievements). Setting a baseline completes every metric milestone the user's total now reaches, and milestones created later take baselines into account when [backdating](/features/milestones#backdating-achievements). Milestones filtered on an event attribute count [baselines for that attribute value](#event-attribute-baselines) instead.
+- Recap emails, wrapped, and the metric totals and milestone progress used by [agentic messaging](/agentic-messaging/overview).
 
-It doesn't count toward events, points, rewards, leaderboards, streaks, goals or wrapped, and the metric's total and user count in the dashboard leave it out.
+It doesn't count toward events, points, rewards, leaderboards, streaks or goals, and the metric's total and user count in the dashboard leave it out.
 
 Some things to know:
 
-- Setting a baseline replaces the user's previous baseline for that metric, so you can rerun or correct an import without double counting.
+- Setting a baseline replaces the user's previous baseline for that metric, or for that metric and event attribute value, so you can rerun or correct an import without double counting.
 - Milestones a baseline completes are silent by default: no emails, push notifications or webhooks. Pass `notify: true` to send them. Either way, they don't award points or rewards.
 - Lowering a baseline doesn't undo milestones it completed.
-- Milestones with an event attribute filter only count tracked events, so baselines never complete them.
 
 <Tip>
   If you want past usage to count toward streaks, points and leaderboards too, send the individual events instead with [Submit a batch of metric events](/admin-api/endpoints/events/submit-a-batch-of-metric-events).
 </Tip>
+
+### Baselines for an event attribute value {#event-attribute-baselines}
+
+Metric milestones filtered on a [custom event attribute](/data-sources/events#custom-event-attributes) count the user's total for that attribute value, not their total for the metric. To credit past usage toward them, pass `eventAttribute` with the attribute's `attributeId` and the `attributeValue`. The baseline is then the user's pre-Trophy total for events with that value, and counts toward:
+
+- The user's total for that value. Setting it completes every milestone filtered on that value that the total now reaches, and [backdating](/features/milestones#backdating-achievements) takes it into account.
+- The totals for that value in recap emails, push notifications and wrapped.
+
+It doesn't count toward the metric's total, and a baseline without `eventAttribute` doesn't count toward filtered milestones. To credit both, set both. For example, for a user who wrote 500 words on the web before you integrated Trophy, set a baseline of 500 for the metric and another of 500 with the `source` attribute set to `web`.
+
+The attribute must be an active event attribute, or Trophy rejects the baseline with an `Event attribute does not exist` issue.
 
 ## Metric analytics {#metric-analytics}
 

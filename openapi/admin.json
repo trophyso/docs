@@ -2,13 +2,13 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Trophy",
-    "version": "1.33.0"
+    "version": "1.34.0"
   },
   "x-fern-global-headers": [
     {
       "header": "X-SDK-VERSION",
       "name": "sdkVersion",
-      "x-fern-default": "1.33.0"
+      "x-fern-default": "1.34.0"
     }
   ],
   "paths": {
@@ -3489,6 +3489,17 @@
                         },
                         "metricId": "d01dcbcb-d51e-4c12-b054-dc811dcdc623",
                         "value": 1200
+                      },
+                      {
+                        "user": {
+                          "id": "user-456"
+                        },
+                        "metricId": "d01dcbcb-d51e-4c12-b054-dc811dcdc623",
+                        "eventAttribute": {
+                          "attributeId": "4f1c2a9e-7b3d-4e9a-9c51-0d2e5f7b8c34",
+                          "attributeValue": "web"
+                        },
+                        "value": 800
                       }
                     ]
                   }
@@ -3537,6 +3548,7 @@
                         {
                           "userId": "user-123",
                           "metricId": "d01dcbcb-d51e-4c12-b054-dc811dcdc623",
+                          "eventAttribute": null,
                           "value": 48000,
                           "total": 48750,
                           "completedAchievementIds": [
@@ -3546,8 +3558,20 @@
                         {
                           "userId": "user-456",
                           "metricId": "d01dcbcb-d51e-4c12-b054-dc811dcdc623",
+                          "eventAttribute": null,
                           "value": 1200,
                           "total": 1200,
+                          "completedAchievementIds": []
+                        },
+                        {
+                          "userId": "user-456",
+                          "metricId": "d01dcbcb-d51e-4c12-b054-dc811dcdc623",
+                          "eventAttribute": {
+                            "attributeId": "4f1c2a9e-7b3d-4e9a-9c51-0d2e5f7b8c34",
+                            "attributeValue": "web"
+                          },
+                          "value": 800,
+                          "total": 800,
                           "completedAchievementIds": []
                         }
                       ],
@@ -10408,10 +10432,14 @@
                   "description": "The UUID of the metric.",
                   "example": "d01dcbcb-d51e-4c12-b054-dc811dcdc623"
                 },
+                "eventAttribute": {
+                  "$ref": "#/components/schemas/MetricBaselineEventAttribute",
+                  "description": "An event attribute value. The baseline is then the user's pre-Trophy total for events with that value, and counts toward achievements filtered on it. Without it, the baseline is the user's total for the metric. Set both to count toward both."
+                },
                 "value": {
                   "type": "number",
                   "minimum": 0,
-                  "description": "The user's pre-Trophy total for this metric. Replaces any existing baseline.",
+                  "description": "The user's pre-Trophy total for this metric, or for the event attribute value. Replaces any existing baseline for the same metric and event attribute value.",
                   "example": 48000
                 }
               },
@@ -10475,14 +10503,25 @@
             "description": "The UUID of the metric.",
             "example": "d01dcbcb-d51e-4c12-b054-dc811dcdc623"
           },
+          "eventAttribute": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/MetricBaselineEventAttribute"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The event attribute value the baseline is for, or null for the metric's baseline."
+          },
           "value": {
             "type": "number",
-            "description": "The baseline value set for this metric.",
+            "description": "The baseline value set.",
             "example": 48000
           },
           "total": {
             "type": "number",
-            "description": "The user's lifetime total for this metric, including the baseline.",
+            "description": "The user's lifetime total for this metric, or for the event attribute value, including the baseline.",
             "example": 48750
           },
           "completedAchievementIds": {
@@ -10496,9 +10535,32 @@
         "required": [
           "userId",
           "metricId",
+          "eventAttribute",
           "value",
           "total",
           "completedAchievementIds"
+        ]
+      },
+      "MetricBaselineEventAttribute": {
+        "title": "MetricBaselineEventAttribute",
+        "type": "object",
+        "description": "An event attribute value a metric baseline is for.",
+        "properties": {
+          "attributeId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The UUID of an active event attribute.",
+            "example": "4f1c2a9e-7b3d-4e9a-9c51-0d2e5f7b8c34"
+          },
+          "attributeValue": {
+            "type": "string",
+            "description": "The attribute value.",
+            "example": "web"
+          }
+        },
+        "required": [
+          "attributeId",
+          "attributeValue"
         ]
       },
       "CreateStreakFreezesRequest": {
@@ -14601,6 +14663,10 @@
             "type": "string",
             "description": "The ID of the metric the issue relates to, when applicable.",
             "example": "d01dcbcb-d51e-4c12-b054-dc811dcdc623"
+          },
+          "eventAttribute": {
+            "$ref": "#/components/schemas/MetricBaselineEventAttribute",
+            "description": "The event attribute value of the metric baseline the issue relates to, when applicable."
           },
           "index": {
             "type": "integer",
