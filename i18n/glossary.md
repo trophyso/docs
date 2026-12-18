@@ -46,6 +46,7 @@ Use informal **tú** throughout.
 | Points system | Sistema de puntos | |
 | Points level | Nivel de puntos | |
 | Points boost | Impulso de puntos | |
+| Adjustment trigger | Activador de ajuste | The hidden trigger that records points totals set through the Admin API |
 | Trigger | Activador | Not "disparador" |
 | Leaderboard(s) | Clasificación / clasificaciones | Never shorten to "board" in English either |
 | Reward(s) | Recompensa(s) | |

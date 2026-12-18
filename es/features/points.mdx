@@ -180,6 +180,26 @@ Para crear un nuevo activador de puntos, ve al sistema de puntos para el que qui
 </Step>
 </Steps>
 
+## Establecer totales de puntos {#setting-points-totals}
+
+Si tus usuarios ganaron puntos antes de que integraras Trophy, o hay que corregir el total de un usuario, puedes establecer su total en un sistema de puntos con el endpoint de la Admin API [Establecer totales de puntos](/es/admin-api/endpoints/points/set-points-totals), hasta 100 por solicitud. Cada total identifica a su usuario en línea con un objeto `user`, igual que al registrar un evento: Trophy crea cualquier usuario que aún no conozca y actualiza los datos que envíes de los que ya conoce.
+
+Trophy registra la diferencia entre el nuevo total y el actual del usuario como puntos del **activador de ajuste** del sistema, que crea la primera vez que estableces un total en ese sistema. No puedes ver ni editar el activador de ajuste junto con los demás activadores del sistema, pero los puntos que suma cuentan como cualquier otro:
+
+- Cambian el [nivel](#points-levels) del usuario y su posición en las [clasificaciones](/es/features/leaderboards) de puntos, incluidas las que ya están en curso.
+- Aparecen en los puntos otorgados al usuario con un `type` de activador `adjustment`, y en el [análisis de puntos](#points-analytics) como ajustes.
+
+Algunas cosas que debes saber:
+
+- El total del usuario pasa a ser exactamente el que envías: los [multiplicadores](#points-boosts) no se aplican. Un total puede ser menor que el actual del usuario, y establecer el total que ya tiene no suma nada.
+- Un total por encima del máximo de puntos del sistema no se limita: Trophy lo rechaza y lo indica en `issues`, y establece igualmente los demás totales de la solicitud.
+- Los totales son silenciosos de forma predeterminada: sin webhooks `points.changed` ni `points.level_changed`, y la [mensajería agéntica](/es/agentic-messaging/overview) no felicita a los usuarios por niveles que alcanzaron solo gracias a ellos. Pasa `notify: true` para enviar los webhooks.
+- Los cambios de posición en las clasificaciones de puntos cuentan en cualquier caso, así que los webhooks de clasificaciones y los mensajes agénticos sobre ellos se envían con o sin `notify`. Establece los totales antes de que empiece una clasificación de puntos, o sus usuarios podrían recibir mensajes sobre el salto.
+
+<Tip>
+  Para traer también el historial de métricas de los usuarios, establece [valores base de métrica](/es/data-sources/metrics#metric-baselines). Los valores base no otorgan puntos, así que establece los totales de puntos por separado.
+</Tip>
+
 ## Cómo equilibrar los Puntos {#balancing-points}
 
 Para que un sistema de puntos sea eficaz, es necesario encontrar el ritmo óptimo al que los usuarios ganan puntos. Si es demasiado rápido, los usuarios sufrirán fatiga de puntos y estos perderán todo su valor. Si es demasiado lento, los usuarios pueden aburrirse y abandonar el producto.
