@@ -2,13 +2,13 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Trophy",
-    "version": "1.34.0"
+    "version": "1.37.0"
   },
   "x-fern-global-headers": [
     {
       "header": "X-SDK-VERSION",
       "name": "sdkVersion",
-      "x-fern-default": "1.34.0"
+      "x-fern-default": "1.37.0"
     }
   ],
   "paths": {
@@ -7401,6 +7401,164 @@
         ]
       }
     },
+    "/points/totals": {
+      "servers": [
+        {
+          "url": "https://admin.trophy.so/v1",
+          "description": "Admin API"
+        }
+      ],
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/TenantId"
+        }
+      ],
+      "post": {
+        "description": "Set users' totals in points systems.",
+        "operationId": "admin_points_totals_set",
+        "x-fern-server-name": "admin",
+        "x-fern-sdk-group-name": [
+          "admin",
+          "points"
+        ],
+        "x-fern-sdk-method-name": "setTotals",
+        "tags": [
+          "Admin"
+        ],
+        "x-codeSamples": [
+          {
+            "lang": "javascript",
+            "source": "import { TrophyApiClient } from '@trophyso/node';\n\nconst trophy = new TrophyApiClient({\n  apiKey: 'YOUR_API_KEY'\n});\n\nconst response = await trophy.admin.points.setTotals({\n  totals: [\n    {\n      user: {\n        id: 'user-123',\n        email: 'user@example.com',\n        tz: 'Europe/London'\n      },\n      systemId: '0040fe51-6bce-4b44-b0ad-bddc4e123534',\n      total: 1200\n    }\n  ]\n});\n"
+          },
+          {
+            "lang": "python",
+            "source": "from trophy import TrophyApi\n\nclient = TrophyApi(api_key='YOUR_API_KEY')\n\nresponse = client.admin.points.set_totals(\n  totals=[\n    {\n      \"user\": {\n        \"id\": \"user-123\",\n        \"email\": \"user@example.com\",\n        \"tz\": \"Europe/London\"\n      },\n      \"systemId\": \"0040fe51-6bce-4b44-b0ad-bddc4e123534\",\n      \"total\": 1200\n    }\n  ]\n)\n"
+          },
+          {
+            "lang": "go",
+            "source": "import (\n  \"context\"\n\n  api \"github.com/trophyso/trophy-go\"\n  trophyclient \"github.com/trophyso/trophy-go/client\"\n  \"github.com/trophyso/trophy-go/option\"\n)\n\nclient := trophyclient.NewClient(\n  option.WithApiKey(\"YOUR_API_KEY\"),\n)\n\nresponse, err := client.Admin.Points.SetTotals(\n  context.TODO(),\n  &api.SetPointsTotalsRequest{\n    Totals: []*api.SetPointsTotalsRequestTotalsItem{\n      {\n        User:     &api.AdminUpsertedUser{Id: \"user-123\"},\n        SystemId: \"0040fe51-6bce-4b44-b0ad-bddc4e123534\",\n        Total:    1200,\n      },\n    },\n  },\n)\n"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetPointsTotalsRequest"
+              },
+              "examples": {
+                "Set totals": {
+                  "value": {
+                    "totals": [
+                      {
+                        "user": {
+                          "id": "user-123",
+                          "email": "user@example.com",
+                          "tz": "Europe/London"
+                        },
+                        "systemId": "0040fe51-6bce-4b44-b0ad-bddc4e123534",
+                        "total": 1200
+                      },
+                      {
+                        "user": {
+                          "id": "user-456"
+                        },
+                        "systemId": "0040fe51-6bce-4b44-b0ad-bddc4e123534",
+                        "total": 300
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation (no totals set)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SetPointsTotalsResponse"
+                },
+                "examples": {
+                  "All errors": {
+                    "value": {
+                      "totals": [],
+                      "issues": [
+                        {
+                          "userId": "user-123",
+                          "systemId": "00000000-0000-0000-0000-000000000000",
+                          "severity": "error",
+                          "message": "Points system does not exist"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Created (at least one total set)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SetPointsTotalsResponse"
+                },
+                "examples": {
+                  "Success": {
+                    "value": {
+                      "totals": [
+                        {
+                          "userId": "user-123",
+                          "systemId": "0040fe51-6bce-4b44-b0ad-bddc4e123534",
+                          "total": 1200,
+                          "added": 1150
+                        },
+                        {
+                          "userId": "user-456",
+                          "systemId": "0040fe51-6bce-4b44-b0ad-bddc4e123534",
+                          "total": 300,
+                          "added": -20
+                        }
+                      ],
+                      "issues": []
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessible Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminErrorBody"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Set points totals for multiple users",
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ]
+      }
+    },
     "/leaderboards": {
       "servers": [
         {
@@ -10561,6 +10719,110 @@
         "required": [
           "attributeId",
           "attributeValue"
+        ]
+      },
+      "SetPointsTotalsRequest": {
+        "title": "SetPointsTotalsRequest",
+        "type": "object",
+        "description": "Request body for setting points totals.",
+        "properties": {
+          "totals": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "user": {
+                  "$ref": "#/components/schemas/AdminUpsertedUser",
+                  "description": "The user to set the total for."
+                },
+                "systemId": {
+                  "type": "string",
+                  "description": "The UUID of the points system.",
+                  "example": "0040fe51-6bce-4b44-b0ad-bddc4e123534"
+                },
+                "total": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "The user's total in the points system. Replaces their current total.",
+                  "example": 1200
+                }
+              },
+              "required": [
+                "user",
+                "systemId",
+                "total"
+              ]
+            },
+            "description": "Totals to set. Maximum 100 per request.",
+            "maxItems": 100,
+            "minItems": 1
+          },
+          "notify": {
+            "type": "boolean",
+            "description": "Send points webhooks for the changes. Defaults to false.",
+            "example": false
+          }
+        },
+        "required": [
+          "totals"
+        ]
+      },
+      "SetPointsTotalsResponse": {
+        "title": "SetPointsTotalsResponse",
+        "type": "object",
+        "description": "Response containing the totals set and any issues encountered.",
+        "properties": {
+          "totals": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PointsTotal"
+            },
+            "description": "The totals that were set."
+          },
+          "issues": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminIssue"
+            },
+            "description": "Any issues encountered while setting totals."
+          }
+        },
+        "required": [
+          "totals",
+          "issues"
+        ]
+      },
+      "PointsTotal": {
+        "title": "PointsTotal",
+        "type": "object",
+        "description": "A user's points total.",
+        "properties": {
+          "userId": {
+            "type": "string",
+            "description": "The ID of the user in your database.",
+            "example": "user-123"
+          },
+          "systemId": {
+            "type": "string",
+            "description": "The UUID of the points system.",
+            "example": "0040fe51-6bce-4b44-b0ad-bddc4e123534"
+          },
+          "total": {
+            "type": "integer",
+            "description": "The user's total in the points system.",
+            "example": 1200
+          },
+          "added": {
+            "type": "integer",
+            "description": "The points added to reach the total. Negative if the total went down.",
+            "example": 1150
+          }
+        },
+        "required": [
+          "userId",
+          "systemId",
+          "total",
+          "added"
         ]
       },
       "CreateStreakFreezesRequest": {
@@ -14667,6 +14929,11 @@
           "eventAttribute": {
             "$ref": "#/components/schemas/MetricBaselineEventAttribute",
             "description": "The event attribute value of the metric baseline the issue relates to, when applicable."
+          },
+          "systemId": {
+            "type": "string",
+            "description": "The ID of the points system the issue relates to, when applicable.",
+            "example": "0040fe51-6bce-4b44-b0ad-bddc4e123534"
           },
           "index": {
             "type": "integer",

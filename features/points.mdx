@@ -181,6 +181,10 @@ To create a new points trigger, head to the points system that you want to creat
 </Step>
 </Steps>
 
+## Setting points totals {#setting-points-totals}
+
+If your users earned points before you integrated Trophy, or a user's total needs correcting, you can set their total in a points system with the Admin API endpoint [Set points totals](/admin-api/endpoints/points/set-points-totals), up to 100 per request. Each total identifies its user inline with a `user` object, the same way as tracking an event: Trophy creates any user it doesn't know yet and updates the details you send for the ones it does.
+
 ## Balancing points {#balancing-points}
 
 Running an effective points system requires finding the optimal pace at which users earn points. Too fast, and users will get points fatigue, rendering them useless. Too slow, and users may get bored and churn.

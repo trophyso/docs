@@ -336,7 +336,8 @@
                   "admin-api/endpoints/points/get-a-boost",
                   "admin-api/endpoints/points/update-boosts",
                   "admin-api/endpoints/points/create-boosts",
-                  "admin-api/endpoints/points/delete-boosts"
+                  "admin-api/endpoints/points/delete-boosts",
+                  "admin-api/endpoints/points/set-points-totals"
                 ]
               },
               {
@@ -797,7 +798,8 @@
                   "es/admin-api/endpoints/points/get-a-boost",
                   "es/admin-api/endpoints/points/update-boosts",
                   "es/admin-api/endpoints/points/create-boosts",
-                  "es/admin-api/endpoints/points/delete-boosts"
+                  "es/admin-api/endpoints/points/delete-boosts",
+                  "es/admin-api/endpoints/points/set-points-totals"
                 ]
               },
               {
