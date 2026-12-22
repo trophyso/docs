@@ -41,14 +41,14 @@ const SCALE = 2
 /**
  * Tidy the dashboard for recording, and keep it tidy as React re-renders:
  * hide the staging-only org id badge and the multi-tenant selector (the test
- * org's tenants use real company names), and give the sidebar's usage card a
- * realistic number.
+ * org's tenants use real company names) and the tooltip a submit button shows
+ * while saving, and give the sidebar's usage card a realistic number.
  */
 const TIDY = () => {
   const run = () => {
     for (const el of document.querySelectorAll('body *')) {
       const text = (el.textContent || '').trim()
-      if (el.children.length === 0 && /^org_[A-Za-z0-9]{10,}$/.test(text)) {
+      if (el.children.length === 0 && /^(org_[A-Za-z0-9]{10,}|Enter all required fields to save changes\.)$/.test(text)) {
         let n = el
         while (n.parentElement && (n.parentElement.textContent || '').trim() === text) n = n.parentElement
         n.style.display = 'none'

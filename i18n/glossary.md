@@ -60,6 +60,10 @@ Use informal **tú** throughout.
 | Trial | Prueba | |
 | Currency | Moneda | |
 | Lifetime (plan, purchase) | De por vida | |
+| Usual price | Precio habitual | A plan's price, which subscriptions default to; quote the UI label **Usual price** |
+| Integration(s) | Integración / integraciones | Stripe and RevenueCat, on the **Integrations** page |
+| Customer (Stripe, RevenueCat) | Cliente | A payment provider's customer, not a tenant; name the provider where it could be read as one |
+| Restricted key | Clave restringida | Stripe's term; quote the UI label **Restricted key** |
 | Guardrails | Salvaguardas | |
 | Rollout | Despliegue | |
 | User preferences | Preferencias de usuario | |

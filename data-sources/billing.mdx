@@ -14,7 +14,7 @@ import AdminSetSubscriptionsRequestBlock from "../snippets/admin-set-subscriptio
 Billing tells Trophy what each user pays for. There are two parts:
 
 - **Plans** are what you sell, like Pro and Team. You set them up once, on the [Billing](https://app.trophy.so/billing) page or through the [Admin API](/admin-api/endpoints/plans/list-plans).
-- **Subscriptions** are the plans each user pays for or trials. You keep them up to date through the [Admin API](/admin-api/endpoints/subscriptions/set-subscriptions), usually whenever your payment provider tells you a subscription changed.
+- **Subscriptions** are the plans each user pays for or trials. [Connect Stripe or RevenueCat](#syncing-subscriptions) to keep them in sync, or set them through the [Admin API](/admin-api/endpoints/subscriptions/set-subscriptions).
 
 [Agentic messaging](/agentic-messaging/overview) uses subscriptions to work towards your [conversion objectives](/agentic-messaging/objectives#types-of-objectives): it knows which users already pay for a plan, which are trialing one, and which to work towards converting.
 
@@ -56,8 +56,8 @@ A plan is something you sell. Add your plans on the [Billing](https://app.trophy
 </ParamField>
 
 <ParamField path="price" type="number">
-  The plan's price for each billing period, in your currency, or its one-time
-  price if it's a lifetime plan.
+  The plan's usual price for each billing period, in your currency, or its
+  one-time price if it's a lifetime plan.
 </ParamField>
 
 <ParamField path="interval" type="string">
@@ -163,6 +163,71 @@ Times are ISO 8601 dates and times. A time without an offset, like `2026-12-17T0
 
 A user pays for a plan while one of their subscriptions to it is `active` or `past_due`, and trials it while one is `trialing`. A lifetime purchase of a plan is an `active` subscription with no `interval`.
 
+### Syncing from Stripe or RevenueCat {#syncing-subscriptions}
+
+Connect Stripe or RevenueCat on the [Integrations](https://app.trophy.so/integrations) page, under **Developers** in the Trophy dashboard, and Trophy makes plans from your products and keeps every user's subscriptions in sync.
+
+Each [environment](/platform/environments) connects on its own. Production reads live purchases, and every other environment reads Stripe's test mode or RevenueCat's sandbox.
+
+#### Connecting Stripe {#connecting-stripe}
+
+Select **Stripe**, enter the **Customer metadata key**, then select **Connect Stripe** and approve Trophy's Stripe app. The metadata key is the field on your Stripe customers that holds the user's ID in Trophy, `userId` by default.
+
+<Frame>
+  <video
+    autoPlay
+    muted
+    loop
+    playsInline
+    className="w-full aspect-video"
+    src="../assets/features/billing/connect_stripe.mp4"
+  ></video>
+</Frame>
+
+To connect without the app, select **Use a restricted key instead** and create a [restricted key](https://docs.stripe.com/keys/restricted-api-keys) in Stripe with read access to customers, subscriptions, products, prices, invoices, charges and Checkout Sessions, and write access to webhook endpoints.
+
+#### Connecting RevenueCat {#connecting-revenuecat}
+
+Select **RevenueCat**, then **Connect RevenueCat**, and choose your project. Each RevenueCat app user ID must be the user's ID in Trophy.
+
+Trophy only reads purchases that unlock an entitlement in RevenueCat, so consumables are left out.
+
+#### Plans from products {#plans-from-products}
+
+When you connect, Trophy turns your products into plans:
+
+- Each Stripe product with a price in your [currency](#currency) becomes a plan.
+- RevenueCat products that unlock the same entitlements become one plan, so monthly and yearly Pro on the App Store and Google Play make one Pro plan.
+- A product whose name matches an existing plan's key, like Pro Plan and `pro_plan`, is linked to that plan instead.
+
+These plans aren't copied to other environments.
+
+To link a product yourself, use the plan's **Stripe products** or **RevenueCat products** field on the [Billing](https://app.trophy.so/billing) page. Subscriptions to a product with no plan don't count towards any objective.
+
+#### Reading customers {#reading-customers}
+
+After you connect, Trophy reads your existing customers in the background. This doesn't trigger any messages to your users.
+
+Customers who aren't in Trophy yet are read when you [identify the user](/data-sources/users), and customers with no user ID are skipped. If the integration shows **Reading stopped**, select **Read customers again**.
+
+Each provider's statuses map to Trophy's:
+
+| `status`   | Stripe                                 | RevenueCat                         |
+| ---------- | -------------------------------------- | ---------------------------------- |
+| `trialing` | `trialing`                             | `trialing`                         |
+| `active`   | `active`, or a one-time purchase       | `active`, or a one-time purchase   |
+| `past_due` | `past_due` or `unpaid`                 | In a grace period or billing retry |
+| `paused`   | `paused`, or payment collection paused | `paused`                           |
+| `expired`  | `canceled`, or a fully refunded one-time purchase | `expired`, or a fully refunded one-time purchase |
+
+Synced subscriptions are read-only, so you can't change or delete them through the Admin API.
+
+#### Reconnecting and disconnecting {#disconnecting}
+
+Disconnecting keeps your plans and subscriptions, but they stop syncing and agents don't message users about them. To remove Trophy's access to RevenueCat too, revoke it under **Account** → **Security** in RevenueCat.
+
+Reconnecting the same account or project keeps everything. Connecting a different one, or switching Stripe between live and test mode, deletes the subscriptions synced from the old one but keeps your plans.
+
 ### Setting subscriptions {#setting-subscriptions}
 
 Set subscriptions with the [create or replace subscriptions](/admin-api/endpoints/subscriptions/set-subscriptions) endpoint, up to 100 at a time. Each one is matched by its `userId` and `key`: the endpoint creates the subscription the first time and replaces it after that. Every field is set each time, and those you leave out reset to their defaults, so send the whole subscription as it is now, like when your payment provider tells you it changed.
@@ -183,7 +248,7 @@ Delete subscriptions by their IDs with the [delete subscriptions](/admin-api/end
 
 ### Retrieving subscriptions {#retrieving-subscriptions}
 
-The [list subscriptions](/admin-api/endpoints/subscriptions/list-subscriptions) endpoint returns a user's subscriptions, those that aren't expired first and then newest first. Pass the user's ID as `userId`, and `skip` and `limit` to page through them, up to 100 at a time. Each subscription has an `id`, its `userId`, its `plan`'s key, the fields above, and `created` and `updated` times. A subscription to a deleted plan has a `plan` of `null`.
+The [list subscriptions](/admin-api/endpoints/subscriptions/list-subscriptions) endpoint returns a user's subscriptions, those that aren't expired first and then newest first. Pass the user's ID as `userId`, and `skip` and `limit` to page through them, up to 100 at a time. Each subscription has an `id`, its `userId`, its `source` (`stripe`, `revenuecat` or `api`), its `plan`'s key, the fields above, and `created` and `updated` times. A subscription to a deleted plan, or to a product with no plan, has a `plan` of `null`.
 
 Subscriptions are only on the Admin API, so set and read them from your backend with an [admin API key](/admin-api/authentication). [Application API keys](/api-reference/authentication#application-api-keys) can't reach them.
 
@@ -214,9 +279,14 @@ Agents read each user's subscriptions to know where they are with your plans:
   </Accordion>
 
   <Accordion title="Can I import existing subscriptions?" id="importing-subscriptions">
-    Yes. Set each one with its `startedAt`, and `endedAt` for expired ones, up
-    to 100 per request. Setting a subscription for the first time records only
-    that it started, and that it expired if it's `expired`.
+    Yes. Connecting Stripe or RevenueCat imports them for you. Through the
+    Admin API, set each one with its `startedAt`, and `endedAt` for expired
+    ones, up to 100 per request. Setting a subscription for the first time
+    records only that it started, and that it expired if it's `expired`.
+  </Accordion>
+
+  <Accordion title="Can I connect Stripe or RevenueCat and use the Admin API too?" id="integrations-and-api">
+    Yes. Subscriptions you set through the Admin API never replace synced ones.
   </Accordion>
 
   <Accordion title="How do I record one-time payments, like credits?" id="one-time-payments">
