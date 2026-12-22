@@ -2,13 +2,13 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Trophy",
-    "version": "1.37.0"
+    "version": "1.38.0"
   },
   "x-fern-global-headers": [
     {
       "header": "X-SDK-VERSION",
       "name": "sdkVersion",
-      "x-fern-default": "1.37.0"
+      "x-fern-default": "1.38.0"
     }
   ],
   "paths": {
@@ -4615,7 +4615,7 @@
         ]
       },
       "delete": {
-        "description": "Delete subscriptions by ID.",
+        "description": "Delete subscriptions by ID. Subscriptions from Stripe or RevenueCat are read-only, so each of their IDs is returned as an issue.",
         "operationId": "admin_subscriptions_delete",
         "x-fern-server-name": "admin",
         "x-fern-sdk-group-name": [
@@ -12520,7 +12520,7 @@
               "null"
             ],
             "minimum": 0,
-            "description": "The price per billing period, or the one-time price of a lifetime plan.",
+            "description": "The plan's usual price per billing period, or its one-time price when it has no interval.",
             "example": 10
           },
           "interval": {
@@ -12532,7 +12532,7 @@
                 "type": "null"
               }
             ],
-            "description": "How often the plan renews. Leave out, or set to `null`, for a lifetime plan.",
+            "description": "How often the usual price renews. Leave out, or set to `null`, when it's one-time.",
             "example": "month"
           },
           "intervalCount": {
@@ -12542,7 +12542,7 @@
             ],
             "minimum": 1,
             "maximum": 100,
-            "description": "How many intervals make one billing period, like 3 with `interval: month` for a quarterly plan. Defaults to 1. Needs an `interval`.",
+            "description": "How many intervals make the usual price's billing period, like 3 with `interval: month` for a quarterly price. Defaults to 1. Needs an `interval`.",
             "example": 1
           },
           "worth": {
@@ -12561,7 +12561,7 @@
       "AdminPlan": {
         "title": "AdminPlan",
         "type": "object",
-        "description": "A plan. Amounts are in your settings' `currency`.",
+        "description": "A plan: a tier users pay for, like Pro, whatever their billing period. Its price and interval are its usual price, which subscriptions default to; each subscription keeps its own. Amounts are in your settings' `currency`.",
         "properties": {
           "id": {
             "type": "string",
@@ -12581,7 +12581,7 @@
               "number",
               "null"
             ],
-            "description": "The price per billing period, or the one-time price of a lifetime plan."
+            "description": "The plan's usual price per billing period, or its one-time price when it has no interval."
           },
           "interval": {
             "oneOf": [
@@ -12592,14 +12592,14 @@
                 "type": "null"
               }
             ],
-            "description": "How often the plan renews; `null` for a lifetime plan."
+            "description": "How often the usual price renews; `null` when it's one-time."
           },
           "intervalCount": {
             "type": [
               "integer",
               "null"
             ],
-            "description": "How many intervals make one billing period; `null` for a lifetime plan."
+            "description": "How many intervals make the usual price's billing period; `null` when it's one-time."
           },
           "worth": {
             "type": "number",
@@ -12667,7 +12667,7 @@
             "minLength": 1,
             "maxLength": 200,
             "description": "The new name.",
-            "example": "Pro (annual)"
+            "example": "Pro Plus"
           },
           "price": {
             "type": [
@@ -12687,7 +12687,7 @@
                 "type": "null"
               }
             ],
-            "description": "The new interval, which resets `intervalCount` to 1 unless you send one. `null` makes the plan lifetime.",
+            "description": "The new interval, which resets `intervalCount` to 1 unless you send one. `null` makes the usual price one-time.",
             "example": "year"
           },
           "intervalCount": {
@@ -12797,13 +12797,23 @@
           },
           "key": {
             "type": "string",
-            "description": "The subscription's key, unique per user.",
+            "description": "The subscription's key, unique per user and source. A Stripe subscription's is its ID, and a Stripe one-time purchase's is its Checkout Session ID. A RevenueCat subscription's or one-time purchase's is its ID.",
             "example": "sub_1QxYz"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "api",
+              "stripe",
+              "revenuecat"
+            ],
+            "description": "Where the subscription comes from. Only `api` subscriptions can be written and deleted through the Admin API; those from Stripe or RevenueCat are read-only.",
+            "example": "api"
           },
           "plan": {
             "type": "string",
             "nullable": true,
-            "description": "The plan's key, or `null` if the plan was deleted.",
+            "description": "The plan's key, or `null` if the plan was deleted, or the subscription's product grants no plan.",
             "example": "pro"
           },
           "product": {
@@ -12890,6 +12900,7 @@
           "id",
           "userId",
           "key",
+          "source",
           "plan",
           "product",
           "status",

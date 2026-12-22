@@ -13,8 +13,8 @@ import AdminSetSubscriptionsRequestBlock from "../../snippets/admin-set-subscrip
 
 La facturación indica a Trophy lo que paga cada usuario. Tiene dos partes:
 
-- Los **planes** son lo que vendes, como Pro y Team. Los configuras una vez, en la página [Billing](https://app.trophy.so/billing) o con la [API de Administración](/es/admin-api/endpoints/plans/list-plans).
-- Las **suscripciones** son los planes que paga o prueba cada usuario. Las mantienes al día con la [API de Administración](/es/admin-api/endpoints/subscriptions/set-subscriptions), normalmente cada vez que tu proveedor de pagos te avisa de que una suscripción ha cambiado.
+- Los **planes** son lo que vendes, como Pro y Team. Trophy los crea a partir de tus productos cuando conectas Stripe o RevenueCat, o los configuras tú en la página [Billing](https://app.trophy.so/billing) o con la [API de Administración](/es/admin-api/endpoints/plans/list-plans).
+- Las **suscripciones** son los planes que paga o prueba cada usuario. [Conecta Stripe o RevenueCat](#syncing-subscriptions) y Trophy las mantiene sincronizadas, o mantenlas al día tú con la [API de Administración](/es/admin-api/endpoints/subscriptions/set-subscriptions).
 
 La [mensajería agéntica](/es/agentic-messaging/overview) usa las suscripciones para trabajar en tus [objetivos de conversión](/es/agentic-messaging/objectives#types-of-objectives): sabe qué usuarios ya pagan un plan, cuáles lo están probando y a cuáles intentar convertir.
 
@@ -26,7 +26,7 @@ Cada suscripción tiene su propia moneda, así que un usuario puede pagar en una
 
 ## Planes {#plans}
 
-Un plan es algo que vendes. Añade tus planes en la página [Billing](https://app.trophy.so/billing), que también muestra cuántos usuarios pagan o prueban cada uno, o con el endpoint para [crear planes](/es/admin-api/endpoints/plans/create-plans).
+Un plan es un nivel que vendes, como Pro, sea cual sea su periodo de facturación: las compras mensuales, anuales y de por vida de Pro son todas suscripciones a un mismo plan Pro, cada una con su propio precio e intervalo. Añade tus planes en la página [Billing](https://app.trophy.so/billing), que también muestra cuántos usuarios pagan o prueban cada uno, o con el endpoint para [crear planes](/es/admin-api/endpoints/plans/create-plans). Cuando conectas Stripe o RevenueCat, Trophy los crea a partir de tus [productos](#plans-from-products).
 
 <Frame>
   <video
@@ -56,18 +56,19 @@ Un plan es algo que vendes. Añade tus planes en la página [Billing](https://ap
 </ParamField>
 
 <ParamField path="price" type="number">
-  El precio del plan por cada periodo de facturación, en tu moneda, o su precio
-  único si es un plan de por vida.
+  El precio habitual del plan por cada periodo de facturación, en tu moneda, o
+  su precio único si los usuarios lo pagan una sola vez. Las suscripciones lo
+  toman por defecto, y cada una conserva su propio precio.
 </ParamField>
 
 <ParamField path="interval" type="string">
-  Cada cuánto se renueva el plan: `day`, `week`, `month` o `year`. Omítelo para
-  un plan de por vida, que los usuarios pagan una sola vez.
+  Cada cuánto se renueva el precio habitual: `day`, `week`, `month` o `year`.
+  Omítelo si los usuarios pagan el plan una sola vez.
 </ParamField>
 
 <ParamField path="intervalCount" type="number" default="1">
-  Cuántos intervalos forman un periodo de facturación, hasta 100, como 3 meses
-  para un plan trimestral. Solo para planes con `interval`.
+  Cuántos intervalos forman el periodo de facturación del precio habitual,
+  hasta 100, como 3 meses para un precio trimestral. Solo con `interval`.
 </ParamField>
 
 El valor de un plan es lo que persiguen los agentes cuando intentan convertir a un usuario a él, así que un plan más valioso cuenta más.
@@ -76,9 +77,13 @@ Eliminar un plan lo archiva. Su clave queda libre para un plan nuevo, y sus susc
 
 ## Suscripciones {#user-subscriptions}
 
-Una suscripción es uno de tus planes que un usuario paga o prueba. Cada una tiene una `key` que eliges tú, única para ese usuario, como el ID de suscripción de tu proveedor de pagos. El usuario debe existir ya en Trophy, así que [identifica al usuario](/es/data-sources/users) antes de configurar sus suscripciones.
+Una suscripción es uno de tus planes que un usuario paga o prueba. Las suscripciones vienen de Stripe o RevenueCat cuando [conectas uno de ellos](#syncing-subscriptions), o de la API de Administración cuando [las configuras](#setting-subscriptions) tú. Cada una tiene un `source` de `stripe`, `revenuecat` o `api`, que la pestaña **Subscriptions** del perfil de cada usuario en el panel muestra como Stripe, RevenueCat o Manual.
+
+Cada suscripción tiene una `key`, única para ese usuario y ese origen. La `key` de una suscripción que configuras la eliges tú, como el ID de suscripción de tu proveedor de pagos, y el usuario debe existir ya en Trophy, así que [identifica al usuario](/es/data-sources/users) antes de configurar sus suscripciones.
 
 ### Atributos clave {#subscription-attributes}
+
+Estos son los campos de una suscripción que configuras. Trophy los rellena desde Stripe o RevenueCat en las suscripciones que sincroniza.
 
 <ParamField path="userId" type="string" required={true}>
   El ID del usuario en tu base de datos.
@@ -167,6 +172,64 @@ Las horas son fechas y horas ISO 8601. Una hora sin desfase, como `2026-12-17T09
 
 Un usuario paga un plan mientras una de sus suscripciones a él está `active` o `past_due`, y lo prueba mientras una está `trialing`. Una compra de por vida de un plan es una suscripción `active` sin `interval`.
 
+### Sincronizar desde Stripe o RevenueCat {#syncing-subscriptions}
+
+Conecta Stripe o RevenueCat en la página [Integrations](https://app.trophy.so/integrations), dentro de **Developers** en el panel de Trophy, y Trophy mantiene las suscripciones de cada usuario sincronizadas con él. Crea planes a partir de tus productos, lee las suscripciones de cada cliente y las vuelve a leer cada vez que el proveedor avisa a Trophy de que algo ha cambiado, así que no configuras estas suscripciones con la API de Administración.
+
+Cada [entorno](/es/platform/environments) se conecta por separado. El entorno de producción lee el modo live de Stripe y las compras de producción de RevenueCat, y el resto de entornos leen el modo de prueba de Stripe y las compras sandbox de RevenueCat.
+
+#### Conectar Stripe {#connecting-stripe}
+
+Selecciona **Stripe**, introduce la **Customer metadata key**, selecciona **Connect Stripe** y aprueba la app de Stripe de Trophy. Trophy lee cada cliente de Stripe cuyos metadatos tienen el ID del usuario en esa clave, así que añádela a los metadatos de tus clientes con el mismo ID con el que [identificas al usuario](/es/data-sources/users). La clave es `userId` salvo que la cambies, y puede tener hasta 40 letras, números, `.`, `-` o `_`.
+
+Para conectar sin la app, selecciona **Use a restricted key instead**. Crea una [clave restringida](https://docs.stripe.com/keys/restricted-api-keys) en Stripe con acceso de lectura a clientes, suscripciones, productos, precios, facturas, cargos y Checkout Sessions, y acceso de escritura a endpoints de webhook. Trophy crea su propio endpoint de webhook en tu cuenta de Stripe.
+
+La `key` de una suscripción de Stripe es su ID de Stripe. Una Checkout Session pagada de un producto de pago único es una suscripción de por vida, con el ID de la Checkout Session como `key`.
+
+#### Conectar RevenueCat {#connecting-revenuecat}
+
+Selecciona **RevenueCat** y luego **Connect RevenueCat**, da acceso a Trophy en RevenueCat y elige el proyecto. Trophy crea su webhook en el proyecto. Cada app user ID de RevenueCat debe ser el ID del usuario en Trophy.
+
+Trophy lee las suscripciones y compras únicas que desbloquean un entitlement en RevenueCat, así que no lee los consumibles. Una compra única es una suscripción de por vida. La `key` de cada una es su ID de RevenueCat.
+
+#### Planes a partir de productos {#plans-from-products}
+
+Cuando conectas, Trophy convierte tus productos en planes:
+
+- Cada producto de Stripe con un precio en tu [moneda](#currency) se convierte en un plan.
+- Los productos de RevenueCat que desbloquean los mismos entitlements, en cualquier tienda y con cualquier duración, se convierten en un solo plan. Así, Pro mensual y anual en App Store y Google Play forman un solo plan Pro, y un producto que añadas a RevenueCat más adelante se une a su plan.
+- Un producto que se llama como la clave de uno de tus planes, como un producto llamado Pro Plan y un plan con la clave `pro_plan`, se vincula a ese plan en vez de crear uno nuevo.
+
+El precio habitual de un plan nuevo es el de su producto, y su **LTV** es un año de ese precio, así que cámbialo por lo que vale para ti un suscriptor. Trophy también vincula a cada plan, como sus beneficios, las features de tus productos de Stripe o los entitlements que desbloquean tus productos de RevenueCat. Los planes que crea Trophy pertenecen al entorno que conectó y no se copian a otros entornos.
+
+Los productos sin un precio que Trophy pueda usar no se convierten en planes, y el mensaje que aparece al conectar dice cuántos son. Vincula cualquier producto a un plan con el campo **Stripe products** o **RevenueCat products** del plan en la página [Billing](https://app.trophy.so/billing). Una suscripción a un producto que no está vinculado a un plan tiene `plan` en `null`, y no cuenta para ningún objetivo hasta que vinculas su producto.
+
+#### Leer clientes {#reading-customers}
+
+Después de conectar, Trophy lee todos tus clientes en segundo plano, a un ritmo dentro de los límites de peticiones del proveedor. La integración muestra **Reading customers** hasta que los ha leído todos, y después **Connected**. Las suscripciones que lee cuentan para tus objetivos desde el primer momento, pero solo los cambios posteriores a la conexión pueden hacer que los agentes envíen mensajes a los usuarios.
+
+Un cliente cuyo usuario aún no existe en Trophy espera, y sus suscripciones se leen cuando [identificas al usuario](/es/data-sources/users). Un cliente sin ID de usuario, como un cliente de Stripe sin la clave de metadatos o un usuario anónimo de RevenueCat, se omite y se cuenta en **Skipped**. Si Trophy no puede leer todos los clientes, la integración muestra **Reading stopped**: selecciona **Read customers again** para empezar de nuevo.
+
+Trophy traduce los estados de cada proveedor a los de Trophy:
+
+| `status`   | Stripe                                   | RevenueCat                                |
+| ---------- | ---------------------------------------- | ----------------------------------------- |
+| `trialing` | `trialing`                               | `trialing`                                |
+| `active`   | `active`                                 | `active`, o una compra única              |
+| `past_due` | `past_due` o `unpaid`                    | En periodo de gracia o reintento de cobro |
+| `paused`   | `paused`, o el cobro de pagos en pausa   | `paused`                                  |
+| `expired`  | `canceled`                               | `expired`                                 |
+
+Una suscripción programada para cancelarse, o que no se renueva automáticamente, tiene `willRenew` en `false`. Una suscripción incompleta se deja fuera hasta que empieza, y un reembolso completo de una compra única la hace caducar.
+
+Las suscripciones de Stripe o RevenueCat son de solo lectura: cambian cuando cambian en el proveedor. Las suscripciones que configuras con la API de Administración siempre tienen un `source` de `api`, así que nunca reemplazan a las sincronizadas.
+
+#### Reconectar y desconectar {#disconnecting}
+
+Reconectar la misma cuenta de Stripe en el mismo modo, o el mismo proyecto de RevenueCat, lo conserva todo. Conectar otra cuenta u otro proyecto, o cambiar Stripe entre el modo live y el de prueba, empieza de cero: Trophy elimina todas las suscripciones que leyó de la conexión anterior y desvincula sus productos de tus planes. Tus planes y sus beneficios se quedan, y los productos nuevos se vinculan a ellos por clave.
+
+Desconectar no elimina nada en Trophy. Las suscripciones se quedan como Trophy las leyó por última vez y siguen contando para tus objetivos, pero Trophy deja de sincronizarlas y los agentes no envían mensajes a los usuarios sobre ellas. Para quitar también el acceso de Trophy a RevenueCat, revócalo en **Account** → **Security** en RevenueCat.
+
 ### Configurar suscripciones {#setting-subscriptions}
 
 Configura suscripciones con el endpoint para [crear o reemplazar suscripciones](/es/admin-api/endpoints/subscriptions/set-subscriptions), hasta 100 cada vez. Cada una se identifica por su `userId` y su `key`: el endpoint crea la suscripción la primera vez y la reemplaza a partir de entonces. Todos los campos se configuran cada vez, y los que omites vuelven a sus valores por defecto, así que envía la suscripción completa tal como está ahora, como cuando tu proveedor de pagos te avisa de que ha cambiado.
@@ -185,9 +248,11 @@ Trophy guarda el historial de cada suscripción, como cuándo empezó, pasó de 
 
 Elimina suscripciones por sus ID con el endpoint para [eliminar suscripciones](/es/admin-api/endpoints/subscriptions/delete-subscriptions). Su historial se conserva, y configurar de nuevo el mismo usuario y clave crea una suscripción nueva con un ID nuevo. Para registrar que una suscripción terminó, pon su `status` en `expired`, para que Trophy la guarde como una suscripción pasada del usuario.
 
+Las suscripciones de Stripe o RevenueCat no se pueden eliminar con la API de Administración, así que el endpoint devuelve un problema por cada uno de sus ID.
+
 ### Obtener suscripciones {#retrieving-subscriptions}
 
-El endpoint para [listar suscripciones](/es/admin-api/endpoints/subscriptions/list-subscriptions) devuelve las suscripciones de un usuario, primero las que no han caducado y después de la más reciente a la más antigua. Pasa el ID del usuario como `userId`, y `skip` y `limit` para paginarlas, hasta 100 cada vez. Cada suscripción tiene un `id`, su `userId`, la clave de su `plan`, los campos anteriores y las horas `created` y `updated`. Una suscripción a un plan eliminado tiene `plan` en `null`.
+El endpoint para [listar suscripciones](/es/admin-api/endpoints/subscriptions/list-subscriptions) devuelve las suscripciones de un usuario, primero las que no han caducado y después de la más reciente a la más antigua. Pasa el ID del usuario como `userId`, y `skip` y `limit` para paginarlas, hasta 100 cada vez. Cada suscripción tiene un `id`, su `userId`, su `source`, la clave de su `plan`, los campos anteriores y las horas `created` y `updated`. Una suscripción a un plan eliminado, o a un producto que no está vinculado a un plan, tiene `plan` en `null`.
 
 Las suscripciones solo están en la API de Administración, así que configúralas y léelas desde tu backend con una [clave de API de administración](/es/admin-api/authentication). Las [claves de API de aplicación](/es/api-reference/authentication#application-api-keys) no tienen acceso a ellas.
 
@@ -218,9 +283,18 @@ Los agentes leen las suscripciones de cada usuario para saber en qué punto est�
   </Accordion>
 
   <Accordion title="¿Puedo importar suscripciones existentes?" id="importing-subscriptions">
-    Sí. Configura cada una con su `startedAt`, y con `endedAt` las caducadas,
-    hasta 100 por petición. Configurar una suscripción por primera vez solo
-    registra que empezó, y que caducó si está `expired`.
+    Sí. Conectar Stripe o RevenueCat lee todos tus clientes existentes. Para
+    importarlas con la API de Administración, configura cada una con su
+    `startedAt`, y con `endedAt` las caducadas, hasta 100 por petición.
+    Configurar una suscripción por primera vez solo registra que empezó, y que
+    caducó si está `expired`.
+  </Accordion>
+
+  <Accordion title="¿Puedo conectar Stripe o RevenueCat y usar también la API de Administración?" id="integrations-and-api">
+    Sí. Las claves son únicas por usuario y origen, así que las suscripciones
+    que configuras con la API nunca reemplazan a las que sincroniza Trophy, y
+    un usuario paga un plan si alguna de sus suscripciones a él está `active` o
+    `past_due`.
   </Accordion>
 
   <Accordion title="¿Cómo registro pagos únicos, como créditos?" id="one-time-payments">
