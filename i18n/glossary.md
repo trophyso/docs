@@ -64,7 +64,6 @@ Use informal **tú** throughout.
 | Integration(s) | Integración / integraciones | Stripe and RevenueCat, on the **Integrations** page |
 | Customer (Stripe, RevenueCat) | Cliente | A payment provider's customer, not a tenant; name the provider where it could be read as one |
 | Restricted key | Clave restringida | Stripe's term; quote the UI label **Restricted key** |
-| Source (of a subscription) | Origen | Keep `source` and its values in code |
 | Guardrails | Salvaguardas | |
 | Rollout | Despliegue | |
 | User preferences | Preferencias de usuario | |
