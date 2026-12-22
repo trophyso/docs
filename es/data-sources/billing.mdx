@@ -177,6 +177,17 @@ Cada [entorno](/es/platform/environments) se conecta por separado. Producción l
 
 Selecciona **Stripe**, introduce la **Customer metadata key**, selecciona **Connect Stripe** y aprueba la app de Stripe de Trophy. La clave de metadatos es el campo de tus clientes de Stripe que contiene el ID del usuario en Trophy, `userId` por defecto.
 
+<Frame>
+  <video
+    autoPlay
+    muted
+    loop
+    playsInline
+    className="w-full aspect-video"
+    src="../../assets/features/billing/connect_stripe.mp4"
+  ></video>
+</Frame>
+
 Para conectar sin la app, selecciona **Use a restricted key instead** y crea una [clave restringida](https://docs.stripe.com/keys/restricted-api-keys) en Stripe con acceso de lectura a clientes, suscripciones, productos, precios, facturas, cargos y Checkout Sessions, y acceso de escritura a endpoints de webhook.
 
 #### Conectar RevenueCat {#connecting-revenuecat}

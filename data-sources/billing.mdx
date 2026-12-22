@@ -173,6 +173,17 @@ Each [environment](/platform/environments) connects on its own. Production reads
 
 Select **Stripe**, enter the **Customer metadata key**, then select **Connect Stripe** and approve Trophy's Stripe app. The metadata key is the field on your Stripe customers that holds the user's ID in Trophy, `userId` by default.
 
+<Frame>
+  <video
+    autoPlay
+    muted
+    loop
+    playsInline
+    className="w-full aspect-video"
+    src="../assets/features/billing/connect_stripe.mp4"
+  ></video>
+</Frame>
+
 To connect without the app, select **Use a restricted key instead** and create a [restricted key](https://docs.stripe.com/keys/restricted-api-keys) in Stripe with read access to customers, subscriptions, products, prices, invoices, charges and Checkout Sessions, and write access to webhook endpoints.
 
 #### Connecting RevenueCat {#connecting-revenuecat}
