@@ -78,8 +78,6 @@ Deleting a plan archives it. Its key is free to use for a new plan, and its subs
 
 A subscription is one of your plans that a user pays for or trials. Each one has a `key` that you choose, unique for that user, like your payment provider's subscription ID. The user must already exist in Trophy, so [identify the user](/data-sources/users) before setting their subscriptions.
 
-If you [connect Stripe or RevenueCat](#syncing-subscriptions), Trophy sets their subscriptions for you.
-
 ### Key attributes {#subscription-attributes}
 
 <ParamField path="userId" type="string" required={true}>
@@ -173,7 +171,7 @@ Each [environment](/platform/environments) connects on its own. Production reads
 
 #### Connecting Stripe {#connecting-stripe}
 
-Select **Stripe**, enter the **Customer metadata key**, then select **Connect Stripe** and approve Trophy's Stripe app. The metadata key is where Trophy finds the user's ID on each Stripe customer, `userId` by default. Use the same ID you [identify the user](/data-sources/users) with.
+Select **Stripe**, enter the **Customer metadata key**, then select **Connect Stripe** and approve Trophy's Stripe app. The metadata key is the field on your Stripe customers that holds the user's ID in Trophy, `userId` by default.
 
 To connect without the app, select **Use a restricted key instead** and create a [restricted key](https://docs.stripe.com/keys/restricted-api-keys) in Stripe with read access to customers, subscriptions, products, prices, invoices, charges and Checkout Sessions, and write access to webhook endpoints.
 
@@ -191,7 +189,7 @@ When you connect, Trophy turns your products into plans:
 - RevenueCat products that unlock the same entitlements become one plan, so monthly and yearly Pro on the App Store and Google Play make one Pro plan.
 - A product whose name matches an existing plan's key, like Pro Plan and `pro_plan`, is linked to that plan instead.
 
-Each new plan's **LTV** starts as a year of its price, so change it to what a subscriber is worth to you. These plans aren't copied to other environments.
+These plans aren't copied to other environments.
 
 To link a product yourself, use the plan's **Stripe products** or **RevenueCat products** field on the [Billing](https://app.trophy.so/billing) page. Subscriptions to a product with no plan don't count towards any objective.
 
@@ -215,7 +213,7 @@ Synced subscriptions are read-only, so you can't change or delete them through t
 
 #### Reconnecting and disconnecting {#disconnecting}
 
-Disconnecting keeps your plans and subscriptions, but Trophy stops syncing them and agents don't message users about those subscriptions. To remove Trophy's access to RevenueCat too, revoke it under **Account** → **Security** in RevenueCat.
+Disconnecting keeps your plans and subscriptions, but they stop syncing and agents don't message users about them. To remove Trophy's access to RevenueCat too, revoke it under **Account** → **Security** in RevenueCat.
 
 Reconnecting the same account or project keeps everything. Connecting a different one, or switching Stripe between live and test mode, deletes the subscriptions synced from the old one but keeps your plans.
 
@@ -277,8 +275,7 @@ Agents read each user's subscriptions to know where they are with your plans:
   </Accordion>
 
   <Accordion title="Can I connect Stripe or RevenueCat and use the Admin API too?" id="integrations-and-api">
-    Yes. Subscriptions you set through the Admin API are kept separately from
-    synced ones, and never replace them.
+    Yes. Subscriptions you set through the Admin API never replace synced ones.
   </Accordion>
 
   <Accordion title="How do I record one-time payments, like credits?" id="one-time-payments">
