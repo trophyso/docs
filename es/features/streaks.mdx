@@ -200,11 +200,11 @@ También puedes usar la [API de administración para restablecer rachas](/es/adm
 
 Si restableces la racha de un usuario por error, puedes recuperarla [restaurando la racha del usuario](#restoring-a-users-streak).
 
-Cuando se restablece una racha, el período correspondiente en el campo `streakHistory` de la [API de rachas de usuario](/es/api-reference/endpoints/users/get-a-users-streak) incluye una marca de tiempo `resetAt` que indica cuándo se produjo el restablecimiento.
+Cuando se restablece una racha, el período correspondiente en el campo `streakHistory` de la [API de rachas de usuario](/es/api-reference/endpoints/users/get-a-users-streak) incluye una marca de tiempo `resetAt` que indica cuándo se produjo el restablecimiento. Además, el período restablecido deja de contar para la [racha más larga](#longest-streak-api) del usuario.
 
 ## Mostrar rachas {#displaying-streaks}
 
-Trophy expone los datos de rachas de dos maneras, que puedes usar para crear elementos de interfaz en tus aplicaciones y mostrar las rachas a los usuarios.
+Trophy expone los datos de rachas de varias maneras, que puedes usar para crear elementos de interfaz en tus aplicaciones y mostrar las rachas a los usuarios.
 
 ### Respuesta del evento de métrica {#metric-event-response}
 
@@ -297,6 +297,21 @@ Usa estos datos para mostrar el historial de rachas de un usuario en tu aplicaci
     src="../../assets/features/streaks/displaying_streaks.png"
   />
 </Frame>
+
+### API de racha más larga {#longest-streak-api}
+
+Para mostrar a un usuario su mejor marca personal, usa la [API de racha más larga](/es/api-reference/endpoints/users/get-a-users-longest-streak). Devuelve la racha más larga del usuario con tu [frecuencia de racha](#streak-frequency) actual.
+
+```json Response
+{
+  "length": 45,
+  "frequency": "daily",
+  "started": "2026-02-01",
+  "periodStart": "2026-03-17",
+  "periodEnd": "2026-03-17",
+  "extended": "2026-03-17T14:30:00Z"
+}
+```
 
 ### Listar las rachas de varios usuarios {#list-multiple-users-streaks}
 

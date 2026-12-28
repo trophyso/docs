@@ -40,6 +40,8 @@ Use informal **tú** throughout.
 | Milestone(s) | Hito(s) | The product feature |
 | Achievement(s) | Logro(s) | Only where English still says "achievement" (API objects, webhook titles, data-sync tables) |
 | Streak(s) | Racha(s) | |
+| Longest streak | Racha más larga | |
+| Personal best | Mejor marca personal | |
 | Streak freeze(s) | Congelación / congelaciones de racha | |
 | Streak pause(s) | Pausa(s) de racha | |
 | Points | Puntos | |

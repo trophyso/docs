@@ -200,11 +200,11 @@ You can also use the [reset streaks admin API](/admin-api/endpoints/streaks/rese
 
 If you reset a user's streak by mistake, you can bring it back by [restoring the user's streak](#restoring-a-users-streak).
 
-When a streak has been reset, the matching period in the `streakHistory` field of the [user streaks API](/api-reference/endpoints/users/get-a-users-streak) includes a `resetAt` timestamp showing when the reset happened.
+When a streak has been reset, the matching period in the `streakHistory` field of the [user streaks API](/api-reference/endpoints/users/get-a-users-streak) includes a `resetAt` timestamp showing when the reset happened. The reset period also no longer counts toward the user's [longest streak](#longest-streak-api).
 
 ## Displaying streaks {#displaying-streaks}
 
-Trophy exposes streak data in two ways, which can be used to build UI elements within your applications and display streaks to users.
+Trophy exposes streak data in several ways, which can be used to build UI elements within your applications and display streaks to users.
 
 ### Metric event response {#metric-event-response}
 
@@ -298,6 +298,21 @@ Use this data to display a user's streak history within your application.
     src="../assets/features/streaks/displaying_streaks.png"
   />
 </Frame>
+
+### Longest streak API {#longest-streak-api}
+
+To show a user their personal best, use the [longest streak API](/api-reference/endpoints/users/get-a-users-longest-streak). It returns the user's longest streak at your current [streak frequency](#streak-frequency).
+
+```json Response
+{
+  "length": 45,
+  "frequency": "daily",
+  "started": "2026-02-01",
+  "periodStart": "2026-03-17",
+  "periodEnd": "2026-03-17",
+  "extended": "2026-03-17T14:30:00Z"
+}
+```
 
 ### List multiple user's streaks {#list-multiple-users-streaks}
 
