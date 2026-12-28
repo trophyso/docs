@@ -40,6 +40,8 @@ Use informal **tú** throughout.
 | Milestone(s) | Hito(s) | The product feature |
 | Achievement(s) | Logro(s) | Only where English still says "achievement" (API objects, webhook titles, data-sync tables) |
 | Streak(s) | Racha(s) | |
+| Longest streak | Racha más larga | |
+| Personal best | Mejor marca personal | |
 | Streak freeze(s) | Congelación / congelaciones de racha | |
 | Streak pause(s) | Pausa(s) de racha | |
 | Points | Puntos | |
@@ -64,11 +66,16 @@ Use informal **tú** throughout.
 | Billing URL | URL de facturación | Quote the UI label **Billing URL** |
 | Currency | Moneda | |
 | Lifetime (plan, purchase) | De por vida | |
+| Usual price | Precio habitual | A plan's price, which subscriptions default to; quote the UI label **Usual price** |
+| Integration(s) | Integración / integraciones | Stripe and RevenueCat, on the **Integrations** page |
+| Customer (Stripe, RevenueCat) | Cliente | A payment provider's customer, not a tenant; name the provider where it could be read as one |
+| Restricted key | Clave restringida | Stripe's term; quote the UI label **Restricted key** |
 | Guardrails | Salvaguardas | |
 | Rollout | Despliegue | |
 | User preferences | Preferencias de usuario | |
 | Metric(s) | Métrica(s) | |
 | Metric baseline(s) | Valor(es) base de métrica | A user's pre-Trophy total for a metric |
+| Event attribute value | Valor de atributo de evento | For example "valores base por valor de atributo de evento" |
 | Event(s) | Evento(s) | |
 | User attributes | Atributos de usuario | |
 | Brand kit | Kit de marca | In prose; quote the UI label in English |

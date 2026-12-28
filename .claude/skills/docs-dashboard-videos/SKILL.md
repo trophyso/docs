@@ -171,7 +171,7 @@ Read that output, then write the flow. To see what the **old** video showed, run
 - **Hidden duplicates:** many labels exist twice (a hidden mobile copy), so always use `:visible`, `>> visible=true` or role selectors. Plain `text=` can match the hidden copy and time out.
 
 **Display and data**
-- **Hover tooltips**, like "Enter all required fields…" on a disabled button, linger while saving. `run.click` parks the real mouse in a corner after each click. The drawn cursor is unaffected.
+- **Hover tooltips**, like "Enter all required fields…" on a disabled button, linger while saving. `run.click` parks the real mouse in a corner after each click. The drawn cursor is unaffected. If the click navigates, the mouse can't be parked in time, so the init script hides that tooltip too.
 - **Tidy:** handled by `capture.mjs`'s init script, which re-applies on every re-render:
   - hides the staging-only `org_…` ID badge
   - hides the tenant selector (the test org's tenants use real company names and logos)

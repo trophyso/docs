@@ -1,0 +1,41 @@
+<CodeGroup>
+```bash cURL
+curl --request GET \
+  --url https://api.trophy.so/v1/users/{id}/personal-bests/streak \
+  --header 'X-API-KEY: <api-key>'
+```
+
+```typescript Node
+trophy.users.personalBests.streak("user-id");
+```
+
+```python Python
+client.users.personal_bests.streak(id="user-id")
+```
+
+```php PHP
+$trophy->users->personalBests->streak("user-id");
+```
+
+```java Java
+PersonalBestStreakResponse response = client.users().personalBests().streak("user-id");
+```
+
+```go Go
+response, err := client.Users.PersonalBests.Streak(
+    context.TODO(),
+    "user-id",
+)
+```
+
+```csharp C#
+await trophy.Users.PersonalBests.StreakAsync("user-id");
+```
+
+```ruby Ruby
+result = client.users.personal_bests.streak(
+  :id => 'user-id'
+)
+```
+
+</CodeGroup>

@@ -180,6 +180,10 @@ Para crear un nuevo activador de puntos, ve al sistema de puntos para el que qui
 </Step>
 </Steps>
 
+## Establecer totales de puntos {#setting-points-totals}
+
+Si tus usuarios ganaron puntos antes de que integraras Trophy, o hay que corregir el total de un usuario, puedes establecer su total en un sistema de puntos con el endpoint de la Admin API [Establecer totales de puntos](/es/admin-api/endpoints/points/set-points-totals), hasta 100 por solicitud. Cada total identifica a su usuario en línea con un objeto `user`, igual que al registrar un evento: Trophy crea cualquier usuario que aún no conozca y actualiza los datos que envíes de los que ya conoce.
+
 ## Cómo equilibrar los Puntos {#balancing-points}
 
 Para que un sistema de puntos sea eficaz, es necesario encontrar el ritmo óptimo al que los usuarios ganan puntos. Si es demasiado rápido, los usuarios sufrirán fatiga de puntos y estos perderán todo su valor. Si es demasiado lento, los usuarios pueden aburrirse y abandonar el producto.

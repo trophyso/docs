@@ -2,13 +2,13 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Trophy",
-    "version": "1.33.0"
+    "version": "1.41.0"
   },
   "x-fern-global-headers": [
     {
       "header": "X-SDK-VERSION",
       "name": "sdkVersion",
-      "x-fern-default": "1.33.0"
+      "x-fern-default": "1.41.0"
     }
   ],
   "paths": {
@@ -3489,6 +3489,17 @@
                         },
                         "metricId": "d01dcbcb-d51e-4c12-b054-dc811dcdc623",
                         "value": 1200
+                      },
+                      {
+                        "user": {
+                          "id": "user-456"
+                        },
+                        "metricId": "d01dcbcb-d51e-4c12-b054-dc811dcdc623",
+                        "eventAttribute": {
+                          "attributeId": "4f1c2a9e-7b3d-4e9a-9c51-0d2e5f7b8c34",
+                          "attributeValue": "web"
+                        },
+                        "value": 800
                       }
                     ]
                   }
@@ -3537,6 +3548,7 @@
                         {
                           "userId": "user-123",
                           "metricId": "d01dcbcb-d51e-4c12-b054-dc811dcdc623",
+                          "eventAttribute": null,
                           "value": 48000,
                           "total": 48750,
                           "completedAchievementIds": [
@@ -3546,8 +3558,20 @@
                         {
                           "userId": "user-456",
                           "metricId": "d01dcbcb-d51e-4c12-b054-dc811dcdc623",
+                          "eventAttribute": null,
                           "value": 1200,
                           "total": 1200,
+                          "completedAchievementIds": []
+                        },
+                        {
+                          "userId": "user-456",
+                          "metricId": "d01dcbcb-d51e-4c12-b054-dc811dcdc623",
+                          "eventAttribute": {
+                            "attributeId": "4f1c2a9e-7b3d-4e9a-9c51-0d2e5f7b8c34",
+                            "attributeValue": "web"
+                          },
+                          "value": 800,
+                          "total": 800,
                           "completedAchievementIds": []
                         }
                       ],
@@ -5259,7 +5283,7 @@
         ]
       },
       "delete": {
-        "description": "Delete subscriptions by ID.",
+        "description": "Delete subscriptions by ID. Subscriptions from Stripe or RevenueCat are read-only, so each of their IDs is returned as an issue.",
         "operationId": "admin_subscriptions_delete",
         "x-fern-server-name": "admin",
         "x-fern-sdk-group-name": [
@@ -8038,6 +8062,164 @@
           }
         },
         "summary": "Get a points trigger by ID",
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ]
+      }
+    },
+    "/points/totals": {
+      "servers": [
+        {
+          "url": "https://admin.trophy.so/v1",
+          "description": "Admin API"
+        }
+      ],
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/TenantId"
+        }
+      ],
+      "post": {
+        "description": "Set users' totals in points systems.",
+        "operationId": "admin_points_totals_set",
+        "x-fern-server-name": "admin",
+        "x-fern-sdk-group-name": [
+          "admin",
+          "points"
+        ],
+        "x-fern-sdk-method-name": "setTotals",
+        "tags": [
+          "Admin"
+        ],
+        "x-codeSamples": [
+          {
+            "lang": "javascript",
+            "source": "import { TrophyApiClient } from '@trophyso/node';\n\nconst trophy = new TrophyApiClient({\n  apiKey: 'YOUR_API_KEY'\n});\n\nconst response = await trophy.admin.points.setTotals({\n  totals: [\n    {\n      user: {\n        id: 'user-123',\n        email: 'user@example.com',\n        tz: 'Europe/London'\n      },\n      systemId: '0040fe51-6bce-4b44-b0ad-bddc4e123534',\n      total: 1200\n    }\n  ]\n});\n"
+          },
+          {
+            "lang": "python",
+            "source": "from trophy import TrophyApi\n\nclient = TrophyApi(api_key='YOUR_API_KEY')\n\nresponse = client.admin.points.set_totals(\n  totals=[\n    {\n      \"user\": {\n        \"id\": \"user-123\",\n        \"email\": \"user@example.com\",\n        \"tz\": \"Europe/London\"\n      },\n      \"systemId\": \"0040fe51-6bce-4b44-b0ad-bddc4e123534\",\n      \"total\": 1200\n    }\n  ]\n)\n"
+          },
+          {
+            "lang": "go",
+            "source": "import (\n  \"context\"\n\n  api \"github.com/trophyso/trophy-go\"\n  trophyclient \"github.com/trophyso/trophy-go/client\"\n  \"github.com/trophyso/trophy-go/option\"\n)\n\nclient := trophyclient.NewClient(\n  option.WithApiKey(\"YOUR_API_KEY\"),\n)\n\nresponse, err := client.Admin.Points.SetTotals(\n  context.TODO(),\n  &api.SetPointsTotalsRequest{\n    Totals: []*api.SetPointsTotalsRequestTotalsItem{\n      {\n        User:     &api.AdminUpsertedUser{Id: \"user-123\"},\n        SystemId: \"0040fe51-6bce-4b44-b0ad-bddc4e123534\",\n        Total:    1200,\n      },\n    },\n  },\n)\n"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetPointsTotalsRequest"
+              },
+              "examples": {
+                "Set totals": {
+                  "value": {
+                    "totals": [
+                      {
+                        "user": {
+                          "id": "user-123",
+                          "email": "user@example.com",
+                          "tz": "Europe/London"
+                        },
+                        "systemId": "0040fe51-6bce-4b44-b0ad-bddc4e123534",
+                        "total": 1200
+                      },
+                      {
+                        "user": {
+                          "id": "user-456"
+                        },
+                        "systemId": "0040fe51-6bce-4b44-b0ad-bddc4e123534",
+                        "total": 300
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation (no totals set)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SetPointsTotalsResponse"
+                },
+                "examples": {
+                  "All errors": {
+                    "value": {
+                      "totals": [],
+                      "issues": [
+                        {
+                          "userId": "user-123",
+                          "systemId": "00000000-0000-0000-0000-000000000000",
+                          "severity": "error",
+                          "message": "Points system does not exist"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Created (at least one total set)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SetPointsTotalsResponse"
+                },
+                "examples": {
+                  "Success": {
+                    "value": {
+                      "totals": [
+                        {
+                          "userId": "user-123",
+                          "systemId": "0040fe51-6bce-4b44-b0ad-bddc4e123534",
+                          "total": 1200,
+                          "added": 1150
+                        },
+                        {
+                          "userId": "user-456",
+                          "systemId": "0040fe51-6bce-4b44-b0ad-bddc4e123534",
+                          "total": 300,
+                          "added": -20
+                        }
+                      ],
+                      "issues": []
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessible Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminErrorBody"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Set points totals for multiple users",
         "security": [
           {
             "ApiKeyAuth": []
@@ -11076,10 +11258,14 @@
                   "description": "The UUID of the metric.",
                   "example": "d01dcbcb-d51e-4c12-b054-dc811dcdc623"
                 },
+                "eventAttribute": {
+                  "$ref": "#/components/schemas/MetricBaselineEventAttribute",
+                  "description": "An event attribute value. The baseline is then the user's pre-Trophy total for events with that value, and counts toward achievements filtered on it. Without it, the baseline is the user's total for the metric. Set both to count toward both."
+                },
                 "value": {
                   "type": "number",
                   "minimum": 0,
-                  "description": "The user's pre-Trophy total for this metric. Replaces any existing baseline.",
+                  "description": "The user's pre-Trophy total for this metric, or for the event attribute value. Replaces any existing baseline for the same metric and event attribute value.",
                   "example": 48000
                 }
               },
@@ -11143,14 +11329,25 @@
             "description": "The UUID of the metric.",
             "example": "d01dcbcb-d51e-4c12-b054-dc811dcdc623"
           },
+          "eventAttribute": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/MetricBaselineEventAttribute"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The event attribute value the baseline is for, or null for the metric's baseline."
+          },
           "value": {
             "type": "number",
-            "description": "The baseline value set for this metric.",
+            "description": "The baseline value set.",
             "example": 48000
           },
           "total": {
             "type": "number",
-            "description": "The user's lifetime total for this metric, including the baseline.",
+            "description": "The user's lifetime total for this metric, or for the event attribute value, including the baseline.",
             "example": 48750
           },
           "completedAchievementIds": {
@@ -11164,9 +11361,136 @@
         "required": [
           "userId",
           "metricId",
+          "eventAttribute",
           "value",
           "total",
           "completedAchievementIds"
+        ]
+      },
+      "MetricBaselineEventAttribute": {
+        "title": "MetricBaselineEventAttribute",
+        "type": "object",
+        "description": "An event attribute value a metric baseline is for.",
+        "properties": {
+          "attributeId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The UUID of an active event attribute.",
+            "example": "4f1c2a9e-7b3d-4e9a-9c51-0d2e5f7b8c34"
+          },
+          "attributeValue": {
+            "type": "string",
+            "description": "The attribute value.",
+            "example": "web"
+          }
+        },
+        "required": [
+          "attributeId",
+          "attributeValue"
+        ]
+      },
+      "SetPointsTotalsRequest": {
+        "title": "SetPointsTotalsRequest",
+        "type": "object",
+        "description": "Request body for setting points totals.",
+        "properties": {
+          "totals": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "user": {
+                  "$ref": "#/components/schemas/AdminUpsertedUser",
+                  "description": "The user to set the total for."
+                },
+                "systemId": {
+                  "type": "string",
+                  "description": "The UUID of the points system.",
+                  "example": "0040fe51-6bce-4b44-b0ad-bddc4e123534"
+                },
+                "total": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "The user's total in the points system. Replaces their current total.",
+                  "example": 1200
+                }
+              },
+              "required": [
+                "user",
+                "systemId",
+                "total"
+              ]
+            },
+            "description": "Totals to set. Maximum 100 per request.",
+            "maxItems": 100,
+            "minItems": 1
+          },
+          "notify": {
+            "type": "boolean",
+            "description": "Send points webhooks for the changes. Defaults to false.",
+            "example": false
+          }
+        },
+        "required": [
+          "totals"
+        ]
+      },
+      "SetPointsTotalsResponse": {
+        "title": "SetPointsTotalsResponse",
+        "type": "object",
+        "description": "Response containing the totals set and any issues encountered.",
+        "properties": {
+          "totals": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PointsTotal"
+            },
+            "description": "The totals that were set."
+          },
+          "issues": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminIssue"
+            },
+            "description": "Any issues encountered while setting totals."
+          }
+        },
+        "required": [
+          "totals",
+          "issues"
+        ]
+      },
+      "PointsTotal": {
+        "title": "PointsTotal",
+        "type": "object",
+        "description": "A user's points total.",
+        "properties": {
+          "userId": {
+            "type": "string",
+            "description": "The ID of the user in your database.",
+            "example": "user-123"
+          },
+          "systemId": {
+            "type": "string",
+            "description": "The UUID of the points system.",
+            "example": "0040fe51-6bce-4b44-b0ad-bddc4e123534"
+          },
+          "total": {
+            "type": "integer",
+            "description": "The user's total in the points system.",
+            "example": 1200
+          },
+          "added": {
+            "type": "integer",
+            "description": "The points added to reach the total. Negative if the total went down.",
+            "example": 1150
+          }
+        },
+        "required": [
+          "userId",
+          "systemId",
+          "total",
+          "added"
         ]
       },
       "CreateStreakFreezesRequest": {
@@ -13065,7 +13389,7 @@
               "null"
             ],
             "minimum": 0,
-            "description": "The price per billing period, or the one-time price of a lifetime plan.",
+            "description": "The plan's usual price per billing period, or its one-time price when it has no interval.",
             "example": 10
           },
           "interval": {
@@ -13077,7 +13401,7 @@
                 "type": "null"
               }
             ],
-            "description": "How often the plan renews. Leave out, or set to `null`, for a lifetime plan.",
+            "description": "How often the usual price renews. Leave out, or set to `null`, when it's one-time.",
             "example": "month"
           },
           "intervalCount": {
@@ -13087,7 +13411,7 @@
             ],
             "minimum": 1,
             "maximum": 100,
-            "description": "How many intervals make one billing period, like 3 with `interval: month` for a quarterly plan. Defaults to 1. Needs an `interval`.",
+            "description": "How many intervals make the usual price's billing period, like 3 with `interval: month` for a quarterly price. Defaults to 1. Needs an `interval`.",
             "example": 1
           },
           "worth": {
@@ -13117,7 +13441,7 @@
       "AdminPlan": {
         "title": "AdminPlan",
         "type": "object",
-        "description": "A plan. Amounts are in your settings' `currency`.",
+        "description": "A plan: a tier users pay for, like Pro, whatever their billing period. Its price and interval are its usual price, which subscriptions default to; each subscription keeps its own. Amounts are in your settings' `currency`.",
         "properties": {
           "id": {
             "type": "string",
@@ -13137,7 +13461,7 @@
               "number",
               "null"
             ],
-            "description": "The price per billing period, or the one-time price of a lifetime plan."
+            "description": "The plan's usual price per billing period, or its one-time price when it has no interval."
           },
           "interval": {
             "oneOf": [
@@ -13148,14 +13472,14 @@
                 "type": "null"
               }
             ],
-            "description": "How often the plan renews; `null` for a lifetime plan."
+            "description": "How often the usual price renews; `null` when it's one-time."
           },
           "intervalCount": {
             "type": [
               "integer",
               "null"
             ],
-            "description": "How many intervals make one billing period; `null` for a lifetime plan."
+            "description": "How many intervals make the usual price's billing period; `null` when it's one-time."
           },
           "worth": {
             "type": "number",
@@ -13232,7 +13556,7 @@
             "minLength": 1,
             "maxLength": 200,
             "description": "The new name.",
-            "example": "Pro (annual)"
+            "example": "Pro Plus"
           },
           "price": {
             "type": [
@@ -13252,7 +13576,7 @@
                 "type": "null"
               }
             ],
-            "description": "The new interval, which resets `intervalCount` to 1 unless you send one. `null` makes the plan lifetime.",
+            "description": "The new interval, which resets `intervalCount` to 1 unless you send one. `null` makes the usual price one-time.",
             "example": "year"
           },
           "intervalCount": {
@@ -13373,13 +13697,23 @@
           },
           "key": {
             "type": "string",
-            "description": "The subscription's key, unique per user.",
+            "description": "The subscription's key, unique per user and source. A Stripe subscription's is its ID, and a Stripe one-time purchase's is its Checkout Session ID. A RevenueCat subscription's or one-time purchase's is its ID.",
             "example": "sub_1QxYz"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "api",
+              "stripe",
+              "revenuecat"
+            ],
+            "description": "Where the subscription comes from. Only `api` subscriptions can be written and deleted through the Admin API; those from Stripe or RevenueCat are read-only.",
+            "example": "api"
           },
           "plan": {
             "type": "string",
             "nullable": true,
-            "description": "The plan's key, or `null` if the plan was deleted.",
+            "description": "The plan's key, or `null` if the plan was deleted, or the subscription's product grants no plan.",
             "example": "pro"
           },
           "product": {
@@ -13466,6 +13800,7 @@
           "id",
           "userId",
           "key",
+          "source",
           "plan",
           "product",
           "status",
@@ -15501,6 +15836,15 @@
             "type": "string",
             "description": "The ID of the metric the issue relates to, when applicable.",
             "example": "d01dcbcb-d51e-4c12-b054-dc811dcdc623"
+          },
+          "eventAttribute": {
+            "$ref": "#/components/schemas/MetricBaselineEventAttribute",
+            "description": "The event attribute value of the metric baseline the issue relates to, when applicable."
+          },
+          "systemId": {
+            "type": "string",
+            "description": "The ID of the points system the issue relates to, when applicable.",
+            "example": "0040fe51-6bce-4b44-b0ad-bddc4e123534"
           },
           "index": {
             "type": "integer",

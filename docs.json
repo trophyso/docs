@@ -221,6 +221,7 @@
                   "api-reference/endpoints/users/get-a-single-metric-event-summary-for-a-user",
                   "api-reference/endpoints/users/get-a-users-completed-achievements",
                   "api-reference/endpoints/users/get-a-users-streak",
+                  "api-reference/endpoints/users/get-a-users-longest-streak",
                   "api-reference/endpoints/users/get-a-users-points",
                   "api-reference/endpoints/users/get-a-users-points-boosts",
                   "api-reference/endpoints/users/get-a-users-points-summary",
@@ -341,7 +342,8 @@
                   "admin-api/endpoints/points/get-a-boost",
                   "admin-api/endpoints/points/update-boosts",
                   "admin-api/endpoints/points/create-boosts",
-                  "admin-api/endpoints/points/delete-boosts"
+                  "admin-api/endpoints/points/delete-boosts",
+                  "admin-api/endpoints/points/set-points-totals"
                 ]
               },
               {
@@ -687,6 +689,7 @@
                   "es/api-reference/endpoints/users/get-a-single-metric-event-summary-for-a-user",
                   "es/api-reference/endpoints/users/get-a-users-completed-achievements",
                   "es/api-reference/endpoints/users/get-a-users-streak",
+                  "es/api-reference/endpoints/users/get-a-users-longest-streak",
                   "es/api-reference/endpoints/users/get-a-users-points",
                   "es/api-reference/endpoints/users/get-a-users-points-boosts",
                   "es/api-reference/endpoints/users/get-a-users-points-summary",
@@ -807,7 +810,8 @@
                   "es/admin-api/endpoints/points/get-a-boost",
                   "es/admin-api/endpoints/points/update-boosts",
                   "es/admin-api/endpoints/points/create-boosts",
-                  "es/admin-api/endpoints/points/delete-boosts"
+                  "es/admin-api/endpoints/points/delete-boosts",
+                  "es/admin-api/endpoints/points/set-points-totals"
                 ]
               },
               {
