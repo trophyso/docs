@@ -2,13 +2,13 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Trophy",
-    "version": "1.39.0"
+    "version": "1.41.0"
   },
   "x-fern-global-headers": [
     {
       "header": "X-SDK-VERSION",
       "name": "sdkVersion",
-      "x-fern-default": "1.39.0"
+      "x-fern-default": "1.41.0"
     }
   ],
   "paths": {
@@ -3781,6 +3781,128 @@
           }
         },
         "summary": "Get a user's streak status",
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ]
+      }
+    },
+    "/users/{id}/personal-bests/streak": {
+      "servers": [
+        {
+          "url": "https://api.trophy.so/v1",
+          "description": "Application API"
+        }
+      ],
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/TenantId"
+        }
+      ],
+      "get": {
+        "description": "Get a user's longest streak.",
+        "operationId": "users_personal_bests_streak",
+        "x-fern-server-name": "api",
+        "x-fern-sdk-group-name": [
+          "users",
+          "personalBests"
+        ],
+        "x-fern-sdk-method-name": "streak",
+        "tags": [
+          "Users"
+        ],
+        "x-codeSamples": [
+          {
+            "lang": "javascript",
+            "source": "import { TrophyApiClient } from '@trophyso/node';\n\nconst trophy = new TrophyApiClient({\n  apiKey: 'YOUR_API_KEY'\n});\n\nconst response = await trophy.users.personalBests.streak(\"user-id\");\n"
+          },
+          {
+            "lang": "python",
+            "source": "from trophy import TrophyApi\n\nclient = TrophyApi(api_key='YOUR_API_KEY')\n\nresponse = client.users.personal_bests.streak(id=\"user-id\")\n"
+          },
+          {
+            "lang": "go",
+            "source": "import (\n  \"context\"\n\n  trophyclient \"github.com/trophyso/trophy-go/client\"\n  \"github.com/trophyso/trophy-go/option\"\n)\n\nclient := trophyclient.NewClient(\n  option.WithApiKey(\"YOUR_API_KEY\"),\n)\n\nresponse, err := client.Users.PersonalBests.Streak(\n  context.TODO(),\n  \"user-id\",\n)\n"
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "ID of the user.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "userId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PersonalBestStreakResponse"
+                },
+                "examples": {
+                  "Successful operation": {
+                    "value": {
+                      "length": 45,
+                      "frequency": "daily",
+                      "started": "2026-02-01",
+                      "periodStart": "2026-03-17",
+                      "periodEnd": "2026-03-17",
+                      "extended": "2026-03-17T14:30:00Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "An application user's key, for a user other than its own",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessible Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Get a user's longest streak",
         "security": [
           {
             "ApiKeyAuth": []
@@ -7601,6 +7723,61 @@
               "pauses"
             ]
           }
+        ]
+      },
+      "PersonalBestStreakResponse": {
+        "title": "Personal Best Streak Response",
+        "type": "object",
+        "description": "The user's longest streak.",
+        "properties": {
+          "length": {
+            "type": "integer",
+            "description": "The length of the streak. 0 if the user has never had one."
+          },
+          "frequency": {
+            "$ref": "#/components/schemas/StreakFrequency",
+            "description": "The frequency of the streak."
+          },
+          "started": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date",
+            "description": "The start date of the first period of the streak."
+          },
+          "periodStart": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date",
+            "description": "The start date of the period the streak reached its length in."
+          },
+          "periodEnd": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date",
+            "description": "The end date of the period the streak reached its length in."
+          },
+          "extended": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "description": "The timestamp the streak reached its length. Null for periods before 2025-11-25."
+          }
+        },
+        "required": [
+          "length",
+          "frequency",
+          "started",
+          "periodStart",
+          "periodEnd",
+          "extended"
         ]
       },
       "PointsTrigger": {
