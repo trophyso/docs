@@ -2,13 +2,13 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Trophy",
-    "version": "1.38.0"
+    "version": "1.39.0"
   },
   "x-fern-global-headers": [
     {
       "header": "X-SDK-VERSION",
       "name": "sdkVersion",
-      "x-fern-default": "1.38.0"
+      "x-fern-default": "1.39.0"
     }
   ],
   "paths": {
@@ -2139,6 +2139,16 @@
               "format": "date"
             },
             "example": "2024-01-31"
+          },
+          {
+            "name": "eventAttributes",
+            "in": "query",
+            "description": "Optional event attribute key and value to filter the events by, separated by a colon. For example, `source:mobile`. Only one event attribute is supported.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "source:mobile"
           }
         ],
         "responses": {
@@ -2356,6 +2366,7 @@
                         "key": "novice-writer",
                         "metricId": "d01dcbcb-d51e-4c12-b054-dc811dcdc619",
                         "metricValue": 500,
+                        "currentMetricValue": 750,
                         "metricName": "words written",
                         "name": "Novice Writer",
                         "achievedAt": "2021-02-01T00:00:00Z",
@@ -8617,6 +8628,11 @@
                 ],
                 "format": "date-time",
                 "description": "The date and time the achievement was completed, in ISO 8601 format. Null if the achievement has not been completed."
+              },
+              "currentMetricValue": {
+                "type": "number",
+                "format": "double",
+                "description": "The user's current total for the metric, counting only events that match `eventAttributes` (only applicable if trigger = 'metric')"
               }
             },
             "required": [

@@ -346,6 +346,8 @@ Si, en cambio, estás creando elementos de interfaz específicos de cada usuario
   añadiendo el parámetro de consulta `includeIncomplete=true`.
 </Tip>
 
+Para mostrar el progreso hacia un hito de métrica, usa su `currentMetricValue`: el total actual del usuario en la métrica, junto al `metricValue` que lo desbloquea. En un hito con filtros de atributos de evento, solo cuenta los eventos que coinciden con todos ellos, y los [valores base](/es/data-sources/metrics#metric-baselines) cuentan igual que para completarlo. No tiene tope, así que puede superar `metricValue`, incluso en hitos que el usuario ya completó. Los demás tipos de hito no lo devuelven.
+
 <Frame>
   <img
     height="200"

@@ -347,6 +347,8 @@ If instead you're building user-specific UI elements, then use the [user achieve
   the query parameter `includeIncomplete=true`.
 </Tip>
 
+To show progress toward a metric milestone, use its `currentMetricValue`: the user's current total for the metric, alongside the `metricValue` that unlocks it. For a milestone with event attribute filters, it counts only the events that match all of them, and [baselines](/data-sources/metrics#metric-baselines) count as they do toward completing it. It isn't capped, so it can be higher than `metricValue`, including on milestones the user has already completed. Other milestone types don't return it.
+
 <Frame>
   <img
     height="200"
