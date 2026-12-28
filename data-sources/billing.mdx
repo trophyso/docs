@@ -1,9 +1,9 @@
 ---
 title: Billing
 description: Learn how to tell Trophy about the plans you sell and what each user subscribes to, so agentic messaging can work towards converting users to your plans.
-og:description: Tell Trophy about the plans you sell, what each one unlocks,
-  and which of them each user subscribes to or trials. Agents use them to work
-  towards your conversion objectives.
+og:description: Tell Trophy about the plans you sell, their entitlements, and
+  which plans each user subscribes to or trials. Agents use them to work towards
+  your conversion objectives.
 icon: credit-card
 ---
 
@@ -14,7 +14,7 @@ import AdminSetSubscriptionsRequestBlock from "../snippets/admin-set-subscriptio
 Billing tells Trophy what each user pays for. There are three parts:
 
 - **Plans** are what you sell, like Pro and Team. You set them up once, on the [Billing](https://app.trophy.so/billing) page or through the [Admin API](/admin-api/endpoints/plans/list-plans).
-- **Entitlements** are what your plans unlock, like unlimited exports or offline mode. You set them up alongside your plans, on the [Billing](https://app.trophy.so/billing) page or through the [Admin API](/admin-api/endpoints/entitlements/list-entitlements).
+- **Entitlements** are what your plans unlock, like unlimited energy or offline mode. You set them up alongside your plans, on the [Billing](https://app.trophy.so/billing) page or through the [Admin API](/admin-api/endpoints/entitlements/list-entitlements).
 - **Subscriptions** are the plans each user pays for or trials. [Connect Stripe or RevenueCat](#syncing-subscriptions) to keep them in sync, or set them through the [Admin API](/admin-api/endpoints/subscriptions/set-subscriptions).
 
 [Agentic messaging](/agentic-messaging/overview) uses subscriptions to work towards your [conversion objectives](/agentic-messaging/objectives#types-of-objectives): it knows which users already pay for a plan, which are trialing one, and which to work towards converting, and it uses entitlements to tell users what your plans get them.
@@ -72,9 +72,8 @@ A plan is something you sell. Add your plans on the [Billing](https://app.trophy
 </ParamField>
 
 <ParamField path="entitlementIds" type="string[]">
-  The IDs of the [entitlements](#entitlements) the plan unlocks. When you
-  update a plan, leave it out to keep the plan's entitlements, or pass `[]` to
-  remove them all.
+  The IDs of the plan's [entitlements](#entitlements). When you update a plan,
+  leave it out to keep the plan's entitlements, or pass `[]` to remove them all.
 </ParamField>
 
 A plan's worth is what agents work towards when they try to convert a user to it, so a more valuable plan counts for more.
@@ -83,7 +82,7 @@ When you delete a plan, its key is free to use for a new plan, and its subscript
 
 ## Entitlements {#entitlements}
 
-An entitlement is a feature or benefit that a plan unlocks, like unlimited exports, offline mode or priority support. A plan can unlock several entitlements, and several plans can unlock the same one. Agents use them to tell users what a plan gets them, like what they'd keep by staying on it.
+An entitlement is a feature or benefit that a plan unlocks, like unlimited energy, offline mode or no ads. A plan can unlock several entitlements, and several plans can unlock the same one. Agents use them to tell users what a plan gets them, like what they'd keep by staying on it.
 
 Add your entitlements on the [Billing](https://app.trophy.so/billing) page, which also shows how many plans include each one, or with the [create entitlements](/admin-api/endpoints/entitlements/create-entitlements) endpoint. Then attach them to your plans, with the **Entitlements** field of each plan or with `entitlementIds` in the [create plans](/admin-api/endpoints/plans/create-plans) and [update plans](/admin-api/endpoints/plans/update-plans) endpoints.
 
@@ -94,12 +93,12 @@ Add your entitlements on the [Billing](https://app.trophy.so/billing) page, whic
 </ParamField>
 
 <ParamField path="name" type="string" required={true}>
-  The entitlement's name, like "Unlimited exports". Up to 200 characters.
+  The entitlement's name, like "Unlimited energy". Up to 200 characters.
 </ParamField>
 
 <ParamField path="description" type="string">
-  What the entitlement unlocks, like "Export reports to CSV and PDF without
-  monthly limits." Up to 500 characters.
+  What the entitlement unlocks, like "Keep playing without waiting for
+  your energy to refill." Up to 500 characters.
 </ParamField>
 
 Deleting an entitlement removes it from every plan that unlocks it, and its key is free to use for a new entitlement. Entitlements are copied between [environments](/platform/environments) like plans, and a copied plan keeps its entitlements.
@@ -290,29 +289,11 @@ Agents read each user's subscriptions to know where they are with your plans:
 - **Subscription messages**: agents can message users when their subscription changes, like a trial that's about to end or a failed payment. See [subscription messages](#subscription-messages).
 - **Offers**: messages that offer a plan aren't sent to users who already pay for or trial it, and a scheduled offer is cancelled if the user subscribes before it sends. Offers wait while the user is still [activating](/agentic-messaging/objectives#types-of-objectives).
 
-Agents also know all your plans and what each one unlocks, so any message can mention a plan or its entitlements. A message about a subscription or an offer of a plan can give the plan's price, say a trial is free and list what the plan unlocks, but it can't offer a discount. See [guardrails](/agentic-messaging/guardrails#content-guardrails).
+Agents also know all your plans and their entitlements, so any message can mention them. A message about a subscription or an offer of a plan can give the plan's price, say a trial is free and list the plan's entitlements, but it can't offer a discount. See [guardrails](/agentic-messaging/guardrails#content-guardrails).
 
 ### Subscription messages {#subscription-messages}
 
-Agents can send a message when a user's subscription changes:
-
-| Message              | When                                                                                                             |
-| -------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| Subscription started | The user started paying for a plan in the last 36 hours, or their trial converted to a paid subscription         |
-| Trial ending         | The user's trial ends in the next 3 days                                                                         |
-| Renewal turned off   | The user turned off renewal in the last 36 hours, and still has the plan                                         |
-| Subscription ending  | An `active` subscription that won't renew ends in the next 3 days                                                |
-| Billing issue        | A subscription is `past_due`, up to 14 days after its payment failed. At most once every 3 days                  |
-| Subscription expired | A subscription expired in the last 30 days, and the user doesn't pay for or trial that plan. At most once every 14 days |
-
-Agents learn about these changes from the history Trophy keeps when you [set subscriptions](#setting-subscriptions), so set each subscription whenever it changes. Agents value each message like any other and only send the ones worth sending:
-
-- Every message except **Subscription started** asks the user to subscribe, so agents only send it about a plan that counts towards a conversion objective that applies to the user. **Trial ending**, **Renewal turned off**, **Subscription ending** and **Billing issue** are for **Paid** conversion objectives, since a **Trial** objective no longer applies once the user trials or pays for its plan. **Subscription expired** works for both.
-- A trial that renews into a paid subscription gets a **Trial ending** message saying when it converts and what the user keeps. One that won't renew gets a message asking the user to keep the plan.
-- A subscription gets at most one of **Trial ending**, **Subscription ending**, **Billing issue** and **Renewal turned off** at a time, in that order.
-- On the last day of a trial or billing period, the message is sent about 6 hours before it ends, inside [quiet hours](/agentic-messaging/guardrails#quiet-hours).
-- A scheduled message is cancelled if the subscription changes before it sends, like a payment that succeeds or renewal turned back on.
-- Emails about a subscription can show a card with the plan's name and when its trial ends, it renews or it ends.
+Agents can message a user when their subscription starts, is about to end or expires, when their trial is about to end, when they turn off renewal, and when a payment fails. A scheduled message is cancelled if the subscription changes before it sends.
 
 Messages about a subscription link to your billing URL, where users manage their plan. Set it as **Billing URL** on the [Configure](https://app.trophy.so/agentic-messaging/configure) page under **Agentic messaging** in the Trophy dashboard. It must start with `https://`, and without one messages link to your [app URL](/context/brand-kit#branding).
 
