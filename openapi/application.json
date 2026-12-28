@@ -2,13 +2,13 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Trophy",
-    "version": "1.40.0"
+    "version": "1.41.0"
   },
   "x-fern-global-headers": [
     {
       "header": "X-SDK-VERSION",
       "name": "sdkVersion",
-      "x-fern-default": "1.40.0"
+      "x-fern-default": "1.41.0"
     }
   ],
   "paths": {
@@ -3804,21 +3804,26 @@
         "description": "Get a user's longest streak.",
         "operationId": "users_personal_bests_streak",
         "x-fern-server-name": "api",
+        "x-fern-sdk-group-name": [
+          "users",
+          "personalBests"
+        ],
+        "x-fern-sdk-method-name": "streak",
         "tags": [
           "Users"
         ],
         "x-codeSamples": [
           {
             "lang": "javascript",
-            "source": "import { TrophyApiClient } from '@trophyso/node';\n\nconst trophy = new TrophyApiClient({\n  apiKey: 'YOUR_API_KEY'\n});\n\nconst response = await trophy.users.personalBestsStreak(\"user-id\");\n"
+            "source": "import { TrophyApiClient } from '@trophyso/node';\n\nconst trophy = new TrophyApiClient({\n  apiKey: 'YOUR_API_KEY'\n});\n\nconst response = await trophy.users.personalBests.streak(\"user-id\");\n"
           },
           {
             "lang": "python",
-            "source": "from trophy import TrophyApi\n\nclient = TrophyApi(api_key='YOUR_API_KEY')\n\nresponse = client.users.personal_bests_streak(id=\"user-id\")\n"
+            "source": "from trophy import TrophyApi\n\nclient = TrophyApi(api_key='YOUR_API_KEY')\n\nresponse = client.users.personal_bests.streak(id=\"user-id\")\n"
           },
           {
             "lang": "go",
-            "source": "import (\n  \"context\"\n\n  trophyclient \"github.com/trophyso/trophy-go/client\"\n  \"github.com/trophyso/trophy-go/option\"\n)\n\nclient := trophyclient.NewClient(\n  option.WithApiKey(\"YOUR_API_KEY\"),\n)\n\nresponse, err := client.Users.PersonalBestsStreak(\n  context.TODO(),\n  \"user-id\",\n)\n"
+            "source": "import (\n  \"context\"\n\n  trophyclient \"github.com/trophyso/trophy-go/client\"\n  \"github.com/trophyso/trophy-go/option\"\n)\n\nclient := trophyclient.NewClient(\n  option.WithApiKey(\"YOUR_API_KEY\"),\n)\n\nresponse, err := client.Users.PersonalBests.Streak(\n  context.TODO(),\n  \"user-id\",\n)\n"
           }
         ],
         "parameters": [

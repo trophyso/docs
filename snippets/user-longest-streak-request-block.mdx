@@ -6,34 +6,34 @@ curl --request GET \
 ```
 
 ```typescript Node
-trophy.users.personalBestsStreak("user-id");
+trophy.users.personalBests.streak("user-id");
 ```
 
 ```python Python
-client.users.personal_bests_streak(id="user-id")
+client.users.personal_bests.streak(id="user-id")
 ```
 
 ```php PHP
-$trophy->users->personalBestsStreak("user-id");
+$trophy->users->personalBests->streak("user-id");
 ```
 
 ```java Java
-PersonalBestStreakResponse response = client.users().personalBestsStreak("user-id");
+PersonalBestStreakResponse response = client.users().personalBests().streak("user-id");
 ```
 
 ```go Go
-response, err := client.Users.PersonalBestsStreak(
+response, err := client.Users.PersonalBests.Streak(
     context.TODO(),
     "user-id",
 )
 ```
 
 ```csharp C#
-await trophy.Users.PersonalBestsStreakAsync("user-id");
+await trophy.Users.PersonalBests.StreakAsync("user-id");
 ```
 
 ```ruby Ruby
-result = client.users.personal_bests_streak(
+result = client.users.personal_bests.streak(
   :id => 'user-id'
 )
 ```
