@@ -7,6 +7,7 @@ icon: flame
 ---
 
 import MetricChangeResponseBlock from "../snippets/metric-change-response-block.mdx";
+import UserLongestStreakRequestBlock from "../snippets/user-longest-streak-request-block.mdx";
 
 ## What are streaks? {#what-are-streaks}
 
@@ -302,6 +303,8 @@ Use this data to display a user's streak history within your application.
 ### Longest streak API {#longest-streak-api}
 
 To show a user their personal best, use the [longest streak API](/api-reference/endpoints/users/get-a-users-longest-streak). It returns the user's longest streak at your current [streak frequency](#streak-frequency).
+
+<UserLongestStreakRequestBlock />
 
 ```json Response
 {
