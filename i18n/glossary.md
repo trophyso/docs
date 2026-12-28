@@ -60,6 +60,10 @@ Use informal **tú** throughout.
 | Activation window | Ventana de activación | |
 | Plan(s) | Plan(es) | The plans a customer sells |
 | Trial | Prueba | |
+| Entitlement(s) | Beneficio(s) | What a plan unlocks; quote the UI label **Entitlements** |
+| Conversion mode | Modo de conversión | Quote the UI labels **Paid** and **Trial** |
+| Subscription messages | Mensajes de suscripción | |
+| Billing URL | URL de facturación | Quote the UI label **Billing URL** |
 | Currency | Moneda | |
 | Lifetime (plan, purchase) | De por vida | |
 | Usual price | Precio habitual | A plan's price, which subscriptions default to; quote the UI label **Usual price** |
