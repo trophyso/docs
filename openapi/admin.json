@@ -2,13 +2,13 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Trophy",
-    "version": "1.42.1"
+    "version": "1.42.2"
   },
   "x-fern-global-headers": [
     {
       "header": "X-SDK-VERSION",
       "name": "sdkVersion",
-      "x-fern-default": "1.42.1"
+      "x-fern-default": "1.42.2"
     }
   ],
   "paths": {
@@ -8847,7 +8847,7 @@
           },
           {
             "lang": "python",
-            "source": "from trophy import TrophyApi\n\nclient = TrophyApi(api_key='YOUR_API_KEY')\n\nresponse = client.admin.streaks.freezes.create({\n  \"freezes\": [\n    {\"userId\": \"user-123\"},\n    {\"userId\": \"user-456\"}\n  ]\n})\n"
+            "source": "from trophy import TrophyApi\n\nclient = TrophyApi(api_key='YOUR_API_KEY')\n\nresponse = client.admin.streaks.freezes.create(\n  freezes=[\n    {\"user_id\": \"user-123\"},\n    {\"user_id\": \"user-456\"}\n  ]\n)\n"
           },
           {
             "lang": "go",
@@ -9021,7 +9021,7 @@
           },
           {
             "lang": "python",
-            "source": "from trophy import TrophyApi\n\nclient = TrophyApi(api_key='YOUR_API_KEY')\n\nresponse = client.admin.streaks.pauses.create({\n  \"pauses\": [\n    {\"userId\": \"user-123\", \"start\": \"2026-08-20\", \"end\": \"2026-08-27\"},\n    {\"userId\": \"user-456\", \"start\": \"2026-09-01\", \"end\": \"2026-09-07\"}\n  ]\n})\n"
+            "source": "from trophy import TrophyApi\n\nclient = TrophyApi(api_key='YOUR_API_KEY')\n\nresponse = client.admin.streaks.pauses.create(\n  pauses=[\n    {\"user_id\": \"user-123\", \"start\": \"2026-08-20\", \"end\": \"2026-08-27\"},\n    {\"user_id\": \"user-456\", \"start\": \"2026-09-01\", \"end\": \"2026-09-07\"}\n  ]\n)\n"
           },
           {
             "lang": "go",
@@ -9314,7 +9314,7 @@
           },
           {
             "lang": "python",
-            "source": "from trophy import TrophyApi\n\nclient = TrophyApi(api_key='YOUR_API_KEY')\n\nresponse = client.admin.streaks.restore({\n  \"users\": [{\"id\": \"user-123\"}, {\"id\": \"user-456\"}]\n})\n"
+            "source": "from trophy import TrophyApi\n\nclient = TrophyApi(api_key='YOUR_API_KEY')\n\nresponse = client.admin.streaks.restore(\n  users=[{\"id\": \"user-123\"}, {\"id\": \"user-456\"}]\n)\n"
           },
           {
             "lang": "go",
@@ -9493,7 +9493,7 @@
           },
           {
             "lang": "python",
-            "source": "from trophy import TrophyApi\n\nclient = TrophyApi(api_key='YOUR_API_KEY')\n\nresponse = client.admin.streaks.reset({\n  \"users\": [{\"id\": \"user-123\"}, {\"id\": \"user-456\"}]\n})\n"
+            "source": "from trophy import TrophyApi\n\nclient = TrophyApi(api_key='YOUR_API_KEY')\n\nresponse = client.admin.streaks.reset(\n  users=[{\"id\": \"user-123\"}, {\"id\": \"user-456\"}]\n)\n"
           },
           {
             "lang": "go",
@@ -9766,7 +9766,7 @@
           },
           {
             "lang": "python",
-            "source": "from trophy import TrophyApi\n\nclient = TrophyApi(api_key='YOUR_API_KEY')\n\nbrand_kit = client.admin.brand_kit.update({\n  \"app_description\": \"A language learning app for adults.\",\n  \"additional_guardrails\": \"Never compare us to other language apps.\",\n  \"destinations\": [\n    {\n      \"url\": \"https://app.example.com/lessons\",\n      \"description\": \"Every lesson, for messages about learning.\"\n    }\n  ]\n})\n"
+            "source": "from trophy import TrophyApi\n\nclient = TrophyApi(api_key='YOUR_API_KEY')\n\nbrand_kit = client.admin.brand_kit.update(\n  app_description=\"A language learning app for adults.\",\n  additional_guardrails=\"Never compare us to other language apps.\",\n  destinations=[\n    {\n      \"url\": \"https://app.example.com/lessons\",\n      \"description\": \"Every lesson, for messages about learning.\"\n    }\n  ]\n)\n"
           },
           {
             "lang": "go",
@@ -10004,7 +10004,7 @@
           },
           {
             "lang": "python",
-            "source": "from trophy import TrophyApi\n\nclient = TrophyApi(api_key='YOUR_API_KEY')\n\nsettings = client.admin.settings.update({\n  \"experimentation\": {\n    \"control_ratio\": 10,\n    \"user_activation_window\": 14\n  },\n  \"aggregation_period\": \"weekly\",\n  \"currency\": \"USD\"\n})\n"
+            "source": "from trophy import TrophyApi\n\nclient = TrophyApi(api_key='YOUR_API_KEY')\n\nsettings = client.admin.settings.update(\n  experimentation={\n    \"control_ratio\": 10,\n    \"user_activation_window\": 14\n  },\n  aggregation_period=\"weekly\",\n  currency=\"USD\"\n)\n"
           },
           {
             "lang": "go",
@@ -10224,7 +10224,7 @@
           },
           {
             "lang": "python",
-            "source": "from trophy import TrophyApi\n\nclient = TrophyApi(api_key='YOUR_API_KEY')\n\nsettings = client.admin.streaks.settings.update({\n  \"frequency\": \"daily\",\n  \"evaluation_mode\": \"OR\",\n  \"customization_enabled\": True,\n  \"days_off\": [0, 6],\n  \"metrics\": [{\"key\": \"words-written\", \"threshold\": 500}],\n  \"freezes\": {\n    \"start_count\": 1,\n    \"max_count\": 2,\n    \"auto_earn_interval\": 7,\n    \"auto_earn_amount\": 1\n  }\n})\n"
+            "source": "from trophy import TrophyApi\n\nclient = TrophyApi(api_key='YOUR_API_KEY')\n\nsettings = client.admin.streaks.settings.update(\n  frequency=\"daily\",\n  evaluation_mode=\"OR\",\n  customization_enabled=True,\n  days_off=[0, 6],\n  metrics=[{\"key\": \"words-written\", \"threshold\": 500}],\n  freezes={\n    \"start_count\": 1,\n    \"max_count\": 2,\n    \"auto_earn_interval\": 7,\n    \"auto_earn_amount\": 1\n  }\n)\n"
           },
           {
             "lang": "go",
