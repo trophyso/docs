@@ -2,13 +2,13 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Trophy",
-    "version": "1.42.0"
+    "version": "1.42.1"
   },
   "x-fern-global-headers": [
     {
       "header": "X-SDK-VERSION",
       "name": "sdkVersion",
-      "x-fern-default": "1.42.0"
+      "x-fern-default": "1.42.1"
     }
   ],
   "paths": {
@@ -4253,678 +4253,6 @@
           }
         },
         "summary": "Get an entitlement by ID",
-        "security": [
-          {
-            "ApiKeyAuth": []
-          }
-        ]
-      }
-    },
-    "/features": {
-      "servers": [
-        {
-          "url": "https://admin.trophy.so/v1",
-          "description": "Admin API"
-        }
-      ],
-      "parameters": [
-        {
-          "$ref": "#/components/parameters/TenantId"
-        }
-      ],
-      "get": {
-        "description": "List features.",
-        "operationId": "admin_features_list",
-        "x-fern-server-name": "admin",
-        "x-fern-sdk-group-name": [
-          "admin",
-          "features"
-        ],
-        "x-fern-sdk-method-name": "list",
-        "tags": [
-          "Admin"
-        ],
-        "x-codeSamples": [
-          {
-            "lang": "javascript",
-            "source": "import { TrophyApiClient } from '@trophyso/node';\n\nconst trophy = new TrophyApiClient({\n  apiKey: 'YOUR_API_KEY'\n});\n\nconst features = await trophy.admin.features.list({\n  limit: 10,\n  skip: 0\n});\n"
-          },
-          {
-            "lang": "python",
-            "source": "from trophy import TrophyApi\n\nclient = TrophyApi(api_key='YOUR_API_KEY')\n\nfeatures = client.admin.features.list(\n  limit=10,\n  skip=0\n)\n"
-          },
-          {
-            "lang": "go",
-            "source": "import (\n  \"context\"\n\n  api \"github.com/trophyso/trophy-go\"\n  trophyclient \"github.com/trophyso/trophy-go/client\"\n  \"github.com/trophyso/trophy-go/option\"\n)\n\nclient := trophyclient.NewClient(\n  option.WithApiKey(\"YOUR_API_KEY\"),\n)\n\nresponse, err := client.Admin.Features.List(context.TODO(), nil)\n"
-          }
-        ],
-        "parameters": [
-          {
-            "name": "limit",
-            "in": "query",
-            "description": "Number of records to return.",
-            "required": false,
-            "schema": {
-              "type": "integer",
-              "minimum": 1,
-              "maximum": 100,
-              "default": 10
-            },
-            "example": 10
-          },
-          {
-            "name": "skip",
-            "in": "query",
-            "description": "Number of records to skip from the start of the list.",
-            "required": false,
-            "schema": {
-              "type": "integer",
-              "minimum": 0,
-              "default": 0
-            },
-            "example": 0
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful operation",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ListFeaturesResponse"
-                },
-                "examples": {
-                  "Features list": {
-                    "value": [
-                      {
-                        "id": "880e8400-e29b-41d4-a716-446655440000",
-                        "name": "Quizzes",
-                        "description": "Short quizzes that test what the user has learned.",
-                        "metricIds": [
-                          "550e8400-e29b-41d4-a716-446655440000",
-                          "550e8400-e29b-41d4-a716-446655440001"
-                        ],
-                        "primaryMetricId": "550e8400-e29b-41d4-a716-446655440001"
-                      },
-                      {
-                        "id": "880e8400-e29b-41d4-a716-446655440001",
-                        "name": "Study groups",
-                        "description": "Groups where users study together.",
-                        "metricIds": [],
-                        "primaryMetricId": null
-                      }
-                    ]
-                  }
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/AdminErrorBody"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Unprocessible Entity",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/AdminErrorBody"
-                }
-              }
-            }
-          }
-        },
-        "summary": "List features",
-        "security": [
-          {
-            "ApiKeyAuth": []
-          }
-        ]
-      },
-      "post": {
-        "description": "Create features.",
-        "operationId": "admin_features_create",
-        "x-fern-server-name": "admin",
-        "x-fern-sdk-group-name": [
-          "admin",
-          "features"
-        ],
-        "x-fern-sdk-method-name": "create",
-        "tags": [
-          "Admin"
-        ],
-        "x-codeSamples": [
-          {
-            "lang": "javascript",
-            "source": "import { TrophyApiClient } from '@trophyso/node';\n\nconst trophy = new TrophyApiClient({\n  apiKey: 'YOUR_API_KEY'\n});\n\nconst response = await trophy.admin.features.create([\n  {\n    name: 'Quizzes',\n    description: 'Short quizzes that test what the user has learned.',\n    metricIds: [\n      '550e8400-e29b-41d4-a716-446655440000',\n      '550e8400-e29b-41d4-a716-446655440001'\n    ],\n    primaryMetricId: '550e8400-e29b-41d4-a716-446655440001'\n  },\n  {\n    name: 'Study groups',\n    description: 'Groups where users study together.'\n  }\n]);\n"
-          },
-          {
-            "lang": "python",
-            "source": "from trophy import TrophyApi\n\nclient = TrophyApi(api_key='YOUR_API_KEY')\n\nresponse = client.admin.features.create([\n  {\n    \"name\": \"Quizzes\",\n    \"description\": \"Short quizzes that test what the user has learned.\",\n    \"metric_ids\": [\n      \"550e8400-e29b-41d4-a716-446655440000\",\n      \"550e8400-e29b-41d4-a716-446655440001\"\n    ],\n    \"primary_metric_id\": \"550e8400-e29b-41d4-a716-446655440001\"\n  },\n  {\n    \"name\": \"Study groups\",\n    \"description\": \"Groups where users study together.\"\n  }\n])\n"
-          },
-          {
-            "lang": "go",
-            "source": "import (\n  \"context\"\n\n  api \"github.com/trophyso/trophy-go\"\n  trophyclient \"github.com/trophyso/trophy-go/client\"\n  \"github.com/trophyso/trophy-go/option\"\n)\n\nclient := trophyclient.NewClient(\n  option.WithApiKey(\"YOUR_API_KEY\"),\n)\n\nresponse, err := client.Admin.Features.Create(context.TODO(), api.CreateFeaturesRequest{})\n"
-          }
-        ],
-        "requestBody": {
-          "description": "Array of features to create. Maximum 100 features per request.",
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/CreateFeaturesRequest"
-              },
-              "examples": {
-                "Create features": {
-                  "value": [
-                    {
-                      "name": "Quizzes",
-                      "description": "Short quizzes that test what the user has learned.",
-                      "metricIds": [
-                        "550e8400-e29b-41d4-a716-446655440000",
-                        "550e8400-e29b-41d4-a716-446655440001"
-                      ],
-                      "primaryMetricId": "550e8400-e29b-41d4-a716-446655440001"
-                    },
-                    {
-                      "name": "Study groups",
-                      "description": "Groups where users study together."
-                    }
-                  ]
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Successful operation (no features created)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/CreateFeaturesResponse"
-                },
-                "examples": {
-                  "All requests had errors": {
-                    "value": {
-                      "created": [],
-                      "issues": [
-                        {
-                          "index": 0,
-                          "severity": "error",
-                          "message": "Metric 'Quiz finished' is already in the 'Quizzes' feature"
-                        },
-                        {
-                          "index": 1,
-                          "severity": "error",
-                          "message": "name must be 1-100 characters"
-                        }
-                      ]
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "201": {
-            "description": "Created (at least one feature created)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/CreateFeaturesResponse"
-                },
-                "examples": {
-                  "Success with no issues": {
-                    "value": {
-                      "created": [
-                        {
-                          "id": "880e8400-e29b-41d4-a716-446655440000",
-                          "name": "Quizzes",
-                          "description": "Short quizzes that test what the user has learned.",
-                          "metricIds": [
-                            "550e8400-e29b-41d4-a716-446655440000",
-                            "550e8400-e29b-41d4-a716-446655440001"
-                          ],
-                          "primaryMetricId": "550e8400-e29b-41d4-a716-446655440001"
-                        },
-                        {
-                          "id": "880e8400-e29b-41d4-a716-446655440001",
-                          "name": "Study groups",
-                          "description": "Groups where users study together.",
-                          "metricIds": [],
-                          "primaryMetricId": null
-                        }
-                      ],
-                      "issues": []
-                    }
-                  },
-                  "Mixed success and errors": {
-                    "value": {
-                      "created": [
-                        {
-                          "id": "880e8400-e29b-41d4-a716-446655440002",
-                          "name": "Study groups",
-                          "description": "Groups where users study together.",
-                          "metricIds": [],
-                          "primaryMetricId": null
-                        }
-                      ],
-                      "issues": [
-                        {
-                          "index": 0,
-                          "severity": "error",
-                          "message": "Metric 'Quiz finished' is already in the 'Quizzes' feature"
-                        }
-                      ]
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/AdminErrorBody"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Unprocessible Entity",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/AdminErrorBody"
-                }
-              }
-            }
-          }
-        },
-        "summary": "Create features",
-        "security": [
-          {
-            "ApiKeyAuth": []
-          }
-        ]
-      },
-      "patch": {
-        "description": "Update features by ID. Fields you leave out don't change.",
-        "operationId": "admin_features_update",
-        "x-fern-server-name": "admin",
-        "x-fern-sdk-group-name": [
-          "admin",
-          "features"
-        ],
-        "x-fern-sdk-method-name": "update",
-        "tags": [
-          "Admin"
-        ],
-        "x-codeSamples": [
-          {
-            "lang": "javascript",
-            "source": "import { TrophyApiClient } from '@trophyso/node';\n\nconst trophy = new TrophyApiClient({\n  apiKey: 'YOUR_API_KEY'\n});\n\nconst response = await trophy.admin.features.update([\n  {\n    id: '880e8400-e29b-41d4-a716-446655440000',\n    description: 'Five-question quizzes on each topic.'\n  },\n  {\n    id: '880e8400-e29b-41d4-a716-446655440001',\n    name: 'Study circles'\n  }\n]);\n"
-          },
-          {
-            "lang": "python",
-            "source": "from trophy import TrophyApi\n\nclient = TrophyApi(api_key='YOUR_API_KEY')\n\nresponse = client.admin.features.update([\n  {\n    \"id\": \"880e8400-e29b-41d4-a716-446655440000\",\n    \"description\": \"Five-question quizzes on each topic.\"\n  },\n  {\n    \"id\": \"880e8400-e29b-41d4-a716-446655440001\",\n    \"name\": \"Study circles\"\n  }\n])\n"
-          },
-          {
-            "lang": "go",
-            "source": "import (\n  \"context\"\n\n  api \"github.com/trophyso/trophy-go\"\n  trophyclient \"github.com/trophyso/trophy-go/client\"\n  \"github.com/trophyso/trophy-go/option\"\n)\n\nclient := trophyclient.NewClient(\n  option.WithApiKey(\"YOUR_API_KEY\"),\n)\n\nresponse, err := client.Admin.Features.Update(context.TODO(), api.UpdateFeaturesRequest{})\n"
-          }
-        ],
-        "requestBody": {
-          "description": "Array of features to update. Each item must include an ID and may include any other field.",
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/UpdateFeaturesRequest"
-              },
-              "examples": {
-                "Update feature fields": {
-                  "value": [
-                    {
-                      "id": "880e8400-e29b-41d4-a716-446655440000",
-                      "description": "Five-question quizzes on each topic."
-                    },
-                    {
-                      "id": "880e8400-e29b-41d4-a716-446655440001",
-                      "name": "Study circles"
-                    }
-                  ]
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Successful operation",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/UpdateFeaturesResponse"
-                },
-                "examples": {
-                  "Success with no issues": {
-                    "value": {
-                      "updated": [
-                        {
-                          "id": "880e8400-e29b-41d4-a716-446655440000",
-                          "name": "Quizzes",
-                          "description": "Five-question quizzes on each topic.",
-                          "metricIds": [
-                            "550e8400-e29b-41d4-a716-446655440000",
-                            "550e8400-e29b-41d4-a716-446655440001"
-                          ],
-                          "primaryMetricId": "550e8400-e29b-41d4-a716-446655440001"
-                        }
-                      ],
-                      "issues": []
-                    }
-                  },
-                  "Mixed success and errors": {
-                    "value": {
-                      "updated": [
-                        {
-                          "id": "880e8400-e29b-41d4-a716-446655440001",
-                          "name": "Study groups",
-                          "description": "Groups where users study together.",
-                          "metricIds": [],
-                          "primaryMetricId": null
-                        }
-                      ],
-                      "issues": [
-                        {
-                          "id": "880e8400-e29b-41d4-a716-446655440000",
-                          "severity": "error",
-                          "message": "primaryMetricId must be one of metricIds"
-                        },
-                        {
-                          "id": "880e8400-e29b-41d4-a716-446655440999",
-                          "severity": "error",
-                          "message": "Feature not found by ID"
-                        }
-                      ]
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/AdminErrorBody"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Unprocessible Entity",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/AdminErrorBody"
-                }
-              }
-            }
-          }
-        },
-        "summary": "Update features",
-        "security": [
-          {
-            "ApiKeyAuth": []
-          }
-        ]
-      },
-      "delete": {
-        "description": "Delete features by ID.",
-        "operationId": "admin_features_delete",
-        "x-fern-server-name": "admin",
-        "x-fern-sdk-group-name": [
-          "admin",
-          "features"
-        ],
-        "x-fern-sdk-method-name": "delete",
-        "tags": [
-          "Admin"
-        ],
-        "x-codeSamples": [
-          {
-            "lang": "javascript",
-            "source": "import { TrophyApiClient } from '@trophyso/node';\n\nconst trophy = new TrophyApiClient({\n  apiKey: 'YOUR_API_KEY'\n});\n\nconst response = await trophy.admin.features.delete({\n  ids: [\n    '880e8400-e29b-41d4-a716-446655440000',\n    '880e8400-e29b-41d4-a716-446655440001'\n  ]\n});\n"
-          },
-          {
-            "lang": "python",
-            "source": "from trophy import TrophyApi\n\nclient = TrophyApi(api_key='YOUR_API_KEY')\n\nresponse = client.admin.features.delete(\n  ids=[\n    '880e8400-e29b-41d4-a716-446655440000',\n    '880e8400-e29b-41d4-a716-446655440001'\n  ]\n)\n"
-          },
-          {
-            "lang": "go",
-            "source": "import (\n  \"context\"\n\n  api \"github.com/trophyso/trophy-go\"\n  trophyclient \"github.com/trophyso/trophy-go/client\"\n  \"github.com/trophyso/trophy-go/option\"\n)\n\nclient := trophyclient.NewClient(\n  option.WithApiKey(\"YOUR_API_KEY\"),\n)\n\nresponse, err := client.Admin.Features.Delete(context.TODO(), nil)\n"
-          }
-        ],
-        "parameters": [
-          {
-            "name": "ids",
-            "in": "query",
-            "description": "Feature IDs to delete. Repeat the query param or provide a comma-separated list.",
-            "required": true,
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string",
-                "format": "uuid"
-              },
-              "minItems": 1,
-              "maxItems": 100
-            },
-            "style": "form",
-            "explode": true,
-            "examples": {
-              "Multiple query params": {
-                "value": [
-                  "880e8400-e29b-41d4-a716-446655440000",
-                  "880e8400-e29b-41d4-a716-446655440001"
-                ]
-              }
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful operation",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/DeleteFeaturesResponse"
-                },
-                "examples": {
-                  "Success with no issues": {
-                    "value": {
-                      "deleted": [
-                        {
-                          "id": "880e8400-e29b-41d4-a716-446655440000"
-                        }
-                      ],
-                      "issues": []
-                    }
-                  },
-                  "Mixed success and errors": {
-                    "value": {
-                      "deleted": [
-                        {
-                          "id": "880e8400-e29b-41d4-a716-446655440000"
-                        }
-                      ],
-                      "issues": [
-                        {
-                          "id": "not-a-uuid",
-                          "severity": "error",
-                          "message": "id must be a valid UUID"
-                        },
-                        {
-                          "id": "880e8400-e29b-41d4-a716-446655440999",
-                          "severity": "error",
-                          "message": "Feature not found by ID"
-                        }
-                      ]
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/AdminErrorBody"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Unprocessible Entity",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/AdminErrorBody"
-                }
-              }
-            }
-          }
-        },
-        "summary": "Delete features",
-        "security": [
-          {
-            "ApiKeyAuth": []
-          }
-        ]
-      }
-    },
-    "/features/{id}": {
-      "servers": [
-        {
-          "url": "https://admin.trophy.so/v1",
-          "description": "Admin API"
-        }
-      ],
-      "parameters": [
-        {
-          "$ref": "#/components/parameters/TenantId"
-        }
-      ],
-      "get": {
-        "description": "Get a feature by ID.",
-        "operationId": "admin_features_get",
-        "x-fern-server-name": "admin",
-        "x-fern-sdk-group-name": [
-          "admin",
-          "features"
-        ],
-        "x-fern-sdk-method-name": "get",
-        "tags": [
-          "Admin"
-        ],
-        "x-codeSamples": [
-          {
-            "lang": "javascript",
-            "source": "import { TrophyApiClient } from '@trophyso/node';\n\nconst trophy = new TrophyApiClient({\n  apiKey: 'YOUR_API_KEY'\n});\n\nconst feature = await trophy.admin.features.get(\n  '880e8400-e29b-41d4-a716-446655440000'\n);\n"
-          },
-          {
-            "lang": "python",
-            "source": "from trophy import TrophyApi\n\nclient = TrophyApi(api_key='YOUR_API_KEY')\n\nfeature = client.admin.features.get(\n  \"880e8400-e29b-41d4-a716-446655440000\"\n)\n"
-          },
-          {
-            "lang": "go",
-            "source": "import (\n  \"context\"\n\n  api \"github.com/trophyso/trophy-go\"\n  trophyclient \"github.com/trophyso/trophy-go/client\"\n  \"github.com/trophyso/trophy-go/option\"\n)\n\nclient := trophyclient.NewClient(\n  option.WithApiKey(\"YOUR_API_KEY\"),\n)\n\nresponse, err := client.Admin.Features.Get(context.TODO(), \"880e8400-e29b-41d4-a716-446655440000\")\n"
-          }
-        ],
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "description": "The UUID of the feature to retrieve.",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            },
-            "example": "880e8400-e29b-41d4-a716-446655440000"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful operation",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/AdminFeature"
-                },
-                "examples": {
-                  "Feature": {
-                    "value": {
-                      "id": "880e8400-e29b-41d4-a716-446655440000",
-                      "name": "Quizzes",
-                      "description": "Short quizzes that test what the user has learned.",
-                      "metricIds": [
-                        "550e8400-e29b-41d4-a716-446655440000",
-                        "550e8400-e29b-41d4-a716-446655440001"
-                      ],
-                      "primaryMetricId": "550e8400-e29b-41d4-a716-446655440001"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/AdminErrorBody"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Not Found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/AdminErrorBody"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Unprocessible Entity",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/AdminErrorBody"
-                }
-              }
-            }
-          }
-        },
-        "summary": "Get a feature by ID",
         "security": [
           {
             "ApiKeyAuth": []
@@ -10339,7 +9667,9 @@
                   "Brand kit": {
                     "value": {
                       "appName": "Lingo",
-                      "appUrl": "https://app.example.com",
+                      "websiteUrl": "https://example.com",
+                      "appStoreUrl": "https://apps.apple.com/app/id123456789",
+                      "playStoreUrl": null,
                       "appDescription": "A language learning app for adults.",
                       "logo": {
                         "url": "https://cdn.example.com/logo.png"
@@ -10354,8 +9684,18 @@
                         }
                       ],
                       "emoji": true,
-                      "neverSay": [
-                        "cheat"
+                      "additionalGuardrails": "Never compare us to other language apps.",
+                      "features": [
+                        {
+                          "key": "quizzes",
+                          "name": "Quizzes",
+                          "description": "Short quizzes that test what the user has learned.",
+                          "metricIds": [
+                            "550e8400-e29b-41d4-a716-446655440000",
+                            "550e8400-e29b-41d4-a716-446655440001"
+                          ],
+                          "primaryMetricId": "550e8400-e29b-41d4-a716-446655440001"
+                        }
                       ],
                       "userAttributes": {
                         "plan": "The user's plan, `free` or `pro`."
@@ -10422,11 +9762,11 @@
         "x-codeSamples": [
           {
             "lang": "javascript",
-            "source": "import { TrophyApiClient } from '@trophyso/node';\n\nconst trophy = new TrophyApiClient({\n  apiKey: 'YOUR_API_KEY'\n});\n\nconst brandKit = await trophy.admin.brandKit.update({\n  appDescription: 'A language learning app for adults.',\n  neverSay: ['cheat'],\n  destinations: [\n    {\n      url: 'https://app.example.com/lessons',\n      description: 'Every lesson, for messages about learning.'\n    }\n  ]\n});\n"
+            "source": "import { TrophyApiClient } from '@trophyso/node';\n\nconst trophy = new TrophyApiClient({\n  apiKey: 'YOUR_API_KEY'\n});\n\nconst brandKit = await trophy.admin.brandKit.update({\n  appDescription: 'A language learning app for adults.',\n  additionalGuardrails: 'Never compare us to other language apps.',\n  destinations: [\n    {\n      url: 'https://app.example.com/lessons',\n      description: 'Every lesson, for messages about learning.'\n    }\n  ]\n});\n"
           },
           {
             "lang": "python",
-            "source": "from trophy import TrophyApi\n\nclient = TrophyApi(api_key='YOUR_API_KEY')\n\nbrand_kit = client.admin.brand_kit.update({\n  \"app_description\": \"A language learning app for adults.\",\n  \"never_say\": [\"cheat\"],\n  \"destinations\": [\n    {\n      \"url\": \"https://app.example.com/lessons\",\n      \"description\": \"Every lesson, for messages about learning.\"\n    }\n  ]\n})\n"
+            "source": "from trophy import TrophyApi\n\nclient = TrophyApi(api_key='YOUR_API_KEY')\n\nbrand_kit = client.admin.brand_kit.update({\n  \"app_description\": \"A language learning app for adults.\",\n  \"additional_guardrails\": \"Never compare us to other language apps.\",\n  \"destinations\": [\n    {\n      \"url\": \"https://app.example.com/lessons\",\n      \"description\": \"Every lesson, for messages about learning.\"\n    }\n  ]\n})\n"
           },
           {
             "lang": "go",
@@ -10445,9 +9785,7 @@
                 "Update brand kit": {
                   "value": {
                     "appDescription": "A language learning app for adults.",
-                    "neverSay": [
-                      "cheat"
-                    ],
+                    "additionalGuardrails": "Never compare us to other language apps.",
                     "destinations": [
                       {
                         "url": "https://app.example.com/lessons",
@@ -10477,7 +9815,9 @@
                   "Updated brand kit": {
                     "value": {
                       "appName": "Lingo",
-                      "appUrl": "https://app.example.com",
+                      "websiteUrl": "https://example.com",
+                      "appStoreUrl": "https://apps.apple.com/app/id123456789",
+                      "playStoreUrl": null,
                       "appDescription": "A language learning app for adults.",
                       "logo": {
                         "url": "https://cdn.example.com/logo.png"
@@ -10492,8 +9832,18 @@
                         }
                       ],
                       "emoji": true,
-                      "neverSay": [
-                        "cheat"
+                      "additionalGuardrails": "Never compare us to other language apps.",
+                      "features": [
+                        {
+                          "key": "quizzes",
+                          "name": "Quizzes",
+                          "description": "Short quizzes that test what the user has learned.",
+                          "metricIds": [
+                            "550e8400-e29b-41d4-a716-446655440000",
+                            "550e8400-e29b-41d4-a716-446655440001"
+                          ],
+                          "primaryMetricId": "550e8400-e29b-41d4-a716-446655440001"
+                        }
                       ],
                       "userAttributes": {
                         "plan": "The user's plan, `free` or `pro`."
@@ -14238,249 +13588,6 @@
           "$ref": "#/components/schemas/AdminEntitlement"
         }
       },
-      "CreateFeaturesRequest": {
-        "title": "CreateFeaturesRequest",
-        "type": "array",
-        "description": "Request body for creating features.",
-        "items": {
-          "$ref": "#/components/schemas/CreateFeatureRequestItem"
-        },
-        "minItems": 1,
-        "maxItems": 100
-      },
-      "CreateFeatureRequestItem": {
-        "title": "CreateFeatureRequestItem",
-        "type": "object",
-        "description": "A feature to create.",
-        "properties": {
-          "name": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 100,
-            "description": "The feature name.",
-            "example": "Quizzes"
-          },
-          "description": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 1000,
-            "description": "What the feature is and what users do in it.",
-            "example": "Short quizzes that test what the user has learned."
-          },
-          "metricIds": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "format": "uuid"
-            },
-            "description": "IDs of the feature's metrics. A metric can be in one feature.",
-            "example": [
-              "550e8400-e29b-41d4-a716-446655440000",
-              "550e8400-e29b-41d4-a716-446655440001"
-            ]
-          },
-          "primaryMetricId": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "format": "uuid",
-            "description": "ID of the metric that means the user used the feature. Required when `metricIds` isn't empty.",
-            "example": "550e8400-e29b-41d4-a716-446655440001"
-          }
-        },
-        "required": [
-          "name",
-          "description"
-        ]
-      },
-      "AdminFeature": {
-        "title": "AdminFeature",
-        "type": "object",
-        "description": "A part of the app people use, with the metrics that track it.",
-        "properties": {
-          "id": {
-            "type": "string",
-            "format": "uuid",
-            "description": "The feature's ID."
-          },
-          "name": {
-            "type": "string",
-            "description": "The feature's name."
-          },
-          "description": {
-            "type": "string",
-            "description": "What the feature is and what users do in it."
-          },
-          "metricIds": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "format": "uuid"
-            },
-            "description": "IDs of the feature's metrics."
-          },
-          "primaryMetricId": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "format": "uuid",
-            "description": "ID of the metric that means the user used the feature, or `null` without metrics."
-          }
-        },
-        "required": [
-          "id",
-          "name",
-          "description",
-          "metricIds",
-          "primaryMetricId"
-        ]
-      },
-      "CreateFeaturesResponse": {
-        "title": "CreateFeaturesResponse",
-        "type": "object",
-        "description": "Response containing created features and any per-item issues.",
-        "properties": {
-          "created": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/AdminFeature"
-            },
-            "description": "Array of successfully created features."
-          },
-          "issues": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/AdminIssue"
-            },
-            "description": "Array of issues encountered during feature creation."
-          }
-        },
-        "required": [
-          "created",
-          "issues"
-        ]
-      },
-      "UpdateFeaturesRequest": {
-        "title": "UpdateFeaturesRequest",
-        "type": "array",
-        "description": "Request body for updating features.",
-        "items": {
-          "$ref": "#/components/schemas/UpdateFeatureRequestItem"
-        },
-        "minItems": 1,
-        "maxItems": 100
-      },
-      "UpdateFeatureRequestItem": {
-        "title": "UpdateFeatureRequestItem",
-        "type": "object",
-        "description": "Changes to a feature. Fields you leave out don't change.",
-        "properties": {
-          "id": {
-            "type": "string",
-            "format": "uuid",
-            "description": "The feature's ID.",
-            "example": "880e8400-e29b-41d4-a716-446655440000"
-          },
-          "name": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 100,
-            "description": "The new name.",
-            "example": "Quizzes"
-          },
-          "description": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 1000,
-            "description": "The new description.",
-            "example": "Short quizzes that test what the user has learned."
-          },
-          "metricIds": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "format": "uuid"
-            },
-            "description": "The new metric IDs, replacing the current ones. A metric can be in one feature.",
-            "example": [
-              "550e8400-e29b-41d4-a716-446655440000",
-              "550e8400-e29b-41d4-a716-446655440001"
-            ]
-          },
-          "primaryMetricId": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "format": "uuid",
-            "description": "ID of the metric that means the user used the feature. Send `null` with an empty `metricIds`.",
-            "example": "550e8400-e29b-41d4-a716-446655440001"
-          }
-        },
-        "required": [
-          "id"
-        ]
-      },
-      "UpdateFeaturesResponse": {
-        "title": "UpdateFeaturesResponse",
-        "type": "object",
-        "description": "Response containing updated features and any per-item issues identified by feature ID.",
-        "properties": {
-          "updated": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/AdminFeature"
-            },
-            "description": "Array of successfully updated features."
-          },
-          "issues": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/AdminIssue"
-            },
-            "description": "Array of issues encountered during feature update."
-          }
-        },
-        "required": [
-          "updated",
-          "issues"
-        ]
-      },
-      "DeleteFeaturesResponse": {
-        "title": "DeleteFeaturesResponse",
-        "type": "object",
-        "description": "Response containing deleted features represented by ID and any per-item issues.",
-        "properties": {
-          "deleted": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/DeletedResource"
-            },
-            "description": "Array of deleted features represented by ID."
-          },
-          "issues": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/AdminIssue"
-            },
-            "description": "Array of issues encountered during feature deletion."
-          }
-        },
-        "required": [
-          "deleted",
-          "issues"
-        ]
-      },
-      "ListFeaturesResponse": {
-        "title": "ListFeaturesResponse",
-        "type": "array",
-        "description": "A paginated list of features.",
-        "items": {
-          "$ref": "#/components/schemas/AdminFeature"
-        }
-      },
       "AdminPlanInterval": {
         "title": "AdminPlanInterval",
         "type": "string",
@@ -16485,6 +15592,61 @@
           "description"
         ]
       },
+      "AdminFeature": {
+        "title": "AdminFeature",
+        "type": "object",
+        "description": "A part of the app people use, with the metrics that track it.",
+        "properties": {
+          "key": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,100}$",
+            "description": "A unique key for the feature. A different key is a different feature.",
+            "example": "quizzes"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "description": "The feature's name.",
+            "example": "Quizzes"
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000,
+            "description": "What the feature is and what users do in it.",
+            "example": "Short quizzes that test what the user has learned."
+          },
+          "metricIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "IDs of the feature's metrics. A metric can be in one feature.",
+            "example": [
+              "550e8400-e29b-41d4-a716-446655440000",
+              "550e8400-e29b-41d4-a716-446655440001"
+            ]
+          },
+          "primaryMetricId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "ID of the metric that means the user used the feature, or `null` without metrics.",
+            "example": "550e8400-e29b-41d4-a716-446655440001"
+          }
+        },
+        "required": [
+          "key",
+          "name",
+          "description",
+          "metricIds",
+          "primaryMetricId"
+        ]
+      },
       "AdminBrandKit": {
         "title": "AdminBrandKit",
         "type": "object",
@@ -16495,10 +15657,26 @@
             "description": "The name of the app or platform.",
             "example": "Lingo"
           },
-          "appUrl": {
+          "websiteUrl": {
             "type": "string",
-            "description": "The URL of the app or platform.",
-            "example": "https://app.example.com"
+            "description": "The URL of the app's website.",
+            "example": "https://example.com"
+          },
+          "appStoreUrl": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The app's App Store URL, or `null` if not set.",
+            "example": "https://apps.apple.com/app/id123456789"
+          },
+          "playStoreUrl": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The app's Play Store URL, or `null` if not set.",
+            "example": "https://play.google.com/store/apps/details?id=com.example.lingo"
           },
           "appDescription": {
             "type": [
@@ -16572,15 +15750,20 @@
             "description": "Whether agents can use emoji.",
             "example": true
           },
-          "neverSay": {
+          "additionalGuardrails": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Limits on what agents can say, or `null` if not set.",
+            "example": "Never compare us to other language apps."
+          },
+          "features": {
             "type": "array",
             "items": {
-              "type": "string"
+              "$ref": "#/components/schemas/AdminFeature"
             },
-            "description": "Phrases agents never use.",
-            "example": [
-              "cheat"
-            ]
+            "description": "The parts of the app people use."
           },
           "userAttributes": {
             "type": "object",
@@ -16617,7 +15800,9 @@
         },
         "required": [
           "appName",
-          "appUrl",
+          "websiteUrl",
+          "appStoreUrl",
+          "playStoreUrl",
           "appDescription",
           "logo",
           "appIcon",
@@ -16625,7 +15810,8 @@
           "font",
           "voiceExamples",
           "emoji",
-          "neverSay",
+          "additionalGuardrails",
+          "features",
           "userAttributes",
           "destinations",
           "assets",
@@ -16643,11 +15829,29 @@
             "description": "The name of the app or platform.",
             "example": "Lingo"
           },
-          "appUrl": {
+          "websiteUrl": {
             "type": "string",
             "format": "uri",
-            "description": "The URL of the app or platform.",
-            "example": "https://app.example.com"
+            "description": "The URL of the app's website.",
+            "example": "https://example.com"
+          },
+          "appStoreUrl": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri",
+            "description": "The app's App Store URL, or `null` to clear it.",
+            "example": "https://apps.apple.com/app/id123456789"
+          },
+          "playStoreUrl": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri",
+            "description": "The app's Play Store URL, or `null` to clear it.",
+            "example": "https://play.google.com/store/apps/details?id=com.example.lingo"
           },
           "appDescription": {
             "type": [
@@ -16723,17 +15927,22 @@
             "description": "Whether agents can use emoji.",
             "example": true
           },
-          "neverSay": {
+          "additionalGuardrails": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 4000,
+            "description": "Limits on what agents can say, or `null` to clear them.",
+            "example": "Never compare us to other language apps."
+          },
+          "features": {
             "type": "array",
             "maxItems": 50,
             "items": {
-              "type": "string",
-              "maxLength": 60
+              "$ref": "#/components/schemas/AdminFeature"
             },
-            "description": "Phrases agents never use, replacing the current ones.",
-            "example": [
-              "cheat"
-            ]
+            "description": "The parts of the app people use, replacing the current ones."
           },
           "userAttributes": {
             "type": "object",

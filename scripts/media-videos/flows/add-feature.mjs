@@ -1,6 +1,6 @@
 /**
- * Add a feature: Add feature → name and description → pick its metric (the
- * primary metric fills in) → Create. The feature shows up in the table.
+ * Add a feature: Add feature → name (the key fills in) and description → pick
+ * its primary metric → Create. The feature shows up in the table.
  * Used on context/brand-kit (Product).
  * Every Fernly metric is already in a feature, so prepare() creates a
  * "Breathing exercises" metric off camera; cleanup deletes both.
@@ -34,10 +34,9 @@ export default async function flow(run) {
   await run.click(page.locator('button:visible', { hasText: 'Add feature' }).first(), { after: 1200 })
   await run.type(page.locator('input[name=name]:visible'), FEATURE)
   await run.type(page.locator('textarea[name=description]:visible'), 'Short guided breathing exercises that help people wind down before bed.', { delay: 45 })
-  const metrics = page.locator('button[aria-haspopup=listbox]:visible', { hasText: 'None selected' }).first()
-  await run.select(metrics, METRIC)
-  // Close the multi-select; the primary metric fills in with the one picked
-  await run.click(page.locator('button[aria-haspopup=listbox]:visible', { hasText: METRIC }).first(), { after: 1000 })
+  // The key fills in from the name; pick the primary metric
+  const primary = page.locator('button[aria-haspopup=listbox]:visible', { hasText: 'None' }).first()
+  await run.select(primary, METRIC)
   await run.click(page.getByRole('button', { name: 'Create', exact: true }), { after: 2500 })
 }
 

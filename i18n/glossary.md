@@ -83,6 +83,7 @@ Use informal **tú** throughout.
 | Primary metric | Métrica principal | Quote the UI label **Primary metric** |
 | Destination(s) | Destino(s) | Pages agents can link to; quote the UI label **Destinations** |
 | Asset(s) | Recurso(s) | Images agents can show; quote the UI label **Assets** |
+| Additional guardrails | Salvaguardas adicionales | The brand kit's own limits on what agents say; quote the UI label **Additional guardrails** |
 | Push notifications | Notificaciones push | |
 | Template(s) | Plantilla(s) | |
 | Tenant(s) | Cliente(s) | Multi-tenancy: multitenencia |

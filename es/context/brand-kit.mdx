@@ -13,15 +13,15 @@ El kit de marca contiene la identidad de marca y el contexto que Trophy usa en t
 
 Lo encontrarás en la página [Brand kit](https://app.trophy.so/brand-kit), dentro de **Context** en el panel de Trophy. La página tiene cinco pestañas:
 
-- [General](#general): la identidad de marca de tu app, qué es tu app y qué significan tus atributos de usuario.
-- [Voice](#voice): cómo escriben los agentes y lo que nunca dicen.
-- [Product](#product): las funcionalidades de tu app y las métricas que las miden.
+- [General](#general): la identidad de marca de tu app y qué es tu app.
+- [Voice](#voice): cómo escriben los agentes y los límites de lo que dicen.
+- [Product](#product): las funcionalidades de tu app, las métricas que las miden y qué significan tus atributos de usuario.
 - [Destinations](#destinations): las páginas a las que pueden enlazar los agentes.
 - [Assets](#assets): las imágenes que los agentes pueden mostrar en los emails.
 
 Hasta que la mensajería agéntica esté disponible en tu cuenta, solo aparece la pestaña **General**, únicamente con tu identidad de marca.
 
-También puedes gestionar todo el kit de marca con los endpoints de la API de administración de [kit de marca](/es/admin-api/endpoints/brand-kit/get-brand-kit) y de [funcionalidades](/es/admin-api/endpoints/features/list-features).
+También puedes gestionar todo el kit de marca con los endpoints de [kit de marca](/es/admin-api/endpoints/brand-kit/get-brand-kit) de la API de administración.
 
 ## General {#general}
 
@@ -36,10 +36,12 @@ También puedes gestionar todo el kit de marca con los endpoints de la API de ad
 ### Identidad de marca {#branding}
 
 - **App name**: el nombre de tu app o plataforma. Trophy lo usa en los mensajes que envía a tus usuarios.
-- **App URL**: la URL de tu app o plataforma. Trophy la usa como enlace predeterminado en los mensajes, salvo que se sustituya. Normalmente es la página de inicio de sesión de tu app.
+- **Website URL**: la URL del sitio web de tu app.
+- **App Store URL** y **Play Store URL**: las páginas de tu app en las tiendas, si las tiene.
 - **Company logo**: se muestra en el encabezado de cada email que envía Trophy. Recomendamos un logotipo horizontal con fondo transparente, o con un color de fondo liso y esquinas redondeadas.
 - **App icon**: se muestra en las vistas previas de las notificaciones push.
 - **Brand color**: el color principal de tu marca. Trophy lo usa para los botones y otros elementos de tus emails.
+- **Font**: la fuente de los emails.
 
 <Tip>
   Si usas [multi-tenancy](/es/platform/multi-tenancy), cada cliente puede tener su
@@ -47,21 +49,9 @@ También puedes gestionar todo el kit de marca con los endpoints de la API de ad
   cliente.
 </Tip>
 
-La fuente de los emails heredados se configura por separado, en la [página de configuración de emails](/es/features/emails#font-style).
-
 ### Descripción de la app {#app-description}
 
 Una breve **App description** de qué es tu app y quién la usa. Por ejemplo: "Una app de aprendizaje de idiomas para adultos que aprenden español con lecciones diarias cortas".
-
-### Atributos de usuario {#user-attributes}
-
-Los agentes ven los valores de todos tus [atributos de usuario personalizados](/es/data-sources/users#custom-user-attributes) de cada usuario, como su plan o su meta, y pueden usarlos en los mensajes. Añade una breve descripción de cada uno para que los agentes entiendan qué significan sus valores. Sin ella, los agentes solo cuentan con el nombre del atributo.
-
-<Warning>
-  Los valores de todos los atributos de usuario se comparten con el proveedor
-  del modelo de IA que escribe los mensajes. Nunca guardes datos personales
-  sensibles en atributos de usuario.
-</Warning>
 
 ## Voz {#voice}
 
@@ -76,9 +66,9 @@ Los agentes ven los valores de todos tus [atributos de usuario personalizados](/
 - **Example messages**: de dos a cinco mensajes que suenen como tú, para cada canal. Los agentes imitan su tono sin copiarlos.
 - **Use emoji**: si los agentes pueden usar emojis en los mensajes.
 
-### Never say {#never-say}
+### Salvaguardas adicionales {#additional-guardrails}
 
-**Phrases** que los agentes nunca deben usar: términos que evitas, promesas que no puedes hacer, nombres de competidores y cualquier otra cosa prohibida. Si un agente escribe algo que no te gusta, añádelo aquí y los agentes dejarán de hacerlo a partir de ese momento.
+Las **Additional guardrails** son límites a lo que pueden decir los agentes, con tus propias palabras. Por ejemplo: "Nunca prometas un reembolso ni menciones a la competencia. No des consejos médicos". Los agentes las siguen además de las [salvaguardas](/es/agentic-messaging/guardrails) que Trophy aplica para todos. Si un agente escribe algo que no te gusta, añade aquí una salvaguarda y los agentes dejarán de hacerlo a partir de ese momento.
 
 ## Producto {#product}
 
@@ -106,13 +96,24 @@ Las **Features** son las partes de tu app que usa la gente, como lecciones, cues
 | Campo | Para qué sirve | Ejemplo |
 | --- | --- | --- |
 | Name | Cómo llamas a la funcionalidad | Cuestionarios |
+| Key | Una clave única para la funcionalidad. No se puede cambiar después | quizzes |
 | Description | Qué es la funcionalidad y por qué la usa la gente | Cuestionarios de cinco preguntas que ponen a prueba lo aprendido en una lección |
-| Metrics | Las métricas que miden la funcionalidad. Una métrica puede estar en una sola funcionalidad | Cuestionario empezado, Cuestionario terminado |
 | Primary metric | La métrica que indica que alguien usó la funcionalidad | Cuestionario terminado |
+| Other metrics | Otras métricas que miden la funcionalidad. Una métrica puede estar en una sola funcionalidad | Cuestionario empezado |
 
-Los agentes solo envían mensajes sobre la actividad en métricas que están en una funcionalidad, como el progreso de un usuario esta semana o una métrica que va en aumento. La pestaña muestra las métricas que aún no están en ninguna funcionalidad, y la página [Configure](https://app.trophy.so/agentic-messaging/configure) te avisa cuando no hay ninguna. Los mensajes sobre [hitos](/es/features/milestones), [rachas](/es/features/streaks), [clasificaciones](/es/features/leaderboards), [metas](/es/data-sources/goals) y [objetivos](/es/agentic-messaging/objectives) se siguen enviando, usen las métricas que usen.
+Los agentes solo envían mensajes sobre la actividad en métricas que están en una funcionalidad, como el progreso de un usuario esta semana o una métrica que va en aumento. La pestaña muestra cuántas de tus métricas aún no están en ninguna funcionalidad, y la página [Configure](https://app.trophy.so/agentic-messaging/configure) te avisa cuando no hay ninguna. Los mensajes sobre [hitos](/es/features/milestones), [rachas](/es/features/streaks), [clasificaciones](/es/features/leaderboards), [metas](/es/data-sources/goals) y [objetivos](/es/agentic-messaging/objectives) se siguen enviando, usen las métricas que usen.
 
 Para dejar de enviar mensajes sobre la actividad en una métrica que está en una funcionalidad, añádela a **Excluded metrics** en la página Configure.
+
+### Atributos de usuario {#user-attributes}
+
+Los agentes ven los valores de todos tus [atributos de usuario personalizados](/es/data-sources/users#custom-user-attributes) de cada usuario, como su plan o su meta, y pueden usarlos en los mensajes. Añade una breve descripción de cada uno para que los agentes entiendan qué significan sus valores. Sin ella, los agentes solo cuentan con el nombre del atributo.
+
+<Warning>
+  Los valores de todos los atributos de usuario se comparten con el proveedor
+  del modelo de IA que escribe los mensajes. Nunca guardes datos personales
+  sensibles en atributos de usuario.
+</Warning>
 
 ## Destinos {#destinations}
 
@@ -137,7 +138,7 @@ Los **Destinations** son las páginas de tu app a las que pueden enlazar los age
   ></video>
 </Frame>
 
-Cada mensaje enlaza a los destinos que mejor encajan con él, o a la [URL de tu app](#branding) cuando ninguno encaja. Los mensajes también pueden enlazar a las páginas de aquello de lo que tratan, como la URL de un [objetivo](/es/agentic-messaging/objectives), pero nunca a otros enlaces, incluidos los que escribas en las instrucciones de la página Configure.
+Cada mensaje enlaza a los destinos que mejor encajan con él, y necesitas al menos uno para activar la mensajería agéntica. Los mensajes también pueden enlazar a las páginas de aquello de lo que tratan, como la URL de un [objetivo](/es/agentic-messaging/objectives), pero nunca a otros enlaces, incluidos los que escribas en las instrucciones de la página Configure.
 
 Debajo de los destinos, configura tu **Billing page URL**: donde los usuarios gestionan su suscripción. Solo los [mensajes de suscripción](/es/data-sources/billing#subscription-messages) enlazan a ella.
 
