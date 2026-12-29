@@ -389,6 +389,18 @@
                 ]
               },
               {
+                "group": "Brand kit",
+                "pages": [
+                  "admin-api/endpoints/brand-kit/get-brand-kit",
+                  "admin-api/endpoints/brand-kit/update-brand-kit",
+                  "admin-api/endpoints/features/list-features",
+                  "admin-api/endpoints/features/get-a-feature",
+                  "admin-api/endpoints/features/update-features",
+                  "admin-api/endpoints/features/create-features",
+                  "admin-api/endpoints/features/delete-features"
+                ]
+              },
+              {
                 "group": "Settings",
                 "pages": [
                   "admin-api/endpoints/settings/get-organization-settings",
@@ -854,6 +866,18 @@
                 "pages": [
                   "es/admin-api/endpoints/application-api-keys/create-application-api-keys",
                   "es/admin-api/endpoints/application-api-keys/delete-application-api-keys"
+                ]
+              },
+              {
+                "group": "Kit de marca",
+                "pages": [
+                  "es/admin-api/endpoints/brand-kit/get-brand-kit",
+                  "es/admin-api/endpoints/brand-kit/update-brand-kit",
+                  "es/admin-api/endpoints/features/list-features",
+                  "es/admin-api/endpoints/features/get-a-feature",
+                  "es/admin-api/endpoints/features/update-features",
+                  "es/admin-api/endpoints/features/create-features",
+                  "es/admin-api/endpoints/features/delete-features"
                 ]
               },
               {
