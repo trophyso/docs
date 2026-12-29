@@ -87,6 +87,8 @@ Use informal **tú** throughout.
 | Monthly active users | Usuarios activos mensuales | |
 | Plan fee | Cuota (del plan) | Never state an amount |
 | Usage rates | Tarifas de uso | |
+| Startup program | Programa para startups | |
+| Non-profit(s) and NGO(s) | Organización / organizaciones sin ánimo de lucro y ONG | |
 | Control group | Grupo de control | |
 | Sender verification | Verificación del remitente | |
 | Reactivation | Reactivación | |
