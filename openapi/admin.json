@@ -15825,14 +15825,12 @@
         "properties": {
           "appName": {
             "type": "string",
-            "minLength": 1,
-            "description": "The name of the app or platform.",
+            "description": "The name of the app or platform. Send an empty string to clear it.",
             "example": "Lingo"
           },
           "websiteUrl": {
             "type": "string",
-            "format": "uri",
-            "description": "The URL of the app's website.",
+            "description": "The URL of the app's website. Send an empty string to clear it.",
             "example": "https://example.com"
           },
           "appStoreUrl": {
