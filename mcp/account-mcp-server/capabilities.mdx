@@ -106,14 +106,25 @@ Look up and run operational [Streaks](/features/streaks) actions for users, incl
 | `get_streak_settings` | Get organization streak configuration (frequency, evaluation mode, metrics, days off, freezes) |
 | `update_streak_settings` | Update organization streak configuration |
 
-### Settings tools {#settings-tools}
+### Brand kit tools {#brand-kit-tools}
 
-Read and update organization settings, including [Brand kit](/context/brand-kit), [Experimentation](/platform/experimentation), and aggregation period.
+Read and update your [Brand kit](/context/brand-kit): branding, app description, voice, user attribute descriptions, destinations, assets and billing page URL, plus the features of your app.
 
 | Tool | What it does |
 | --- | --- |
-| `get_settings` | Get branding, experimentation, and aggregation period settings |
-| `update_settings` | Update branding, experimentation, and aggregation period settings |
+| `get_brand_kit` | Get the brand kit |
+| `update_brand_kit` | Update the brand kit. A list you send replaces the current one |
+| `read_features` | List features, or get a single feature by ID |
+| `write_features` | Create or update features |
+
+### Settings tools {#settings-tools}
+
+Read and update organization settings: [Experimentation](/platform/experimentation), aggregation period and [currency](/data-sources/billing#currency).
+
+| Tool | What it does |
+| --- | --- |
+| `get_settings` | Get experimentation, aggregation period and currency settings |
+| `update_settings` | Update experimentation, aggregation period and currency settings |
 
 ## Example prompts {#example-prompts}
 

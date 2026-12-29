@@ -41,8 +41,9 @@ const SCALE = 2
 /**
  * Tidy the dashboard for recording, and keep it tidy as React re-renders:
  * hide the staging-only org id badge and the multi-tenant selector (the test
- * org's tenants use real company names) and the tooltip a submit button shows
- * while saving, and give the sidebar's usage card a realistic number.
+ * org's tenants use real company names), the tooltip a submit button shows
+ * while saving and the usage card's "Add payment method" button (the Fernly
+ * org's trial has ended), and give the sidebar's usage card a realistic number.
  */
 const TIDY = () => {
   const run = () => {
@@ -59,8 +60,10 @@ const TIDY = () => {
         if (bar) bar.style.width = '62%'
       }
     }
-    for (const el of document.querySelectorAll('button, [aria-haspopup]')) {
-      if ((el.textContent || '').trim() === 'Customer A') {
+    for (const el of document.querySelectorAll('button, a, [aria-haspopup]')) {
+      const label = (el.textContent || '').trim()
+      if (label === 'Add payment method') el.style.display = 'none'
+      if (label === 'Customer A') {
         const n = el.parentElement && el.parentElement.children.length === 1 ? el.parentElement : el
         n.style.display = 'none'
       }

@@ -108,6 +108,11 @@ html [style*="/lucide/"][style*="/download.svg"] {
   mask-image: url("/icons/phosphor/download-simple.svg") !important;
 }
 
+html [style*="/lucide/"][style*="/feather.svg"] {
+  -webkit-mask-image: url("/icons/phosphor/feather.svg") !important;
+  mask-image: url("/icons/phosphor/feather.svg") !important;
+}
+
 html [style*="/lucide/"][style*="/flame.svg"] {
   -webkit-mask-image: url("/icons/phosphor/fire.svg") !important;
   mask-image: url("/icons/phosphor/fire.svg") !important;
@@ -176,11 +181,6 @@ html [style*="/lucide/"][style*="/lock.svg"] {
 html [style*="/lucide/"][style*="/mail.svg"] {
   -webkit-mask-image: url("/icons/phosphor/envelope-simple.svg") !important;
   mask-image: url("/icons/phosphor/envelope-simple.svg") !important;
-}
-
-html [style*="/lucide/"][style*="/palette.svg"] {
-  -webkit-mask-image: url("/icons/phosphor/palette.svg") !important;
-  mask-image: url("/icons/phosphor/palette.svg") !important;
 }
 
 html [style*="/lucide/"][style*="/paperclip.svg"] {
