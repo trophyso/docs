@@ -1,8 +1,8 @@
 ---
 title: Despliegue
 description: Aprende cómo se despliega la mensajería agéntica, desde la integración hasta el lanzamiento completo.
-og:description: La mensajería agéntica se despliega con el equipo de Trophy a un
-  porcentaje creciente de usuarios nuevos y se mide frente a un grupo de control.
+og:description: La mensajería agéntica se despliega con el equipo de Trophy, empezando por un
+  porcentaje de usuarios nuevos y ampliándose a los existentes, y se mide frente a un grupo de control.
 icon: rocket
 ---
 
@@ -56,17 +56,18 @@ La mensajería agéntica se despliega junto con el equipo de Trophy. La mayor pa
   <Step title="Mide y amplía">
     Compara la cohorte de agentes con tus cohortes de control y heredada en la
     página [Analytics](/es/agentic-messaging/measuring-impact) y, después, aumenta
-    con el tiempo el porcentaje de usuarios nuevos.
+    con el tiempo el porcentaje de usuarios nuevos y
+    [pasa también a tus usuarios existentes](#how-users-are-added).
   </Step>
 </Steps>
 
 ## Cómo se añaden los usuarios {#how-users-are-added}
 
-La mensajería agéntica se despliega solo para usuarios nuevos. Desde el lanzamiento, un porcentaje determinado de los usuarios que se registran recibe mensajes agénticos, y ese porcentaje crece con el tiempo a medida que ves resultados. Los usuarios se asignan al azar, así que la cohorte de agentes es directamente comparable con el resto de usuarios nuevos.
+La mensajería agéntica empieza por los usuarios nuevos. Desde el lanzamiento, un porcentaje determinado de los usuarios que se registran recibe mensajes agénticos, y ese porcentaje crece con el tiempo a medida que ves resultados. Los usuarios se asignan al azar, así que la cohorte de agentes es directamente comparable con el resto de usuarios nuevos.
 
-Los usuarios existentes no se migran. Siguen recibiendo tus [emails heredados](/es/features/emails) y [notificaciones push heredadas](/es/features/push-notifications) como hasta ahora.
+Tus usuarios existentes también pasan a la mensajería agéntica, una vez que hayas visto resultados con los usuarios nuevos. El momento lo acuerdas con el equipo de Trophy. Hasta entonces, los usuarios existentes siguen recibiendo tus [emails heredados](/es/features/emails) y [notificaciones push heredadas](/es/features/push-notifications) como hasta ahora.
 
-Los usuarios nuevos de la cohorte de agentes reciben mensajes agénticos en lugar de mensajes heredados, nunca ambos. El resto de usuarios nuevos recibe tus mensajes heredados. Los usuarios de tu grupo de control nunca reciben mensajes de Trophy.
+Los usuarios de la cohorte de agentes, nuevos o existentes, reciben mensajes agénticos en lugar de mensajes heredados, nunca ambos. El resto de usuarios recibe tus mensajes heredados. Los usuarios de tu grupo de control nunca reciben mensajes de Trophy.
 
 Puedes comprobar qué usuarios reciben mensajes agénticos con el campo `agenticMessagingEnabled` del [objeto de usuario](/es/agentic-messaging/user-preferences#who-receives-agentic-messages).
 
