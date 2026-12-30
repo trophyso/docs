@@ -68,7 +68,7 @@ const ICONS = {
   layers: 'stack', // environments
   'flask-conical': 'flask', // experimentation
   database: 'database',
-  palette: 'palette',
+  feather: 'feather', // brand kit, as in the dashboard
   gauge: 'credit-card', // billing
   'circle-gauge': 'gauge', // rate limiting
   key: 'key',

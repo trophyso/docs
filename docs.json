@@ -389,6 +389,13 @@
                 ]
               },
               {
+                "group": "Brand kit",
+                "pages": [
+                  "admin-api/endpoints/brand-kit/get-brand-kit",
+                  "admin-api/endpoints/brand-kit/update-brand-kit"
+                ]
+              },
+              {
                 "group": "Settings",
                 "pages": [
                   "admin-api/endpoints/settings/get-organization-settings",
@@ -854,6 +861,13 @@
                 "pages": [
                   "es/admin-api/endpoints/application-api-keys/create-application-api-keys",
                   "es/admin-api/endpoints/application-api-keys/delete-application-api-keys"
+                ]
+              },
+              {
+                "group": "Kit de marca",
+                "pages": [
+                  "es/admin-api/endpoints/brand-kit/get-brand-kit",
+                  "es/admin-api/endpoints/brand-kit/update-brand-kit"
                 ]
               },
               {

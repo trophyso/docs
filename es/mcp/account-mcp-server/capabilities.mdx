@@ -106,14 +106,23 @@ Consulta y ejecuta acciones operativas de [Rachas](/es/features/streaks) para lo
 | `get_streak_settings` | Obtiene la configuración de rachas de la organización (frecuencia, modo de evaluación, métricas, días libres, congelaciones) |
 | `update_streak_settings` | Actualiza la configuración de rachas de la organización |
 
-### Herramientas de configuración {#settings-tools}
+### Herramientas del kit de marca {#brand-kit-tools}
 
-Lee y actualiza la configuración de la organización, incluidos el [kit de marca](/es/context/brand-kit), la [experimentación](/es/platform/experimentation) y el período de agregación.
+Lee y actualiza tu [kit de marca](/es/context/brand-kit): la identidad de marca, la descripción de la app, la voz, las funcionalidades, las descripciones de los atributos de usuario, los destinos, los recursos y la URL de la página de facturación.
 
 | Herramienta | Qué hace |
 | --- | --- |
-| `get_settings` | Obtiene la configuración de marca, experimentación y período de agregación |
-| `update_settings` | Actualiza la configuración de marca, experimentación y período de agregación |
+| `get_brand_kit` | Obtiene el kit de marca |
+| `update_brand_kit` | Actualiza el kit de marca. Una lista que envíes sustituye a la actual |
+
+### Herramientas de configuración {#settings-tools}
+
+Lee y actualiza la configuración de la organización: la [experimentación](/es/platform/experimentation), el período de agregación y la [moneda](/es/data-sources/billing#currency).
+
+| Herramienta | Qué hace |
+| --- | --- |
+| `get_settings` | Obtiene la configuración de experimentación, período de agregación y moneda |
+| `update_settings` | Actualiza la configuración de experimentación, período de agregación y moneda |
 
 ## Ejemplos de prompts {#example-prompts}
 

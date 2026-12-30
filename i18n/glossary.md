@@ -63,7 +63,7 @@ Use informal **tú** throughout.
 | Entitlement(s) | Beneficio(s) | What a plan unlocks; quote the UI label **Entitlements** |
 | Conversion mode | Modo de conversión | Quote the UI labels **Paid** and **Trial** |
 | Subscription messages | Mensajes de suscripción | |
-| Billing URL | URL de facturación | Quote the UI label **Billing URL** |
+| Billing page URL | URL de la página de facturación | Quote the UI label **Billing page URL** |
 | Currency | Moneda | |
 | Lifetime (plan, purchase) | De por vida | |
 | Usual price | Precio habitual | A plan's price, which subscriptions default to; quote the UI label **Usual price** |
@@ -79,6 +79,11 @@ Use informal **tú** throughout.
 | Event(s) | Evento(s) | |
 | User attributes | Atributos de usuario | |
 | Brand kit | Kit de marca | In prose; quote the UI label in English |
+| Feature (brand kit) | Funcionalidad | A part of the customer's app, in the brand kit's **Product** tab; not Trophy's in-app features (funciones). Quote the UI label **Features** |
+| Primary metric | Métrica principal | Quote the UI label **Primary metric** |
+| Destination(s) | Destino(s) | Pages agents can link to; quote the UI label **Destinations** |
+| Asset(s) | Recurso(s) | Images agents can show; quote the UI label **Assets** |
+| Additional guardrails | Salvaguardas adicionales | The brand kit's own limits on what agents say; quote the UI label **Additional guardrails** |
 | Push notifications | Notificaciones push | |
 | Template(s) | Plantilla(s) | |
 | Tenant(s) | Cliente(s) | Multi-tenancy: multitenencia |

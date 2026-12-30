@@ -2,78 +2,173 @@
 title: Brand kit
 description: Learn how to set up the branding and context Trophy uses in everything it sends to your users.
 og:description: Use the brand kit to set your app's name, logo, icon and brand
-  color, and to teach agentic messaging about your app, your voice and what
-  never to say.
-icon: palette
+  color, and to teach agentic messaging about your app, its features, your
+  voice, the pages to link to and the images to show.
+icon: feather
 ---
 
 
 The brand kit holds the branding and context that Trophy uses across everything it sends to your users. It's shared across Trophy, so the same settings apply to [agentic messaging](/agentic-messaging/overview), [Emails (Legacy)](/features/emails) and [Push notifications (Legacy)](/features/push-notifications).
 
-You'll find it on the [Brand kit](https://app.trophy.so/brand-kit) page under **Context** in the Trophy dashboard. The page has two sections:
+You'll find it on the [Brand kit](https://app.trophy.so/brand-kit) page under **Context** in the Trophy dashboard. The page has five tabs:
 
-- [Branding](#branding): your app's name, URL, logo, icon and brand color.
-- [Agentic messaging](#agentic-messaging): what agents know about your app and how they write. This section only appears once agentic messaging is available on your account.
+- [General](#general): your app's branding, and what your app is.
+- [Voice](#voice): how agents write, and the limits on what they say.
+- [Product](#product): the features of your app, the metrics that track them, and what your user attributes mean.
+- [Destinations](#destinations): the pages agents can link to.
+- [Assets](#assets): the images agents can show in emails.
 
-## Branding {#branding}
+Until agentic messaging is available on your account, only the **General** tab shows, with just your branding.
+
+You can also manage the whole brand kit with the [brand kit](/admin-api/endpoints/brand-kit/get-brand-kit) Admin API endpoints.
+
+## General {#general}
 
 <Frame>
-  <img height="200" noZoom src="../assets/account/branding/branding_page.png" />
+  <img
+    height="200"
+    noZoom
+    src="../assets/context/brand-kit/general.png"
+  />
 </Frame>
 
+### Branding {#branding}
+
 - **App name**: the name of your app or platform. Trophy uses it in the messages it sends to your users.
-- **App URL**: the URL of your app or platform. Trophy uses it as the default link in messages, unless it's overridden. Usually this is your app's sign-in page.
+- **Website URL**: the URL of your app's website.
+- **App Store URL** and **Play Store URL**: your app's store pages, if it has them.
 - **Company logo**: shown in the header of every email Trophy sends. We recommend a horizontal logo with a transparent background, or a plain background color with rounded corners.
 - **App icon**: shown in push notification previews.
 - **Brand color**: the primary color of your brand. Trophy uses it for buttons and other elements in your emails.
+- **Font**: the font used in emails.
 
 <Tip>
   If you use [multi-tenancy](/platform/multi-tenancy), each tenant can have its
   own branding, so messages go out in each customer's brand.
 </Tip>
 
-The font used in legacy emails is set separately, on the [emails configure page](/features/emails#font-style).
+### App description {#app-description}
 
-You can also get and update your branding with the [organization settings Admin API](/admin-api/endpoints/settings/get-organization-settings).
+A short **App description** of what your app is and who uses it. For example: "A language learning app for adults learning Spanish in short daily lessons."
 
-## Agentic messaging {#agentic-messaging}
+## Voice {#voice}
 
-This section tells agents about your app and how you sound. Agents write every message inside the context and rules you set here, so every message stays on brand.
+<Frame>
+  <img
+    height="200"
+    noZoom
+    src="../assets/context/brand-kit/voice.png"
+  />
+</Frame>
 
-### About your app {#about-your-app}
-
-A short **Description** of what your app is and who uses it. For example: "A language learning app for adults learning Spanish in short daily lessons."
-
-### Voice {#voice}
-
-- **Example messages**: two to five messages that sound like you, for each channel. Agents match their tone without copying them.
+- **Example messages**: two to five messages that sound like you, across email and push. Agents match their tone without copying them.
 - **Use emoji**: whether agents may use emoji in messages.
 
-### Metrics {#metrics}
+### Additional guardrails {#additional-guardrails}
 
-**Metric context** explains each of your [metrics](/data-sources/metrics) to agents, so they can talk about a user's activity in your own terms. For each metric, add:
+**Additional guardrails** are limits on what agents can say, in your own words. For example: "Never promise a refund or mention competitors. Don't give medical advice." Agents follow them on top of the [guardrails](/agentic-messaging/guardrails) Trophy applies for everyone. If an agent writes something you don't like, add a guardrail here and agents stop doing it from then on.
+
+## Product {#product}
+
+<Frame>
+  <img
+    height="200"
+    noZoom
+    src="../assets/context/brand-kit/product.png"
+  />
+</Frame>
+
+**Features** are the parts of your app people use, like lessons, quizzes or study groups. They tell agents what each of your [metrics](/data-sources/metrics) means, so agents can talk about a user's activity in your own terms. For each feature, add:
+
+<Frame>
+  <video
+    autoPlay
+    muted
+    loop
+    playsInline
+    className="w-full aspect-video"
+    src="../assets/context/brand-kit/add_feature.mp4"
+  ></video>
+</Frame>
 
 | Field | What it's for | Example |
 | --- | --- | --- |
-| What it means | What one unit of the metric is | A lesson completed in the course player |
-| Action | The action to ask users to take | Finish a lesson |
-| Link | Where that action happens in your app | `https://example.com/lessons` |
+| Name | What you call the feature | Quizzes |
+| Key | A unique key for the feature. It can't be changed later | quizzes |
+| Description | What the feature is, and why people use it | Five-question quizzes that test what someone learned in a lesson |
+| Primary metric | The metric that means someone used the feature | Quiz finished |
+| Other metrics | Other metrics that track the feature. A metric can be in one feature | Quiz started |
 
-Agents may only link to your app and to the links you add here, so add a link for every action you want agents to point users towards.
+Agents only send messages about activity on metrics that are in a feature, like a user's progress this week or a metric that's trending up. The tab shows how many of your metrics aren't in a feature yet, and the [Configure](https://app.trophy.so/agentic-messaging/configure) page warns you when none are. Messages about [milestones](/features/milestones), [streaks](/features/streaks), [leaderboards](/features/leaderboards), [goals](/data-sources/goals) and [objectives](/agentic-messaging/objectives) still go out whichever metrics they use.
 
-### Never say {#never-say}
-
-**Phrases** agents must never use: terms you avoid, promises you can't make, competitor names and anything else that's off limits. If an agent writes something you don't like, add it here and agents stop doing it from then on.
+To stop messages about activity on a metric that's in a feature, add it to **Excluded metrics** on the Configure page.
 
 ### User attributes {#user-attributes}
 
-**Shared attributes** are the [custom user attributes](/data-sources/users#custom-user-attributes) agents may see for each user, like their plan or their goal. Add a short description of each one so agents understand what its values mean.
+Agents see each user's values of all your [custom user attributes](/data-sources/users#custom-user-attributes), like their plan or their goal, and can use them in messages. Add a short description of each one so agents understand what its values mean. Without one, agents only have the attribute's name to go on.
 
 <Warning>
-  The values of shared attributes are shared with the AI model provider that
-  writes messages. Only share attributes you're comfortable sending to a third
-  party, and never share sensitive personal data.
+  The values of every user attribute are shared with the AI model provider
+  that writes messages. Never store sensitive personal data in user
+  attributes.
 </Warning>
+
+## Destinations {#destinations}
+
+<Frame>
+  <img
+    height="200"
+    noZoom
+    src="../assets/context/brand-kit/destinations.png"
+  />
+</Frame>
+
+**Destinations** are the pages in your app that agents can link to. For each one, add its **URL**, which must start with `https://`, and a **Description** of what's there and when to link to it. For example: "The list of quizzes. For messages about testing what someone has learned."
+
+<Frame>
+  <video
+    autoPlay
+    muted
+    loop
+    playsInline
+    className="w-full aspect-video"
+    src="../assets/context/brand-kit/add_destination.mp4"
+  ></video>
+</Frame>
+
+Each message links to the destinations that fit it best, and you need at least one to turn agentic messaging on. Messages can also link to the pages of what they're about, like an [objective's](/agentic-messaging/objectives) URL, but never to other links, including any you write in the instructions on the Configure page.
+
+Below the destinations, set your **Billing page URL**: where users manage their subscription. Only [subscription messages](/data-sources/billing#subscription-messages) link to it.
+
+## Assets {#assets}
+
+<Frame>
+  <img
+    height="200"
+    noZoom
+    src="../assets/context/brand-kit/assets.png"
+  />
+</Frame>
+
+**Assets** are the images agents can show in emails, when one fits the message. Upload each image or enter its URL, and add a **Description** of what it shows and when to use it. For example: "A phone showing the streak calendar. For emails about streaks."
+
+<Frame>
+  <video
+    autoPlay
+    muted
+    loop
+    playsInline
+    className="w-full aspect-video"
+    src="../assets/context/brand-kit/add_asset.mp4"
+  ></video>
+</Frame>
+
+Emails only show the images you add here. Image URLs in the instructions on the Configure page aren't used.
+
+<Note>
+  You can add up to 50 features, 50 destinations and 50 assets in each
+  [environment](/platform/environments).
+</Note>
 
 ## Get support {#get-support}
 
